@@ -5,7 +5,7 @@ import dao.VolunteerDAO;
 import java.time.LocalDate;
 import java.util.List;
 
-public class Volunteer implements VolunteerDAO {
+public class Volunteer {
     private String volunteer_id;
     private String firstName;
     private String lastName;
@@ -63,24 +63,5 @@ public class Volunteer implements VolunteerDAO {
         this.birthDate = birthDate;
     }
 
-    @Override
-    public Volunteer getVolunteer(String volunteerID) {
-        return null;
-    }
-
-    @Override
-    public List<Volunteer> getVolunteersOfGroup(String volunteerGrpName) {
-        return List.of();
-    }
-
-    @Override
-    public List<Volunteer> getAllVolunteers() {
-        return List.of();
-    }
-
-    @Override
-    public List<Volunteer> searchVolunteers() {
-        return List.of();
-    }
 }
 

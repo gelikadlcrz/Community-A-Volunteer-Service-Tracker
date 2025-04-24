@@ -5,7 +5,7 @@ import dao.ServicesDAO;
 import java.time.LocalDate;
 import java.util.List;
 
-public class Service implements ServicesDAO {
+public class Service {
     private String service_id;
     private String serviceName;
     private String serviceType;
@@ -63,23 +63,4 @@ public class Service implements ServicesDAO {
         this.endDate = endDate;
     }
 
-    @Override
-    public Service getService(String serviceID) {
-        return null;
-    }
-
-    @Override
-    public List<Service> getAllServices() {
-        return List.of();
-    }
-
-    @Override
-    public List<Service> getAllServicesByType(String serviceType) {
-        return List.of();
-    }
-
-    @Override
-    public List<Service> searchServices() {
-        return List.of();
-    }
 }

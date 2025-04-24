@@ -4,7 +4,7 @@ import dao.VolunteerGroupDAO;
 
 import java.util.List;
 
-public class VolunteerGroup implements VolunteerGroupDAO {
+public class VolunteerGroup  {
     private String group_id;
     private String groupName;
     private Volunteer groupLeader;
@@ -44,19 +44,5 @@ public class VolunteerGroup implements VolunteerGroupDAO {
         this.groupService = groupService;
     }
 
-    @Override
-    public VolunteerGroup getVolunteerGroup(String volunteerGrpID) {
-        return null;
-    }
-
-    @Override
-    public List<VolunteerGroup> getAllVolunteerGroups() {
-        return List.of();
-    }
-
-    @Override
-    public List<VolunteerGroup> searchVolunteerGroups() {
-        return List.of();
-    }
 }
 
