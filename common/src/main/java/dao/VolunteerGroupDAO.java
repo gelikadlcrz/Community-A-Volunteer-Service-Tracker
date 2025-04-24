@@ -10,5 +10,7 @@ public interface VolunteerGroupDAO {
     List<VolunteerGroup> getAllVolunteerGroups();
 
     List<VolunteerGroup> searchVolunteerGroups();
+
+    void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId);
 }
 

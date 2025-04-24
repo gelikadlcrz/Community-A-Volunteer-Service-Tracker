@@ -1,3 +1,4 @@
+import dao.impl.VolunteerGroupDAOImpl;
 import model.Volunteer;
 
 import java.sql.*;
@@ -11,7 +12,7 @@ public class DataVolunteerManagement {
 
     public void setConnection() {
         try{
-            connection = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/CommUnity",
+            connection = DriverManager.getConnection("jdbc:mysql://127.0.0.1:3306/Queriosity",
                     "root",
                     "queriosity123");
 
@@ -38,6 +39,10 @@ public class DataVolunteerManagement {
         System.out.println(connection.getMetaData().getUserName());
         System.out.println(connection.getMetaData().getDatabaseProductName());
         System.out.println(connection.getMetaData().getDatabaseProductVersion());
+
+        //testing if add grp works
+        VolunteerGroupDAOImpl test = new VolunteerGroupDAOImpl(connection);
+        test.createVolGroup("test", "t1", "v1");
 
     }
 
