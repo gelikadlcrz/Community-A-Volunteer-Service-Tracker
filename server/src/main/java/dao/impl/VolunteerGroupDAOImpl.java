@@ -50,7 +50,7 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
             if(affectedrows == 0){
                 throw new SQLException("Creating group failed, no rows affected");
             }
-            System.out.println("Group: " + groupName + " successfully created!");
+            System.out.println("Group " + groupName + " successfully created!");
 
         }catch (Exception e){
             e.printStackTrace();
