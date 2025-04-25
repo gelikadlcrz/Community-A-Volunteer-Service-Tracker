@@ -13,81 +13,73 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0"
-            prefWidth="600.0" styleClass="background" stylesheets="@ServerStyle.css"
-            xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.queriosity.ServerController">
-    <opaqueInsets>
-        <Insets/>
-    </opaqueInsets>
-    <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="320.0"
-          prefWidth="600.0" styleClass="container">
-        <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-              minWidth="-Infinity" prefHeight="320.0" prefWidth="600.0">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" styleClass="background" stylesheets="@ServerStyle.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.ServerController">
+
+    <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="320.0" prefWidth="600.0" styleClass="container">
+        <VBox alignment="CENTER" prefHeight="320.0" prefWidth="600.0">
             <padding>
-                <Insets bottom="10.0" left="10.0" right="10.0" top="20.0"/>
+                <Insets bottom="10.0" left="10.0" right="10.0" top="20.0" />
             </padding>
-            <ImageView fitHeight="92.0" fitWidth="512.0" pickOnBounds="true"
-                       preserveRatio="true">
-                <Image url="@img/CommUnityLogo.png"/>
+
+            <!-- Logo -->
+            <ImageView fitHeight="92.0" fitWidth="512.0" pickOnBounds="true" preserveRatio="true">
+                <Image url="@img/CommUnityLogo.png" />
             </ImageView>
-            <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity"
-                    minWidth="-Infinity" prefHeight="32.0"/>
-            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-                  minWidth="-Infinity" prefHeight="32.0">
+
+            <Region prefHeight="32.0" />
+
+            <!-- Active Users Display -->
+            <HBox alignment="CENTER" prefHeight="32.0">
                 <VBox.margin>
-                    <Insets bottom="12.0"/>
+                    <Insets bottom="12.0" />
                 </VBox.margin>
-                <ImageView fx:id="onlineUsersIcon" fitHeight="32.0" fitWidth="32.0" pickOnBounds="true"
-                           preserveRatio="true">
-                    <Image url="@img/mdi--account-online.png"/>
+                <ImageView fx:id="onlineUsersIcon" fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                    <Image url="@img/mdi--account-online.png" />
                 </ImageView>
-                <Text fx:id="activeusersText" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text"
-                      text="# of Active Users">
+                <Text fx:id="activeusersText" styleClass="text" text="# of Active Users">
                     <HBox.margin>
-                        <Insets left="12.0"/>
+                        <Insets left="12.0" />
                     </HBox.margin>
                 </Text>
             </HBox>
-            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="1.7976931348623157E308"
-                  minHeight="-Infinity" minWidth="-Infinity" prefHeight="64.0">
-                <Button fx:id="stopServer" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity"
-                        maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity"
-                        mnemonicParsing="false" prefHeight="40.0" prefWidth="240.0"
-                        style="-fx-border-radius: 20px;" textAlignment="CENTER" textFill="WHITE">
+
+            <!-- Server Control Buttons -->
+            <HBox alignment="CENTER" prefHeight="64.0">
+                <Button fx:id="stopServer" mnemonicParsing="false" prefHeight="40.0" prefWidth="240.0" style="-fx-background-radius: 30;">
                     <font>
-                        <Font size="64.0"/>
+                        <Font size="16.0" />
                     </font>
                     <graphic>
-                        <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text-button"
-                              text="Stop"/>
+                        <Text fill="WHITE" styleClass="text-button" text="Stop" />
                     </graphic>
                     <styleClass>
-                        <String fx:value="stop"/>
-                        <String fx:value="button"/>
+                        <String fx:value="stop" />
+                        <String fx:value="button" />
                     </styleClass>
                 </Button>
-                <Region maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308"
-                        minHeight="-Infinity" minWidth="-Infinity" prefWidth="64.0"/>
-                <Button fx:id="startServer" alignment="CENTER" contentDisplay="CENTER" maxHeight="-Infinity"
-                        maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity"
-                        mnemonicParsing="false" prefHeight="20.0" prefWidth="240.0"
-                        style="-fx-border-radius: 20px;" textAlignment="CENTER" textFill="WHITE">
-                    <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" styleClass="text-button"
-                          text="Start"/>
+
+                <Region prefWidth="64.0" />
+
+                <Button fx:id="startServer" mnemonicParsing="false" prefHeight="40.0" prefWidth="240.0" style="-fx-background-radius: 30;">
+                    <font>
+                        <Font size="16.0" />
+                    </font>
+                    <graphic>
+                        <Text fill="WHITE" styleClass="text-button" text="Start" />
+                    </graphic>
                     <styleClass>
-                        <String fx:value="start"/>
-                        <String fx:value="button"/>
+                        <String fx:value="start" />
+                        <String fx:value="button" />
                     </styleClass>
                 </Button>
             </HBox>
         </VBox>
     </Pane>
-    <Text fx:id="ipAdressText" layoutX="256.0" layoutY="361.0" strokeType="OUTSIDE" strokeWidth="0.0"
-          text="IP Address Here" textAlignment="CENTER">
-        <styleClass>
-          <String fx:value="current-connection"/>
-          <String fx:value="text"/>
-        </styleClass>
+
+    <!-- IP Address Display - Properly centered using AnchorPane constraints -->
+    <Text fx:id="ipAddressText" layoutX="253.0" layoutY="362.0" styleClass="text" text="IP Address Here">
+        <AnchorPane.bottomAnchor>34.0</AnchorPane.bottomAnchor>
+        <AnchorPane.leftAnchor>253.0</AnchorPane.leftAnchor>
+        <AnchorPane.rightAnchor>252.6708984375</AnchorPane.rightAnchor>
     </Text>
 </AnchorPane>

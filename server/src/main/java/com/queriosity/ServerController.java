@@ -16,12 +16,12 @@ public class ServerController {
     @FXML private Text activeusersText;
     @FXML private Button startServer;
     @FXML private Button stopServer;
-    @FXML private Text ipAdressText;
+    @FXML private Text ipAddressText;
 
     @FXML public void initialize() {
         onlineUsersIcon.setVisible(false);
         activeusersText.setVisible(false);
-        ipAdressText.setVisible(false);
+        ipAddressText.setVisible(false);
 
         startServer.setOnAction(this::start);
         stopServer.setOnAction(this::stop);
@@ -40,8 +40,8 @@ public class ServerController {
         activeusersText.setVisible(true);
 
         try {
-            ipAdressText.setText("IP Address: " + InetAddress.getLocalHost().getHostAddress());
-            ipAdressText.setVisible(true);
+            ipAddressText.setText("IP Address: " + InetAddress.getLocalHost().getHostAddress());
+            ipAddressText.setVisible(true);
         } catch (UnknownHostException uhe) {
             showErrorDialog("UnknownHostException", "Could not resolve host: " + uhe.getMessage());
         }
@@ -50,6 +50,10 @@ public class ServerController {
     @FXML void stop(ActionEvent event) {
         disableButton(stopServer);
         enableButton(startServer);
+
+        onlineUsersIcon.setVisible(false);
+        activeusersText.setVisible(false);
+        ipAddressText.setVisible(false);
 
         //TODO: stop server logic
     }
