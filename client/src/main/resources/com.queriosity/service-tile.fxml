@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.ServiceTileController">
+   <children>
+      <VBox fillWidth="false" maxHeight="100.0" prefHeight="100.0" prefWidth="278.0">
+         <FlowPane.margin>
+            <Insets left="10.0" />
+         </FlowPane.margin>
+         <children>
+            <HBox fillHeight="false" prefHeight="15.0" prefWidth="292.0">
+               <children>
+                  <Label fx:id="labelServiceName" prefHeight="25.0" text="Service Name" textFill="#5c5c5c">
+                     <padding>
+                        <Insets left="8.0" top="8.0" />
+                     </padding>
+                     <font>
+                        <Font name="Century Gothic Bold" size="12.0" />
+                     </font>
+                  </Label>
+                  <Label text="⚫ status" textFill="#b0e096">
+                     <font>
+                        <Font size="9.0" />
+                     </font>
+                     <padding>
+                        <Insets left="5.0" top="9.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT">
+               <children>
+                  <ImageView fitHeight="9.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <image>
+                        <Image url="@images/iconServiceLocation.png" />
+                     </image>
+                  </ImageView>
+                  <Label text="Location:" textFill="#5c5c5c">
+                     <padding>
+                        <Insets left="2.0" />
+                     </padding>
+                     <font>
+                        <Font name="Century Gothic" size="10.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="40.0" layoutY="11.0" text="Place" textFill="#7e7e7e">
+                     <padding>
+                        <Insets left="3.0" />
+                     </padding>
+                     <font>
+                        <Font name="Century Gothic" size="10.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets top="5.0" />
+               </padding>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="35.0">
+               <children>
+                  <ImageView fitHeight="9.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
+                     <HBox.margin>
+                        <Insets left="20.0" />
+                     </HBox.margin>
+                     <image>
+                        <Image url="@images/iconServiceDate.png" />
+                     </image>
+                  </ImageView>
+                  <Label text="Started:" textFill="#5c5c5c">
+                     <padding>
+                        <Insets left="2.0" />
+                     </padding>
+                     <font>
+                        <Font name="Century Gothic" size="10.0" />
+                     </font>
+                  </Label>
+                  <Label layoutX="40.0" layoutY="11.0" text="Date" textFill="#7e7e7e">
+                     <padding>
+                        <Insets left="3.0" />
+                     </padding>
+                     <font>
+                        <Font name="Century Gothic" size="10.0" />
+                     </font>
+                  </Label>
+               </children>
+               <padding>
+                  <Insets top="5.0" />
+               </padding>
+            </HBox>
+         </children>
+      </VBox>
+      <VBox alignment="TOP_RIGHT" maxHeight="100.0" prefHeight="100.0" prefWidth="135.0">
+         <children>
+            <Label fx:id="labelServiceName1" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="25.0" prefWidth="72.0" text="Group Name" textFill="#7e7e7e">
+               <padding>
+                  <Insets right="6.0" top="8.0" />
+               </padding>
+               <font>
+                  <Font name="Century Gothic" size="8.0" />
+               </font>
+            </Label>
+            <Button alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
+               <font>
+                  <Font name="Century Gothic Bold" size="8.0" />
+               </font>
+               <VBox.margin>
+                  <Insets right="5.0" top="45.0" />
+               </VBox.margin>
+            </Button>
+         </children>
+      </VBox>
+   </children>
+</FlowPane>
