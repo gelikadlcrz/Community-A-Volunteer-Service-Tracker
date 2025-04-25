@@ -10,7 +10,6 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
 <FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ServiceTileController">
    <children>
       <VBox fillWidth="false" maxHeight="100.0" prefHeight="100.0" prefWidth="278.0">
@@ -45,7 +44,7 @@
                         <Insets left="20.0" />
                      </HBox.margin>
                      <image>
-                        <Image url="@images/iconServiceLocation.png" />
+                        <Image url="@images/iconLocation.png" />
                      </image>
                   </ImageView>
                   <Label text="Location:" textFill="#5c5c5c">
@@ -76,7 +75,7 @@
                         <Insets left="20.0" />
                      </HBox.margin>
                      <image>
-                        <Image url="@images/iconServiceDate.png" />
+                        <Image url="@images/iconSchedule.png" />
                      </image>
                   </ImageView>
                   <Label text="Started:" textFill="#5c5c5c">
