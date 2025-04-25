@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.HomepageController">
+    <children>
+        <AnchorPane fx:id="mainHomePane" minHeight="600.0" minWidth="950.0" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: #EBF0F3;">
+            <children>
+                <VBox prefHeight="602.0" prefWidth="950.0">
+                    <children>
+                        <!-- this is the topmost bar with logo -->
+                        <HBox fx:id="homeTopBar" alignment="CENTER_LEFT" prefHeight="75.0" prefWidth="950.0" style="-fx-background-color: #ffffff;">
+
+                            <VBox.margin>
+                                <Insets />
+                            </VBox.margin>
+                            <children>
+                                <ImageView fitHeight="61.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+                                    <HBox.margin>
+                                        <Insets left="30.0" />
+                                    </HBox.margin>
+                                    <image>
+                                        <Image url="@images/commUnityLogo.png" />
+                                    </image>
+                                </ImageView>
+                            </children>
+                        </HBox>
+
+                        <HBox> <!-- this is the left bar with profile -->
+                            <children>
+                                <AnchorPane minHeight="520.0" minWidth="220.0" prefHeight="521.0" prefWidth="220.0">
+                                    <children>
+                                        <VBox layoutX="10.285714149475098" layoutY="8.0" prefHeight="498.0" prefWidth="201.0" AnchorPane.bottomAnchor="15.0" AnchorPane.leftAnchor="10.0" AnchorPane.rightAnchor="9.0" AnchorPane.topAnchor="8.0">
+                                            <children>
+                                                <Pane minWidth="200.0" prefHeight="483.0" prefWidth="200.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
+                                                    <children>
+                                                        <VBox layoutY="5.0" prefHeight="402.0" prefWidth="202.0">
+                                                            <children>
+                                                                <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="200.0">
+                                                                    <children>
+                                                                        <ImageView fx:id="userHomeImageView" fitHeight="45.0" fitWidth="45.0" pickOnBounds="true" preserveRatio="true" style="-fx-background-radius: 50,50,50,50;">
+                                                                            <HBox.margin>
+                                                                                <Insets left="10.0" />
+                                                                            </HBox.margin>
+                                                                        </ImageView>
+                                                                        <VBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="139.0">
+                                                                            <children>
+                                                                                <Label prefHeight="17.0" prefWidth="130.0" text="Juan Dela Cruz" textFill="#8c8c8c">
+                                                                                    <font>
+                                                                                        <Font name="Century Gothic Bold" size="13.0" />
+                                                                                    </font>
+                                                                                </Label>
+                                                                                <Label prefHeight="17.0" prefWidth="130.0" text="Volunteer" textFill="#a1a1a1">
+                                                                                    <font>
+                                                                                        <Font size="11.0" />
+                                                                                    </font>
+                                                                                </Label>
+                                                                            </children>
+                                                                            <HBox.margin>
+                                                                                <Insets left="10.0" />
+                                                                            </HBox.margin>
+                                                                        </VBox>
+                                                                    </children>
+                                                                </HBox>
+                                                                <Button fx:id="btnViewProfile" alignment="BASELINE_LEFT" contentDisplay="RIGHT" graphicTextGap="114.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-color: #e7e7e7 transparent #e7e7e7 transparent;" text="View Profile" textFill="#a1a1a1">
+                                                                    <font>
+                                                                        <Font name="Century Gothic Bold" size="10.0" />
+                                                                    </font>
+                                                                    <graphic>
+                                                                        <ImageView fitHeight="15.0" fitWidth="15.0" pickOnBounds="true" preserveRatio="true">
+                                                                            <image>
+                                                                                <Image url="@images/iconVProfile.png" />
+                                                                            </image>
+                                                                        </ImageView>
+                                                                    </graphic>
+                                                                </Button>
+                                                                <Button fx:id="btnMyHome" alignment="BASELINE_LEFT" centerShape="false" graphicTextGap="15.0" layoutX="10.0" layoutY="72.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="My Home" textFill="#a1a1a1">
+                                                                    <font>
+                                                                        <Font name="Century Gothic Bold" size="13.0" />
+                                                                    </font>
+                                                                    <graphic>
+                                                                        <ImageView fitHeight="16.0" fitWidth="17.0" layoutX="20.0" layoutY="5.0" pickOnBounds="true" smooth="false" x="20.0" y="5.0">
+                                                                            <image>
+                                                                                <Image url="@images/iconHomeButton.png" />
+                                                                            </image>
+                                                                            <effect>
+                                                                                <Blend />
+                                                                            </effect>
+                                                                        </ImageView>
+                                                                    </graphic>
+                                                                    <VBox.margin>
+                                                                        <Insets />
+                                                                    </VBox.margin>
+                                                                    <opaqueInsets>
+                                                                        <Insets />
+                                                                    </opaqueInsets>
+                                                                    <padding>
+                                                                        <Insets left="20.0" />
+                                                                    </padding>
+                                                                </Button>
+                                                                <Button fx:id="btnActiveService" alignment="BASELINE_LEFT" centerShape="false" graphicTextGap="15.0" layoutX="20.0" layoutY="103.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="Active Services" textFill="#a1a1a1">
+                                                                    <font>
+                                                                        <Font name="Century Gothic Bold" size="13.0" />
+                                                                    </font>
+                                                                    <graphic>
+                                                                        <ImageView fitHeight="16.0" fitWidth="17.0" layoutX="20.0" layoutY="5.0" pickOnBounds="true" smooth="false" x="20.0" y="5.0">
+                                                                            <image>
+                                                                                <Image url="@images/iconActiveServices.png" />
+                                                                            </image>
+                                                                            <effect>
+                                                                                <Blend />
+                                                                            </effect>
+                                                                        </ImageView>
+                                                                    </graphic>
+                                                                    <opaqueInsets>
+                                                                        <Insets />
+                                                                    </opaqueInsets>
+                                                                    <VBox.margin>
+                                                                        <Insets />
+                                                                    </VBox.margin>
+                                                                    <padding>
+                                                                        <Insets left="20.0" />
+                                                                    </padding>
+                                                                </Button>
+                                                                <Button fx:id="btnVolGroups" alignment="BASELINE_LEFT" centerShape="false" graphicTextGap="15.0" layoutX="10.0" layoutY="148.0" mnemonicParsing="false" prefHeight="45.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-color: transparent;" text="Volunteeer Groups" textFill="#a1a1a1">
+                                                                    <font>
+                                                                        <Font name="Century Gothic Bold" size="13.0" />
+                                                                    </font>
+                                                                    <graphic>
+                                                                        <ImageView fitHeight="16.0" fitWidth="17.0" layoutX="20.0" layoutY="5.0" pickOnBounds="true" smooth="false" x="20.0" y="5.0">
+                                                                            <image>
+                                                                                <Image url="@images/iconVolunteerGroup.png" />
+                                                                            </image>
+                                                                            <effect>
+                                                                                <Blend />
+                                                                            </effect>
+                                                                        </ImageView>
+                                                                    </graphic>
+                                                                    <opaqueInsets>
+                                                                        <Insets />
+                                                                    </opaqueInsets>
+                                                                    <VBox.margin>
+                                                                        <Insets />
+                                                                    </VBox.margin>
+                                                                    <padding>
+                                                                        <Insets left="20.0" />
+                                                                    </padding>
+                                                                </Button>
+                                                            </children>
+                                                        </VBox>
+                                                    </children>
+                                                    <VBox.margin>
+                                                        <Insets left="3.0" top="4.0" />
+                                                    </VBox.margin>
+                                                </Pane>
+                                            </children>
+                                        </VBox>
+                                    </children>
+                                </AnchorPane>
+
+                                <!-- Anchor Pane for right side, change HBox for page swap -->
+
+                                <AnchorPane minHeight="520.0" minWidth="720.0" prefWidth="720.0" style="-fx-background-color: transparent;">
+                                    <children>
+                                        <HBox fx:id="hBoxMainRight" fillHeight="false" layoutX="-1.0" layoutY="-3.0" minWidth="720.0" prefHeight="519.0" prefWidth="729.0">
+                                            <children>
+                                                <Pane minWidth="460.0" prefHeight="360.0" prefWidth="460.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
+                                                    <HBox.margin>
+                                                        <Insets bottom="12.0" left="5.0" right="12.0" top="15.0" />
+                                                    </HBox.margin>
+                                                    <children>
+                                                        <Label layoutX="36.0" layoutY="15.0" text="Memberships" textFill="#8c8c8c">
+                                                            <font>
+                                                                <Font name="Century Gothic Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <ImageView fitHeight="14.0" fitWidth="12.0" layoutX="17.0" layoutY="18.0" pickOnBounds="true" preserveRatio="true">
+                                                            <image>
+                                                                <Image url="@images/iconMembership.png" />
+                                                            </image>
+                                                        </ImageView>
+                                                        <TilePane fx:id="tilePaneMembershipsHome" layoutX="20.0" layoutY="45.0" prefHeight="294.0" prefWidth="424.0" />
+                                                    </children>
+                                                </Pane>
+                                                <Pane minHeight="10.0" minWidth="200.0" prefHeight="192.0" prefWidth="250.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
+                                                    <HBox.margin>
+                                                        <Insets bottom="12.0" right="12.0" top="15.0" />
+                                                    </HBox.margin>
+                                                    <children>
+                                                        <ImageView fitHeight="12.0" fitWidth="21.0" layoutX="18.0" layoutY="20.0" pickOnBounds="true" preserveRatio="true">
+                                                            <image>
+                                                                <Image url="@images/iconYourGroups.png" />
+                                                            </image>
+                                                        </ImageView>
+                                                        <Label layoutX="36.0" layoutY="17.0" text="Your Groups" textFill="#8c8c8c">
+                                                            <font>
+                                                                <Font name="Century Gothic Bold" size="14.0" />
+                                                            </font>
+                                                        </Label>
+                                                        <ImageView fx:id="btnCreateGroups" accessibleRole="BUTTON" fitHeight="21.0" fitWidth="59.0" layoutX="166.0" layoutY="19.0" pickOnBounds="true" preserveRatio="true">
+                                                            <image>
+                                                                <Image url="@images/buttonCreate.png" />
+                                                            </image>
+                                                        </ImageView>
+                                                    </children>
+                                                </Pane>
+                                            </children>
+                                        </HBox>
+                                    </children>
+                                </AnchorPane>
+                            </children>
+                            <VBox.margin>
+                                <Insets />
+                            </VBox.margin>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+    </children>
+</VBox>
