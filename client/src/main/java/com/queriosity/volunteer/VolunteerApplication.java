@@ -1,4 +1,4 @@
-package volunteer;
+package com.queriosity.volunteer;
 
 public class VolunteerApplication {
 

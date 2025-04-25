@@ -1,4 +1,4 @@
-package dao.impl;
+package com.queriosity.impl;
 
 import dao.ServicesDAO;
 import model.Service;

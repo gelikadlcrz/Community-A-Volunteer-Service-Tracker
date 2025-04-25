@@ -1,12 +1,12 @@
-package volunteergrplead.controller;
+package com.queriosity.volunteergrplead.controller;
 
 import com.gluonhq.charm.glisten.control.DropdownButton;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import model.Service;
-import model.Volunteer;
+import com.queriosity.model.Service;
+import com.queriosity.model.Volunteer;
 
 import java.sql.Connection;
 import java.util.List;

@@ -1,9 +1,6 @@
 package model;
 
-import dao.ServicesDAO;
-
 import java.time.LocalDate;
-import java.util.List;
 
 public class Service {
     private String service_id;

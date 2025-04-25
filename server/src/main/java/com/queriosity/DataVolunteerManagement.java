@@ -1,4 +1,5 @@
-import dao.impl.VolunteerGroupDAOImpl;
+package com.queriosity;
+
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -10,7 +11,6 @@ import java.io.IOException;
 import java.sql.*;
 
 import java.util.List;
-import java.util.Objects;
 
 public class DataVolunteerManagement extends Application {
     private static Connection connection;
@@ -73,7 +73,7 @@ public class DataVolunteerManagement extends Application {
     public void start(Stage stage) {
         try {
             stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/Server.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/Server.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("Server");
             stage.setResizable(false);

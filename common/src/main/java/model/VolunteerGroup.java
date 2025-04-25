@@ -1,9 +1,5 @@
 package model;
 
-import dao.VolunteerGroupDAO;
-
-import java.util.List;
-
 public class VolunteerGroup  {
     private String group_id;
     private String groupName;

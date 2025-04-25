@@ -1,4 +1,4 @@
-package volunteergrplead;
+package com.queriosity.volunteergrplead;
 
 public class VolunteerLeadApplication {
 

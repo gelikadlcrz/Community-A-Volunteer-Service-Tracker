@@ -1,4 +1,5 @@
-package dao.impl;
+package com.queriosity;
+
 
 import dao.VolunteerGroupDAO;
 import model.VolunteerGroup;

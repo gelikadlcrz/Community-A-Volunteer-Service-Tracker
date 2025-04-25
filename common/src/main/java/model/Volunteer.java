@@ -1,9 +1,6 @@
 package model;
 
-import dao.VolunteerDAO;
-
 import java.time.LocalDate;
-import java.util.List;
 
 public class Volunteer {
     private String volunteer_id;
