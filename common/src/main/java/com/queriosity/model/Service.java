@@ -1,4 +1,4 @@
-package model;
+package com.queriosity.model;
 
 import java.time.LocalDate;
 

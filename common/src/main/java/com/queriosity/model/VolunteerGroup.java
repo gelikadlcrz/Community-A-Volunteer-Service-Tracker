@@ -1,4 +1,4 @@
-package model;
+package com.queriosity.model;
 
 public class VolunteerGroup  {
     private String group_id;

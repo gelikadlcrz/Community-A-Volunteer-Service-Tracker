@@ -1,18 +1,13 @@
 package com.queriosity;
 
-import javafx.application.Application;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
-import javafx.stage.Stage;
-import model.Volunteer;
+import com.queriosity.impl.VolunteerGroupDAOImpl;
+import com.queriosity.model.Volunteer;
 
-import java.io.IOException;
 import java.sql.*;
 
 import java.util.List;
 
-public class DataVolunteerManagement extends Application {
+public class DataVolunteerManagement {
     private static Connection connection;
 
     public DataVolunteerManagement() {}
@@ -30,7 +25,7 @@ public class DataVolunteerManagement extends Application {
     }
 
     public static void main(String[] args) throws SQLException {
-        launch(args);
+//        launch(args);
 
         //for testing
         DataVolunteerManagement manager = new DataVolunteerManagement();
@@ -69,23 +64,23 @@ public class DataVolunteerManagement extends Application {
         return null;
     }
 
-    @Override
-    public void start(Stage stage) {
-        try {
-            stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/Server.fxml"));
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle("Server");
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ioe) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Cannot display Server Screen. Please try again later. Error: " + ioe.getMessage());
-            alert.showAndWait();
-        }
-    }
+//    @Override
+//    public void start(Stage stage) {
+//        try {
+//            stage = new Stage();
+//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/Server.fxml"));
+//            Scene scene = new Scene(fxmlLoader.load());
+//            stage.setTitle("Server");
+//            stage.setResizable(false);
+//            stage.setScene(scene);
+//            stage.show();
+//        } catch (IOException ioe) {
+//            Alert alert = new Alert(Alert.AlertType.ERROR);
+//            alert.setTitle("Error");
+//            alert.setHeaderText(null);
+//            alert.setContentText("Cannot display Server Screen. Please try again later. Error: " + ioe.getMessage());
+//            alert.showAndWait();
+//        }
+//    }
 }
 

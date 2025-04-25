@@ -1,4 +1,4 @@
-package model;
+package com.queriosity.model;
 
 public class Recipient {
     private String recipient_id;

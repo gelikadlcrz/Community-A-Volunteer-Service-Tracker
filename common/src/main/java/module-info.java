@@ -1,4 +1,4 @@
 module common {
-    exports dao;
-    exports model;
+    exports com.queriosity.dao;
+    exports com.queriosity.model;
 }

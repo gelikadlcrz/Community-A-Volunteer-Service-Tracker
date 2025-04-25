@@ -1,7 +1,7 @@
 package com.queriosity.impl;
 
-import dao.ServicesDAO;
-import model.Service;
+import com.queriosity.dao.ServicesDAO;
+import com.queriosity.model.Service;
 
 import java.util.List;
 

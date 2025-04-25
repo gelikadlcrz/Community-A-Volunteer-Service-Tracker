@@ -4,6 +4,7 @@ module client {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.graphics;
+    requires common;
 
     opens com.queriosity.volunteer to javafx.fxml, javafx.graphics;
     exports com.queriosity.volunteer to javafx.fxml, javafx.graphics;

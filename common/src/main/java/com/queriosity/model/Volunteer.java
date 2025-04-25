@@ -1,4 +1,4 @@
-package model;
+package com.queriosity.model;
 
 import java.time.LocalDate;
 
@@ -11,6 +11,25 @@ public class Volunteer {
     private LocalDate birthDate;
 
     public Volunteer() {}
+
+    public Volunteer(String volunteer_id, String firstName, String lastName, int contactNum, String homeAddress, LocalDate birthDate) {
+        this.volunteer_id = volunteer_id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.contactNum = contactNum;
+        this.homeAddress = homeAddress;
+        this.birthDate = birthDate;
+    }
+
+    //for testing only will delete after imple of user login
+    public Volunteer(String volunteer_id){
+        this.volunteer_id = volunteer_id;
+        this.firstName = "first name";
+        this.lastName = "last name";
+        this.contactNum = 123;
+        this.homeAddress = "address";
+        this.birthDate = LocalDate.parse("2025-03-29");
+    }
 
     public String getVolunteer_id() {
         return volunteer_id;

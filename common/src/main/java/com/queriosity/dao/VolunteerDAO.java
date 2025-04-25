@@ -1,6 +1,6 @@
-package dao;
+package com.queriosity.dao;
 
-import model.Volunteer;
+import com.queriosity.model.Volunteer;
 
 import java.util.List;
 

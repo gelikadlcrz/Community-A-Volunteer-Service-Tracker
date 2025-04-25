@@ -1,8 +1,8 @@
-package com.queriosity;
+package com.queriosity.impl;
 
 
-import dao.VolunteerGroupDAO;
-import model.VolunteerGroup;
+import com.queriosity.dao.VolunteerGroupDAO;
+import com.queriosity.model.VolunteerGroup;
 
 import java.sql.*;
 import java.util.List;
@@ -59,17 +59,17 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     public String generateNewGroupId() {
-        String sql = "SELECT MAX(volunteergrp_id) FROM volunteer_groups";
+        String sql = "SELECT MAX(CAST(SUBSTRING(volunteergrp_id,2) AS UNSIGNED)) FROM volunteer_groups";
 
         try{
             Statement statement = connection.createStatement();
             ResultSet rs = statement.executeQuery(sql);
 
             if(rs.next()){
-                String maxId = rs.getString(1);
-                if(maxId != null && maxId.startsWith("g")){
-                    int num = Integer.parseInt(maxId.substring(1)) + 1;
-                    return "g" + num;
+                int maxId = rs.getInt(1);
+                if(!rs.wasNull()){
+                    maxId++;
+                    return "g" + maxId;
                 }
             }
 

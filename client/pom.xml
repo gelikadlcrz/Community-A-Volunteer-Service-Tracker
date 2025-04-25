@@ -17,6 +17,10 @@
       <id>gluon-releases</id>
       <url>https://nexus.gluonhq.com/nexus/content/repositories/releases/</url>
     </repository>
+    <repository>
+      <id>central</id>
+      <url>https://repo.maven.apache.org/maven2</url>
+    </repository>
   </repositories>
 
   <dependencies>
@@ -44,7 +48,7 @@
       <scope>test</scope>
     </dependency>
     <dependency>
-      <groupId>com.example</groupId>
+      <groupId>com.queriosity.common</groupId>
       <artifactId>common</artifactId>
       <version>1.0-SNAPSHOT</version>
       <scope>compile</scope>
@@ -53,6 +57,11 @@
       <groupId>com.gluonhq</groupId>
       <artifactId>charm-glisten</artifactId>
       <version>6.2.0</version>
+    </dependency>
+    <dependency>
+      <groupId>com.mysql</groupId>
+      <artifactId>mysql-connector-j</artifactId>
+      <version>8.3.0</version>
     </dependency>
   </dependencies>
 
@@ -76,7 +85,7 @@
             <!-- Default configuration for running with: mvn clean javafx:run -->
             <id>default-cli</id>
             <configuration>
-              <mainClass>com.example.client/com.example.client.HelloApplication</mainClass>
+              <mainClass>com.queriosity.volunteer.VolunteerApplication</mainClass>
               <launcher>app</launcher>
               <jlinkZipName>app</jlinkZipName>
               <jlinkImageName>app</jlinkImageName>
