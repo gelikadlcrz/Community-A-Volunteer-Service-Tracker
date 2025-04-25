@@ -1,4 +1,4 @@
-package com.queriosity;
+package com.queriosity.controller;
 
 public class ServiceTileController {
 }
