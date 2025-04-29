@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+
+<HBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="720.0" style="-fx-background-radius: 10,10,10,10; -fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.controller.ServiceDetailsController">
+   <children>
+      <VBox prefHeight="497.0" prefWidth="326.0">
+         <HBox.margin>
+            <Insets />
+         </HBox.margin>
+         <children>
+            <Label text="Service Details" textFill="#8c8c8c">
+               <font>
+                  <Font name="Century Gothic Bold" size="18.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="20.0" top="20.0" />
+               </VBox.margin>
+            </Label>
+            <Label text="Service Name" textFill="#8c8c8c">
+               <font>
+                  <Font name="Century Gothic Bold" size="16.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="20.0" top="10.0" />
+               </VBox.margin>
+            </Label>
+            <HBox>
+               <VBox.margin>
+                  <Insets left="20.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Hosted by:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="group name" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                     <padding>
+                        <Insets left="5.0" />
+                     </padding>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox layoutX="40.0" layoutY="128.0">
+               <children>
+                  <Label text="Service Type:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="serv type" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+               <opaqueInsets>
+                  <Insets />
+               </opaqueInsets>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="10.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="5.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Location:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="location" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="5.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Recepient:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="recepient" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox layoutX="40.0" layoutY="136.0">
+               <children>
+                  <Label text="Status:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="ongoing" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="5.0" />
+               </VBox.margin>
+            </HBox>
+            <HBox>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="5.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Date Started:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="Date" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+            <HBox>
+               <VBox.margin>
+                  <Insets bottom="5.0" left="30.0" top="5.0" />
+               </VBox.margin>
+               <children>
+                  <Label text="Date Ended:" textFill="#a7a7a7">
+                     <font>
+                        <Font name="Century Gothic Bold" size="14.0" />
+                     </font>
+                  </Label>
+                  <Label text="Date" textFill="#c3c3c3">
+                     <font>
+                        <Font name="Century Gothic" size="14.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="3.0" />
+                     </HBox.margin>
+                  </Label>
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+      <Separator orientation="VERTICAL" prefHeight="200.0" />
+      <VBox prefHeight="520.0" prefWidth="410.0">
+         <children>
+            <Label text="Participants" textFill="#8c8c8c">
+               <font>
+                  <Font name="Century Gothic Bold" size="18.0" />
+               </font>
+               <VBox.margin>
+                  <Insets left="20.0" top="20.0" />
+               </VBox.margin>
+            </Label>
+            <ScrollPane prefHeight="450.0" prefWidth="398.0" style="-fx-background-color: #ffffff;">
+               <VBox.margin>
+                  <Insets right="1.0" top="10.0" />
+               </VBox.margin>
+               <content>
+                  <TilePane prefHeight="450.0" prefWidth="380.0" style="-fx-background-color: #ffffff;" />
+               </content>
+            </ScrollPane>
+         </children>
+         <HBox.margin>
+            <Insets />
+         </HBox.margin>
+      </VBox>
+   </children>
+</HBox>

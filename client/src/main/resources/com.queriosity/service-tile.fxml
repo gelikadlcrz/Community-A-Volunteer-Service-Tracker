@@ -1,16 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.FlowPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ServiceTileController">
+<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ServiceTileController">
    <children>
       <VBox fillWidth="false" maxHeight="100.0" prefHeight="100.0" prefWidth="278.0">
          <FlowPane.margin>
@@ -27,7 +23,7 @@
                         <Font name="Century Gothic Bold" size="12.0" />
                      </font>
                   </Label>
-                  <Label text="⚫ status" textFill="#b0e096">
+                  <Label fx:id="labelServiceStatus" text="⚫ status" textFill="#b0e096">
                      <font>
                         <Font size="9.0" />
                      </font>
@@ -55,7 +51,7 @@
                         <Font name="Century Gothic" size="10.0" />
                      </font>
                   </Label>
-                  <Label layoutX="40.0" layoutY="11.0" text="Place" textFill="#7e7e7e">
+                  <Label fx:id="labelServiceLocation" layoutX="40.0" layoutY="11.0" text="Place" textFill="#7e7e7e">
                      <padding>
                         <Insets left="3.0" />
                      </padding>
@@ -86,7 +82,7 @@
                         <Font name="Century Gothic" size="10.0" />
                      </font>
                   </Label>
-                  <Label layoutX="40.0" layoutY="11.0" text="Date" textFill="#7e7e7e">
+                  <Label fx:id="labelServiceDate" layoutX="40.0" layoutY="11.0" text="Date" textFill="#7e7e7e">
                      <padding>
                         <Insets left="3.0" />
                      </padding>
@@ -103,7 +99,7 @@
       </VBox>
       <VBox alignment="TOP_RIGHT" maxHeight="100.0" prefHeight="100.0" prefWidth="135.0">
          <children>
-            <Label fx:id="labelServiceName1" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="25.0" prefWidth="72.0" text="Group Name" textFill="#7e7e7e">
+            <Label fx:id="labelGroupName" alignment="CENTER_RIGHT" contentDisplay="RIGHT" prefHeight="25.0" prefWidth="72.0" text="Group Name" textFill="#7e7e7e">
                <padding>
                   <Insets right="6.0" top="8.0" />
                </padding>
@@ -111,7 +107,7 @@
                   <Font name="Century Gothic" size="8.0" />
                </font>
             </Label>
-            <Button alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
+            <Button fx:id="btnViewServiceDetails" alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
                <font>
                   <Font name="Century Gothic Bold" size="8.0" />
                </font>

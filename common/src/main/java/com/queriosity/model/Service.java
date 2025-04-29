@@ -9,6 +9,7 @@ public class Service {
     private String location;
     private LocalDate startDate;
     private LocalDate endDate;
+    // TODO add volgroup id variable getters setters
 
     public Service() {}
 
