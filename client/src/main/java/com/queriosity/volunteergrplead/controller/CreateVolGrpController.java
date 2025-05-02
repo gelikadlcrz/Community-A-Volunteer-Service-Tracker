@@ -1,6 +1,5 @@
 package com.queriosity.volunteergrplead.controller;
 
-import com.gluonhq.charm.glisten.control.DropdownButton;
 import com.queriosity.dao.ServicesDAO;
 import com.queriosity.dao.VolunteerGroupDAO;
 import javafx.collections.FXCollections;
@@ -17,7 +16,6 @@ import com.queriosity.model.Service;
 
 
 import java.sql.Connection;
-import java.sql.SQLException;
 import java.util.List;
 
 public class CreateVolGrpController {
