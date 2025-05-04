@@ -2,6 +2,7 @@ package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -16,6 +17,9 @@ import javafx.stage.FileChooser;
 import java.io.File;
 import java.io.IOException;
 import java.rmi.RemoteException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Optional;
 
@@ -61,6 +65,8 @@ public class EditVolunteerGroupController {
 
     @FXML
     private AnchorPane switchAnchorPane;
+
+    Connection connection;
 
     public EditVolunteerGroupController() {
     }
@@ -196,17 +202,19 @@ public class EditVolunteerGroupController {
 
     @FXML
     void switchToServices(ActionEvent event) {
-        //chang button appearance
+        loadData();
         servicesButton.setStyle("-fx-background-color: #c5c7c9 ; -fx-text-fill:#636060;" +
                 " -fx-background-radius: 10; -fx-font-weight: bold;");
         membersButton.setStyle("-fx-background-color:transparent ; -fx-text-fill:#636060; " +
                 "-fx-background-radius: 10; -fx-font-weight: bold; ");
 
-        //for changing the anchor pane
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.queriosity/volunteergrp/editVolunteerGroup-services.fxml"));
-        Parent childRoot = null;
+        Parent childRoot;
         try {
             childRoot = loader.load();
+            EditVolunteerGroupServices servicesController = loader.getController();
+            servicesController.setServiceArrayList(services);
+            servicesController.loadServices();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -216,7 +224,30 @@ public class EditVolunteerGroupController {
 
     public void loadData(){
 
+        //testing
+        String URL = "jdbc:mysql://localhost:3306/queriosity";
+        String USER = "root";
+        String PASSWORD = "root";
+
+        try {
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        ServicesDAOImpl servicesDAO = new ServicesDAOImpl(connection);
+        try {
+            services = (ArrayList<Service>) servicesDAO.getAllServicesByGroup("g1");
+            System.out.println(services);
+
+            for (Service service : services){
+                System.out.println(service.getServiceName());
+            }
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
     }
+
 
 }
 

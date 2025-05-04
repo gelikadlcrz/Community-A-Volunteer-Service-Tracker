@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
@@ -17,7 +18,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="261.0" prefWidth="731.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<AnchorPane prefHeight="261.0" prefWidth="731.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.EditVolunteerGroupServices">
    <children>
       <VBox alignment="TOP_CENTER" layoutX="5.0" layoutY="13.0" prefHeight="238.0" prefWidth="714.0" style="-fx-background-color: white; -fx-background-radius: 20;">
          <children>
@@ -25,8 +26,8 @@
                <children>
                   <StackPane alignment="CENTER_RIGHT" prefHeight="43.0" prefWidth="522.0">
                      <children>
-                        <TextField maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="623.0" style="-fx-background-radius: 20;" />
-                        <Button alignment="CENTER_RIGHT" mnemonicParsing="false" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: transparent;">
+                        <TextField fx:id="searchBar" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="26.0" prefWidth="623.0" style="-fx-background-radius: 20;" />
+                        <Button fx:id="searchButton" alignment="CENTER_RIGHT" mnemonicParsing="false" onAction="#searchGroupName" prefHeight="26.0" prefWidth="70.0" style="-fx-background-color: transparent;">
                            <graphic>
                               <ImageView fitHeight="18.0" fitWidth="26.0" pickOnBounds="true" preserveRatio="true">
                                  <image>
@@ -37,7 +38,7 @@
                         </Button>
                      </children>
                   </StackPane>
-                  <Button maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" prefHeight="40.0" prefWidth="44.0" style="-fx-background-color: transparent;">
+                  <Button fx:id="addButton" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" nodeOrientation="LEFT_TO_RIGHT" onAction="#addService" prefHeight="40.0" prefWidth="44.0" style="-fx-background-color: transparent;">
                      <HBox.margin>
                         <Insets left="5.0" />
                      </HBox.margin>
@@ -51,9 +52,9 @@
                   </Button>
                </children>
             </HBox>
-            <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="40.0" prefWidth="693.0" style="-fx-background-color: #c5c7c9; -fx-background-radius: 10;">
+            <HBox alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="34.0" prefWidth="694.0" style="-fx-background-color: #c5c7c9; -fx-background-radius: 10; -fx-border-color: #b2b4b8; -fx-border-radius: 10;">
                <children>
-                  <Text fill="#635e5e" strokeType="OUTSIDE" strokeWidth="0.0" text="id">
+                  <Text fx:id="serviceIdTextView" fill="#635e5e" strokeType="OUTSIDE" strokeWidth="0.0" text="id" wrappingWidth="61.23977470397949">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
@@ -61,12 +62,12 @@
                         <Insets left="10.0" />
                      </HBox.margin>
                   </Text>
-                  <Text fill="#635e5e" layoutX="20.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Service Name" wrappingWidth="123.29253387451172">
+                  <Text fx:id="serviceNameTextView" fill="#635e5e" layoutX="20.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Service Name" wrappingWidth="164.092529296875">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                      <HBox.margin>
-                        <Insets left="40.0" />
+                        <Insets />
                      </HBox.margin>
                   </Text>
                   <Circle fill="#54a16b" radius="4.0" stroke="BLACK" strokeType="INSIDE">
@@ -74,26 +75,13 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </Circle>
-                  <Text fill="#635e5e" layoutX="72.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Status" wrappingWidth="68.09258270263672">
+                  <Text fx:id="statusTextView" fill="#635e5e" layoutX="72.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Status" wrappingWidth="70.49254608154297">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                      <HBox.margin>
-                        <Insets left="2.0" />
+                        <Insets />
                      </HBox.margin>
-                  </Text>
-                  <ImageView fitHeight="12.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
-                     <image>
-                        <Image url="@../images/user.png" />
-                     </image>
-                     <effect>
-                        <ColorAdjust brightness="-0.73" />
-                     </effect>
-                  </ImageView>
-                  <Text fill="#635e5e" layoutX="239.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="No. of Participants" wrappingWidth="105.69255828857422">
-                     <font>
-                        <Font name="System Bold" size="12.0" />
-                     </font>
                   </Text>
                   <ImageView fitHeight="17.0" fitWidth="22.0" layoutX="308.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -106,34 +94,39 @@
                         <Insets left="5.0" />
                      </HBox.margin>
                   </ImageView>
-                  <Text fill="#635e5e" layoutX="320.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location" wrappingWidth="106.49260711669922">
+                  <Text fx:id="locationTextView" fill="#635e5e" layoutX="320.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location" wrappingWidth="142.4925994873047">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Text>
-                  <Text fill="#635e5e" layoutX="420.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Start Date" wrappingWidth="75.29253387451172">
+                  <Text fx:id="startDateTextView" fill="#635e5e" layoutX="420.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Start Date" wrappingWidth="86.49254608154297">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Text>
-                  <Text fill="#635e5e" layoutX="532.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="End Date" wrappingWidth="75.29253387451172">
+                  <Text fx:id="endDateTextView" fill="#635e5e" layoutX="532.0" layoutY="34.0" strokeType="OUTSIDE" strokeWidth="0.0" text="End Date" wrappingWidth="83.29247283935547">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Text>
                </children>
             </HBox>
-            <GridPane alignment="CENTER">
-              <columnConstraints>
-                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
-              </columnConstraints>
-              <rowConstraints>
-                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
-              </rowConstraints>
-               <VBox.margin>
-                  <Insets top="10.0" />
-               </VBox.margin>
-            </GridPane>
+            <ScrollPane prefHeight="200.0" prefWidth="200.0">
+              <content>
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="695.0">
+                     <children>
+                        <GridPane fx:id="grid" alignment="CENTER" prefHeight="40.0" prefWidth="694.0">
+                          <columnConstraints>
+                            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                          </columnConstraints>
+                          <rowConstraints>
+                            <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                          </rowConstraints>
+                        </GridPane>
+                     </children>
+                  </AnchorPane>
+              </content>
+            </ScrollPane>
          </children>
       </VBox>
    </children>

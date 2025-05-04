@@ -7,6 +7,8 @@ public class Service {
     private String serviceName;
     private String serviceType;
     private String location;
+    private String group_id;
+    private String service_status;
     private LocalDate startDate;
     private LocalDate endDate;
     // TODO add volgroup id variable getters setters
@@ -61,4 +63,11 @@ public class Service {
         this.endDate = endDate;
     }
 
+    public String getGroup_id() {return group_id;}
+
+    public void setGroup_id(String group_id) {this.group_id = group_id;}
+
+    public String getService_status() {return service_status;}
+
+    public void setService_status(String service_status) {this.service_status = service_status;}
 }

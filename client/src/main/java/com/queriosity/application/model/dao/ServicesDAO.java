@@ -13,5 +13,7 @@ public interface ServicesDAO extends Remote {
     List<Service> getAllServicesByType(String serviceType);
 
     List<Service> searchServices();
+
+    List<Service> getAllServicesByGroup(String groupId) throws Exception;
 }
 
