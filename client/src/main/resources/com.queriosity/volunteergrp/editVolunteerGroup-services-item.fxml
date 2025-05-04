@@ -43,7 +43,7 @@
       </Text>
       <ImageView fitHeight="12.0" fitWidth="14.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../images/iconVProfile.png" />
+            <Image url="@../images/user.png" />
          </image>
          <effect>
             <ColorAdjust brightness="-0.73" />
@@ -56,7 +56,7 @@
       </Text>
       <ImageView fitHeight="17.0" fitWidth="22.0" layoutX="308.0" layoutY="24.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../images/3669413_location_ic_on_icon.png" />
+            <Image url="@../images/location_ic_on_icon.png" />
          </image>
          <effect>
             <ColorAdjust brightness="0.39" />
@@ -84,7 +84,7 @@
          <graphic>
             <ImageView fitHeight="18.0" fitWidth="21.0" pickOnBounds="true" preserveRatio="true">
                <image>
-                  <Image url="@../../images/326602_create_edit_pencil_write_icon.png" />
+                  <Image url="@../images/create_edit_pencil_write_icon.png" />
                </image>
                <effect>
                   <ColorAdjust brightness="0.37" />
