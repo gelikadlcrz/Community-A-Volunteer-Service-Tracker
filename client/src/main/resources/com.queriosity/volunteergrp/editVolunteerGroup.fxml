@@ -89,7 +89,7 @@
                               <Insets left="150.0" top="145.0" />
                            </StackPane.margin>
                         </Button>
-                        <Text fill="#8c8c8c" strokeType="OUTSIDE" strokeWidth="0.0" text="Volunteer Group" wrappingWidth="278.13677883148193">
+                        <Text fx:id="volunteerGroupTextView" fill="#8c8c8c" strokeType="OUTSIDE" strokeWidth="0.0" text="Volunteer Group" wrappingWidth="278.13677883148193">
                            <font>
                               <Font name="Century Gothic Bold" size="18.0" />
                            </font>
@@ -102,23 +102,26 @@
                </children>
             </HBox>
             <Line endX="629.19287109375" endY="-0.41424405574798584" startX="-100.0" stroke="#8c8c8c" strokeWidth="0.3" />
-            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="41.0" prefWidth="692.0" style="-fx-background-radius: 20; -fx-background-color: white;">
+            <HBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="42.0" prefWidth="708.0" style="-fx-background-radius: 20; -fx-background-color: white;">
                <VBox.margin>
                   <Insets top="10.0" />
                </VBox.margin>
                <children>
-                  <Button mnemonicParsing="false" onAction="#switchToServices" prefHeight="26.0" prefWidth="320.0" style="-fx-background-color: #c5c7c9; -fx-background-radius: 20;" text="Services" textFill="#636060">
+                  <Button fx:id="servicesButton" mnemonicParsing="false" onAction="#switchToServices" prefHeight="26.0" prefWidth="344.0" style="-fx-background-color: #c5c7c9; -fx-background-radius: 20;" text="Services" textFill="#636060">
                      <font>
                         <Font name="System Bold" size="12.0" />
                      </font>
                   </Button>
                   <Pane prefHeight="34.0" prefWidth="17.0" />
-                  <Button mnemonicParsing="false" onAction="#switchToMembers" prefHeight="26.0" prefWidth="320.0" style="-fx-background-color: transparent; -fx-background-repeat: 20;" text="Members" />
+                  <Button fx:id="membersButton" mnemonicParsing="false" onAction="#switchToMembers" prefHeight="26.0" prefWidth="320.0" style="-fx-background-color: transparent; -fx-background-repeat: 20;" text="Members" textFill="#636060">
+                     <font>
+                        <Font name="System Bold" size="12.0" />
+                     </font></Button>
                </children>
             </HBox>
-            <AnchorPane prefHeight="261.0" prefWidth="731.0">
+            <AnchorPane fx:id="switchAnchorPane" prefHeight="261.0" prefWidth="731.0">
                <VBox.margin>
-                  <Insets top="10.0" />
+                  <Insets />
                </VBox.margin>
             </AnchorPane>
          </children>
