@@ -3,6 +3,7 @@ package com.queriosity.application.model.dao;
 import com.queriosity.application.model.Service;
 
 import java.rmi.Remote;
+import java.sql.SQLException;
 import java.util.List;
 
 public interface ServicesDAO extends Remote {
@@ -15,5 +16,11 @@ public interface ServicesDAO extends Remote {
     List<Service> searchServices();
 
     List<Service> getAllServicesByGroup(String groupId) throws Exception;
+
+    List<Service> getServiceByStatus(String status);
+
+    void createService(Service service) throws SQLException;
+
+    void updateService(Service service) throws SQLException;
 }
 

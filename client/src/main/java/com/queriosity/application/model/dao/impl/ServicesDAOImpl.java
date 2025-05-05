@@ -65,6 +65,69 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
     }
 
+    @Override
+    public List<Service> getServiceByStatus(String status) {
+        List<Service> services = new ArrayList<>();
+        CallableStatement statement = null;
+        ResultSet result = null;
+        String procedureCall = "{CALL GetServicesByStatus(?)}";
+
+        try {
+        statement = (CallableStatement) connection.prepareCall(procedureCall);
+        statement.setString(1,status);
+        result = statement.executeQuery();
+
+            while (result.next()){
+            services.add(instantiateService(result));
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+        return services;
+    }
+
+    @Override
+    public void createService(Service service) throws SQLException {
+        CallableStatement statement = null;
+        String procedureCall = "{CALL CreateService(?,?,?,?,?,?,?,?)}";
+        try {
+            statement = (CallableStatement) connection.prepareCall(procedureCall);
+            statement.setString(1,service.getService_id());
+            statement.setString(2,service.getServiceName());
+            statement.setDate(3, java.sql.Date.valueOf(service.getStartDate()));
+            statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
+            statement.setString(5, service.getLocation());
+            statement.setString(6, service.getGroup_id());
+            statement.setString(7, service.getServiceType());
+            statement.setString(8, service.getService_status());
+            statement.execute();
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+    }
+
+    @Override
+    public void updateService(Service service) throws SQLException {
+        CallableStatement statement = null;
+        String procedureCall = "{CALL UpdateService(?,?,?,?,?,?,?,?)}";
+        try {
+            statement = (CallableStatement) connection.prepareCall(procedureCall);
+            statement.setString(1,service.getService_id());
+            statement.setString(2,service.getServiceName());
+            statement.setDate(3, java.sql.Date.valueOf(service.getStartDate()));
+            statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
+            statement.setString(5, service.getLocation());
+            statement.setString(6, service.getGroup_id());
+            statement.setString(7, service.getServiceType());
+            statement.setString(8, service.getService_status());
+            statement.execute();
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+
+    }
+
+
     private Service instantiateService(ResultSet rs) throws SQLException {
         Service service = new Service();
         service.setService_id(rs.getString("service_id"));
