@@ -33,6 +33,7 @@ public class CreateVolGrpController {
     private ServicesDAO servicesDAO = null;
 
     public void initialize(){
+
     }
 
     public void setCurrentUser(Volunteer currUser){
@@ -49,6 +50,7 @@ public class CreateVolGrpController {
         //not finished?
     }
 
+    @FXML
     public void handleCreateGroup(ActionEvent event){
         String groupname = inputGroupName.getText().trim();
         String selectedService = servicesChoiceBox.getValue().getService_id();
@@ -67,6 +69,7 @@ public class CreateVolGrpController {
             e.printStackTrace();
         }
     }
+    @FXML
     public void handleCreateServiceType(ActionEvent event){
 
     }

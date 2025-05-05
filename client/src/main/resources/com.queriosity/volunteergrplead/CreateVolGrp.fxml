@@ -27,12 +27,12 @@
                               <Insets top="20.0" />
                            </StackPane.margin>
                            <image>
-                              <Image url="@../../images/null_cover.png" />
+                              <Image url="@../images/null_cover.png" />
                            </image>
                         </ImageView>
                         <ImageView fx:id="groupProfileImg" fitHeight="72.0" fitWidth="74.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../images/null_profile.png" />
+                              <Image url="@../images/null_profile.png" />
                            </image>
                            <StackPane.margin>
                               <Insets right="425.0" top="85.0" />
@@ -91,10 +91,13 @@
                               </HBox>
                            </children>
                            <StackPane.margin>
-                              <Insets bottom="21.0" top="21.0" />
+                              <Insets />
                            </StackPane.margin>
                         </VBox>
                      </children>
+                     <HBox.margin>
+                        <Insets bottom="21.0" top="21.0" />
+                     </HBox.margin>
                   </StackPane>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
@@ -103,7 +106,7 @@
                            <children>
                               <Text fill="#545454" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 15;" text="Members">
                                  <VBox.margin>
-                                    <Insets left="14.0" top="14.0" />
+                                    <Insets />
                                  </VBox.margin>
                                  <font>
                                     <Font size="14.0" />
@@ -111,10 +114,13 @@
                               </Text>
                            </children>
                            <StackPane.margin>
-                              <Insets bottom="21.0" top="21.0" />
+                              <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
                            </StackPane.margin>
                         </VBox>
                      </children>
+                     <HBox.margin>
+                        <Insets bottom="21.0" top="21.0" />
+                     </HBox.margin>
                   </StackPane>
                </children>
             </HBox>
