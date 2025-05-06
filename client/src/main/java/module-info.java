@@ -14,6 +14,8 @@ module client {
 
     opens com.queriosity.application.controller to javafx.fxml, javafx.graphics;
     exports com.queriosity.application.controller to javafx.fxml, javafx.graphics;
+    exports com.queriosity.application.controller.VolunteerGroupTab to javafx.fxml, javafx.graphics;
+    opens com.queriosity.application.controller.VolunteerGroupTab to javafx.fxml, javafx.graphics;
 
 //    uncomment if naglagay kayo ng laman sa directories na to
 //    opens com.queriosity.volunteer.controller to javafx.fxml, javafx.graphics;

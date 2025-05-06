@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.shape.Line?>
+<?import javafx.scene.shape.Rectangle?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolunteerGroupTab.VolunteerGroupSearchResultTileController">
+    <children>
+        <StackPane prefHeight="150.0" prefWidth="437.0">
+            <children>
+                <AnchorPane>
+                    <children>
+                        <Text fill="#767676" layoutX="101.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="### Active Members">
+                            <font>
+                                <Font size="8.0" />
+                            </font>
+                        </Text>
+                        <Text fill="#767676" layoutX="188.0" layoutY="97.0" strokeType="OUTSIDE" strokeWidth="0.0" text="### Total Members">
+                            <font>
+                                <Font size="8.0" />
+                            </font>
+                        </Text>
+
+                        <!-- DIRECTS TO VOLUNTER GROUP DETAILED VIEW -->
+                        <Button fx:id="VolunteerGroupDetailsButton" alignment="CENTER" layoutX="317.0" layoutY="95.0" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="Join" textFill="WHITE">
+                            <font>
+                                <Font name="Century Gothic Bold" size="8.0" />
+                            </font>
+                        </Button>
+                        <Line endX="284.2000427246094" endY="7.62939453125E-6" layoutX="145.0" layoutY="80.0" startX="-149.8000030517578" startY="7.62939453125E-6" stroke="#a1a1a1" />
+
+                        <!-- TODO REPLACE WITH IMAGE VIEW -->
+                        <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#bfbfbf" height="63.0" layoutX="15.0" layoutY="48.0" stroke="TRANSPARENT" strokeType="INSIDE" width="68.0" />
+                        <Text fill="#898989" layoutX="98.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Group name here">
+                            <font>
+                                <Font name="System Bold" size="20.0" />
+                            </font>
+                        </Text>
+                    </children>
+                </AnchorPane>
+            </children>
+        </StackPane>
+    </children>
+</FlowPane>
