@@ -170,59 +170,45 @@
                                         </VBox>
                                     </children>
                                 </AnchorPane>
-                        <SplitPane dividerPositions="0.16961538461538458" orientation="VERTICAL" prefHeight="522.0" prefWidth="715.0">
+                        <SplitPane dividerPositions="0.184715821812596" orientation="VERTICAL" prefHeight="522.0" prefWidth="715.0">
                           <items>
-                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="108.0" prefWidth="714.0">
                                  <children>
                                     <TextField layoutX="7.0" layoutY="14.0" prefHeight="60.0" prefWidth="699.0">
                                        <padding>
-                                          <Insets left="15.0" top="10.0" />
+                                          <Insets left="15.0" top="20.0" />
                                        </padding>
                                     </TextField>
                                  </children>
                               </AnchorPane>
-                            <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
+                              <HBox prefHeight="391.0" prefWidth="714.0">
                                  <children>
-                                    <SplitPane dividerPositions="0.14505597014925375" orientation="VERTICAL" prefHeight="430.0" prefWidth="355.0">
-                                      <items>
-                                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                                             <children>
-                                                <Text layoutX="38.0" layoutY="39.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Discover" wrappingWidth="119.58160018920898">
-                                                   <font>
-                                                      <Font size="24.0" />
-                                                   </font>
-                                                </Text>
-                                                <Button layoutX="292.0" layoutY="17.0" mnemonicParsing="false" text="Ref" />
-                                             </children>
-                                          </AnchorPane>
-                                        <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="86.0" prefWidth="342.0">
-                                             <children>
-                                                <VBox prefHeight="364.0" prefWidth="355.0" />
-                                             </children>
-                                          </AnchorPane>
-                                      </items>
-                                    </SplitPane>
-                                    <SplitPane dividerPositions="0.14505597014925375" layoutX="355.0" orientation="VERTICAL" prefHeight="430.0" prefWidth="355.0">
-                                       <items>
-                                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="100.0" prefWidth="160.0">
-                                             <children>
-                                                <Text layoutX="34.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Active Services" wrappingWidth="187.58160018920898">
-                                                   <font>
-                                                      <Font size="24.0" />
-                                                   </font>
-                                                </Text>
-                                                <Button layoutX="292.0" layoutY="17.0" mnemonicParsing="false" text="Ref" />
-                                             </children>
-                                          </AnchorPane>
-                                          <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="86.0" prefWidth="342.0">
-                                             <children>
-                                                <VBox prefHeight="364.0" prefWidth="355.0" />
-                                             </children>
-                                          </AnchorPane>
-                                       </items>
-                                    </SplitPane>
+                                    <VBox prefHeight="422.0" prefWidth="361.0">
+                                       <children>
+                                          <Text fill="#8c8c8c" strokeType="OUTSIDE" strokeWidth="0.0" text="Discover">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets left="40.0" top="18.0" />
+                                             </VBox.margin>
+                                          </Text>
+                                       </children>
+                                    </VBox>
+                                    <VBox prefHeight="422.0" prefWidth="352.0">
+                                       <children>
+                                          <Text fill="#8c8c8c" strokeType="OUTSIDE" strokeWidth="0.0" text="Active Services">
+                                             <font>
+                                                <Font name="System Bold" size="24.0" />
+                                             </font>
+                                             <VBox.margin>
+                                                <Insets left="40.0" top="18.0" />
+                                             </VBox.margin>
+                                          </Text>
+                                       </children>
+                                    </VBox>
                                  </children>
-                              </AnchorPane>
+                              </HBox>
                           </items>
                         </SplitPane>
                             </children>

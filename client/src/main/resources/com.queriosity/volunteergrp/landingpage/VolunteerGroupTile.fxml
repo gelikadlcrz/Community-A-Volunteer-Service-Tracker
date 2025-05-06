@@ -33,7 +33,7 @@
                       </font>
                   </Button>
                   <Line endX="284.2000427246094" endY="7.62939453125E-6" layoutX="145.0" layoutY="80.0" startX="-149.8000030517578" startY="7.62939453125E-6" stroke="#a1a1a1" />
-
+                   
                    <!-- TODO REPLACE WITH IMAGE VIEW -->
                   <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#bfbfbf" height="63.0" layoutX="15.0" layoutY="48.0" stroke="TRANSPARENT" strokeType="INSIDE" width="68.0" />
                   <Text fill="#898989" layoutX="98.0" layoutY="70.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Group name here">
