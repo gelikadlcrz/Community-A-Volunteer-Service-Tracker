@@ -6,6 +6,8 @@ module client {
     requires javafx.base;
     requires java.rmi;
     requires mysql.connector.j;
+    // requires java.datatransfer;
+    requires java.desktop;
 
     opens com.queriosity.application to javafx.fxml, javafx.graphics;
     exports com.queriosity.application to javafx.fxml, javafx.graphics;
