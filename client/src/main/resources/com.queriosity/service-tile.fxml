@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.ServiceTileController">
+<FlowPane alignment="CENTER_LEFT" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="100.0" minWidth="430.0" prefHeight="100.0" prefWidth="430.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ServiceTileController">
    <children>
       <VBox fillWidth="false" maxHeight="100.0" prefHeight="100.0" prefWidth="278.0">
          <FlowPane.margin>
@@ -107,7 +107,7 @@
                   <Font name="Century Gothic" size="8.0" />
                </font>
             </Label>
-            <Button fx:id="btnViewServiceDetails" alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
+            <Button fx:id="btnViewServiceDetais" alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
                <font>
                   <Font name="Century Gothic Bold" size="8.0" />
                </font>

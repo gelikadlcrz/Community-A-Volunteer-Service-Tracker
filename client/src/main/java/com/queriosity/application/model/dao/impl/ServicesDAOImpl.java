@@ -26,8 +26,25 @@ public class ServicesDAOImpl implements ServicesDAO {
     }
 
     @Override
-    public List<Service> getAllServices() {
-        return List.of();
+    public List<Service> getAllServices() { // TODO Add other fields, CLean code
+        List<Service> services = new ArrayList<>();
+
+        try (java.sql.CallableStatement stmt = connection.prepareCall("{CALL GetAllServices()}")) {
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                Service service = new Service();
+                service.setServiceName(rs.getString("service_name"));
+                service.setLocation(rs.getString("location"));
+                service.setStartDate(rs.getDate("startdate").toLocalDate());
+                service.setService_status(rs.getString("service_status"));
+                services.add(service);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return services;
     }
 
     @Override
