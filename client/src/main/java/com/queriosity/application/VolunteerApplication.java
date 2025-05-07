@@ -36,7 +36,7 @@ public class VolunteerApplication extends Application {
     public void start(Stage stage) throws Exception {
         try {
             stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/DataBaseConnection.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/DataBaseConnection.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("Server Connection");
             stage.setResizable(false);
