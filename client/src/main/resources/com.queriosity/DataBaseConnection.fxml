@@ -33,23 +33,22 @@
                 <VBox.margin>
                     <Insets bottom="16.0" />
                 </VBox.margin>
-                <ImageView fx:id="userIcon" fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                     <Image url="@images/user.png" />
                     <HBox.margin>
                         <Insets right="12.0" />
                     </HBox.margin>
                 </ImageView>
-                <TextField fx:id="usernameTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="320.0" />
+                <TextField fx:id="usernameTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="320.0" promptText="Username" />
             </HBox>
             <HBox alignment="CENTER" layoutX="20.0" layoutY="202.0" prefHeight="32.0">
-                <ImageView fx:id="keyIcon" fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
+                <ImageView fitHeight="32.0" fitWidth="32.0" pickOnBounds="true" preserveRatio="true">
                     <HBox.margin>
-                        <Insets right="12.0"/>
+                        <Insets right="12.0" />
                     </HBox.margin>
-                    <Image url="@images/key.png"/>
+                    <Image url="@images/key.png" />
                 </ImageView>
-                <TextField fx:id="passwordTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity"
-                           minWidth="-Infinity" prefHeight="32.0" prefWidth="320.0"/>
+                <TextField fx:id="passwordTextField" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="32.0" prefWidth="320.0" promptText="Password" />
             </HBox>
             <Region prefHeight="32.0" />
 
@@ -64,7 +63,7 @@
         </VBox>
     </Pane>
 
-    <Text fx:id="footerMessage" layoutX="259.0" layoutY="382.0" styleClass="text" text="Connect now!" textAlignment="CENTER">
+    <Text layoutX="259.0" layoutY="382.0" styleClass="text" text="Connect now!" textAlignment="CENTER">
         <AnchorPane.bottomAnchor>14.0</AnchorPane.bottomAnchor>
         <AnchorPane.leftAnchor>259.0</AnchorPane.leftAnchor>
         <AnchorPane.rightAnchor>259.3857421875</AnchorPane.rightAnchor>

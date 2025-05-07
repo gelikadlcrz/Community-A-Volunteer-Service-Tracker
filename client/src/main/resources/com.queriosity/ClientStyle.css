@@ -1,6 +1,6 @@
 /* Background */
 .background {
-    -fx-background-color: #ebf0f3;
+    -fx-background-color: #EBF0F3;
 }
 
 /* Container Styling */
@@ -40,13 +40,13 @@
 .button:disabled {
     -fx-opacity: 0.3;
     -fx-text-fill: #666;
-    -fx-background-color: #b0b0b0;
+    -fx-background-color: #B0B0B0;
     -fx-cursor: not-allowed; /* Change cursor when hovered over a disabled button */
 }
 
 /* Connect Button */
 .button-connect {
-    -fx-background-color: #6a9a6b;
+    -fx-background-color: #5F886E;
     -fx-text-fill: white;
 }
 
