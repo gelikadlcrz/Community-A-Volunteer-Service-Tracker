@@ -12,12 +12,11 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
    <children>
-      <HBox prefHeight="600.0" prefWidth="950.0">
+      <HBox id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
-            <ImageView fitHeight="518.0" fitWidth="242.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="550.0" fitWidth="232.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@images/login-sign-img.png" />
                </image>
@@ -31,6 +30,9 @@
                            <image>
                               <Image url="@images/commUnityLogo.png" />
                            </image>
+                           <HBox.margin>
+                              <Insets right="15.0" top="15.0" />
+                           </HBox.margin>
                         </ImageView>
                      </children>
                   </HBox>
@@ -43,7 +45,7 @@
                         </Label>
                         <Label alignment="CENTER" layoutX="186.0" layoutY="23.0" text="Create an Account" textFill="#4b4b4b">
                            <font>
-                              <Font name="Century Gothic Bold" size="30.0" />
+                              <Font size="30.0" />
                            </font>
                         </Label>
                      </children>
@@ -59,13 +61,13 @@
                                           <Font name="Century Gothic" size="12.0" />
                                        </font>
                                     </TextField>
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" text="First Name" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
                                     <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" text="Last Name" />
                                  </children>
                               </AnchorPane>
                            </children>
@@ -79,13 +81,13 @@
                                           <Font name="Century Gothic" size="12.0" />
                                        </font>
                                     </TextField>
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" text="Contact Number" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
                                     <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" prefHeight="18.0" prefWidth="178.0" text="Date of Birth (YYYY/MM/DD)" />
                                  </children>
                               </AnchorPane>
                            </children>
@@ -93,7 +95,7 @@
                         <AnchorPane prefHeight="50.0" prefWidth="200.0">
                            <children>
                               <TextField alignment="CENTER" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="542.0" />
-                              <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                              <Label layoutX="28.0" layoutY="6.0" text="Home Address" />
                            </children>
                         </AnchorPane>
                         <HBox prefHeight="50.0" prefWidth="200.0">
@@ -105,18 +107,18 @@
                                           <Font name="Century Gothic" size="12.0" />
                                        </font>
                                     </TextField>
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" text="Password" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
                                     <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
-                                    <Label layoutX="28.0" layoutY="6.0" text="Label" />
+                                    <Label layoutX="28.0" layoutY="6.0" text="Confirm Password" />
                                  </children>
                               </AnchorPane>
                            </children>
                         </HBox>
-                        <Button mnemonicParsing="false" prefHeight="25.0" prefWidth="200.0" text="Button">
+                        <Button mnemonicParsing="false" onMouseClicked="#createAccount" prefHeight="25.0" prefWidth="200.0" text="Button">
                            <VBox.margin>
                               <Insets top="30.0" />
                            </VBox.margin>
@@ -150,7 +152,7 @@
             </VBox>
          </children>
          <padding>
-            <Insets bottom="40.0" left="30.0" right="30.0" top="40.0" />
+            <Insets right="10.0" />
          </padding>
       </HBox>
    </children>
