@@ -3,6 +3,8 @@ package com.queriosity.application.controller.VolunteerGroupTab;
 import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -15,10 +17,11 @@ import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
-/**
- * Display top 3 latest volunteer groups with their corresponding active members and total members
- */
+// TODO Number of Active Members, Search function, Active Services
 public class VolunteerGroupTileController {
 
     @FXML Text groupNameTextD;
@@ -27,7 +30,7 @@ public class VolunteerGroupTileController {
     @FXML ImageView groupImageViewD;
     @FXML Button VolunteerGroupDetailsButton;
 
-    private VolunteerGroup volunteerGroup;
+    VolunteerGroupDAOImpl volunteerGroupService = new VolunteerGroupDAOImpl();
 
     public void initialize(){
         VolunteerGroupDetailsButton.setOnAction(actionEvent -> {
@@ -41,9 +44,6 @@ public class VolunteerGroupTileController {
                 Stage secondStage = new Stage();
                 secondStage.setScene(secondScene);
                 secondStage.show();
-
-
-
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -51,17 +51,44 @@ public class VolunteerGroupTileController {
 
     }
 
-    public void setGroup(VolunteerGroup volunteerGroup){
+    private Connection connect() {
+        try {
+            String url = "jdbc:mysql://127.0.0.1:3306/Queriosity";
+            String user = "root";
+            String password = "";
+            return DriverManager.getConnection(url, user, password);
+        } catch (SQLException e) {
+            System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+    public void setGroup(VolunteerGroup volunteerGroup) throws SQLException {
         System.out.println("Loaded vol group: " + volunteerGroup.getGroupName());
 
+        Connection conn = connect();
+        if (conn == null) {
+            System.err.println("Failed to connect to database");
+        }
+
+        volunteerGroupService = new VolunteerGroupDAOImpl(conn);
         String groupName = volunteerGroup.getGroupName();
-        //TODO Create a stored procedure that counts the number of members and active ones, Image for group
-        //String activeMem = volunteerGroup...
-        //String totalMem = volunteerGroup...
-        //Image image = volunteerGroup.getImage if meron
+
+        int totalMembers = volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id());
+
         groupNameTextD.setText(groupName);
-//        ActiveMemTextD.setText(activeMem);
-//        TotalMemTextD.setText(totalMem);
+        TotalMemTextD.setText(String.valueOf(totalMembers) + " Total Members");
+
+        //TODO Create a stored procedure that counts active members of this group
+
+        try {
+            if (conn != null && !conn.isClosed()) {
+                conn.close();
+            }
+        } catch (SQLException e) {
+            System.err.println("Error closing connection: " + e.getMessage());
+        }
     }
 
 }
