@@ -33,16 +33,11 @@
                   <Pane prefHeight="55.0" prefWidth="224.0" style="-fx-background-color: #ffffff;">
                      <children>
                         <Separator orientation="VERTICAL" prefHeight="491.0" prefWidth="6.0" />
-                        <TextField cacheShape="false" centerShape="false" focusTraversable="false" layoutX="17.0" layoutY="16.0" minWidth="150.0" prefHeight="25.0" prefWidth="171.0" promptText="Search service" scaleShape="false">
+                        <TextField fx:id="searchServiceField" cacheShape="false" centerShape="false" focusTraversable="false" layoutX="17.0" layoutY="16.0" minWidth="150.0" prefHeight="25.0" prefWidth="171.0" promptText="Search service" scaleShape="false">
                            <font>
                               <Font name="Century Gothic" size="12.0" />
                            </font>
                         </TextField>
-                        <ImageView fitHeight="17.0" fitWidth="15.0" layoutX="193.0" layoutY="22.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@images/iconSearch.png" />
-                           </image>
-                        </ImageView>
                      </children>
                   </Pane>
                   <Pane prefHeight="148.0" prefWidth="193.0" style="-fx-border-radius: 5,5,5,5; -fx-border-color: #c5c5c5;">
@@ -81,6 +76,15 @@
                   </Pane>
                </children>
             </VBox>
+            <Button fx:id="searchButton" layoutX="677.0" layoutY="18.0" mnemonicParsing="false" prefHeight="23.0" prefWidth="25.0" style="-fx-background-color: transparent;">
+                <graphic>
+                    <ImageView fitHeight="16.0" fitWidth="16.0">
+                        <image>
+                            <Image url="@images/iconSearch.png" />
+                        </image>
+                    </ImageView>
+                </graphic>
+            </Button>
             </children>
         </Pane>
     </children>

@@ -48,9 +48,9 @@ public class HomepageController {
             }
         });
 
-        btnViewProfile.setOnAction(actionEvent -> {
+        btnViewProfile.setOnAction(actionEvent -> { // VIEW PROFILE
             try {
-                onbtnVolGroupClick();
+                onBtnViewProfile();
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -75,7 +75,7 @@ public class HomepageController {
         hBoxMainRight.getChildren().add(content);
     }
     public void onBtnViewProfile() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/landingpage/VolunteerGroupLandingPage.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("")); // ADD PROFILE FXML HERE
         Parent content = loader.load();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
