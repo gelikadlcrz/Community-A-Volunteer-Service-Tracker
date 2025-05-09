@@ -2,6 +2,7 @@ package com.queriosity.application.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import com.queriosity.application.model.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 
 public class SignUpPageController {
@@ -14,7 +15,7 @@ public class SignUpPageController {
      * @param event
      */
     @FXML
-    public void goToLogin(ActionEvent event) {
+    public void goToLogin(MouseEvent event) {
 
     }
 
@@ -23,7 +24,10 @@ public class SignUpPageController {
      * @param event
      */
     @FXML
-    public void createAccount(ActionEvent event) {
+    public void createAccount(MouseEvent event) {
+
+
+
         //sql statement
 
 

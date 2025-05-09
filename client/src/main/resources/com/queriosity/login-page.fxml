@@ -1,18 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
    <children>
       <HBox id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
@@ -36,7 +30,7 @@
                         </ImageView>
                      </children>
                   </HBox>
-                  <Label alignment="TOP_CENTER" prefHeight="72.0" prefWidth="658.0" text="Log in">
+                  <Label alignment="TOP_CENTER" prefHeight="76.0" prefWidth="658.0" text="Log in">
                      <font>
                         <Font name="System Bold" size="30.0" />
                      </font>
@@ -57,6 +51,19 @@
                      <children>
                         <Label layoutX="202.0" layoutY="-9.0" text="Password" />
                         <PasswordField layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="104.0" prefWidth="658.0">
+                     <children>
+                        <Label layoutX="225.0" layoutY="70.0" text="Don't Have an account?">
+                           <font>
+                              <Font size="14.0" />
+                           </font></Label>
+                        <Label layoutX="380.0" layoutY="70.0" onMouseClicked="#goToSignup" text="Sign-up!" textFill="#093bff">
+                           <font>
+                              <Font size="14.0" />
+                           </font></Label>
+                        <Button layoutX="355.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToHomepage" prefHeight="25.0" prefWidth="102.0" text="Log in" />
                      </children>
                   </AnchorPane>
                </children>
