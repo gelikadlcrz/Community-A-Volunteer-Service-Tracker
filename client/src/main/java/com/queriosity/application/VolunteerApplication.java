@@ -14,31 +14,13 @@ public class VolunteerApplication extends Application {
         launch(args);
     }
 
-    public void displayMenu() {}
-
-    public void displayAllVolunteerGroups() {}
-
-    public void displayAllJoinedGroups() {}
-
-    public void joinVolunteerGroup() {}
-
-    public void displayServicesOfAVolunteerGroup(String groupName) {}
-
-    public void joinServiceOfVolunteerGroup() {}
-
-    public void createNewVolunteerGroup() {}
-
-    public void leaveGroup() {}
-
-    public void editPersonalInformation() {}
-
     @Override
     public void start(Stage stage) throws Exception {
         try {
             stage = new Stage();
             FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/DataBaseConnection.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle("Server Connection");
+            stage.setTitle("SQL Connection");
             stage.setResizable(false);
             stage.setScene(scene);
             stage.show();
