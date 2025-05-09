@@ -8,7 +8,7 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
    <children>
-      <HBox id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
+      <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
             <ImageView fitHeight="550.0" fitWidth="232.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -32,12 +32,12 @@
                   </HBox>
                   <AnchorPane prefHeight="92.0" prefWidth="658.0">
                      <children>
-                        <Label alignment="CENTER" layoutX="252.0" layoutY="5.0" text="Join Our Community!" textFill="#4b4b4b">
+                        <Label alignment="CENTER" layoutX="273.0" text="Join Our Community!" textFill="#4b4b4b">
                            <font>
                               <Font name="Century Gothic" size="15.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER" layoutX="186.0" layoutY="23.0" text="Create an Account" textFill="#4b4b4b">
+                        <Label alignment="CENTER" layoutX="207.0" layoutY="18.0" text="Create an Account" textFill="#4b4b4b">
                            <font>
                               <Font size="30.0" />
                            </font>
@@ -50,7 +50,7 @@
                            <children>
                               <AnchorPane prefHeight="50.0" prefWidth="294.0">
                                  <children>
-                                    <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0">
+                                    <TextField fx:id="fnameTextField" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0">
                                        <font>
                                           <Font name="Century Gothic" size="12.0" />
                                        </font>
@@ -60,7 +60,7 @@
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
-                                    <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
+                                    <TextField fx:id="lnameTextField" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
                                     <Label layoutX="28.0" layoutY="6.0" text="Last Name" />
                                  </children>
                               </AnchorPane>
@@ -70,7 +70,7 @@
                            <children>
                               <AnchorPane prefHeight="50.0" prefWidth="294.0">
                                  <children>
-                                    <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0">
+                                    <TextField fx:id="conNumTextField" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0">
                                        <font>
                                           <Font name="Century Gothic" size="12.0" />
                                        </font>
@@ -80,15 +80,15 @@
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
-                                    <TextField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
                                     <Label layoutX="28.0" layoutY="6.0" prefHeight="18.0" prefWidth="178.0" text="Date of Birth (YYYY/MM/DD)" />
+                                    <DatePicker fx:id="dateOfBirthPicker" layoutX="28.0" layoutY="23.0" prefHeight="25.0" prefWidth="250.0" />
                                  </children>
                               </AnchorPane>
                            </children>
                         </HBox>
                         <AnchorPane prefHeight="50.0" prefWidth="200.0">
                            <children>
-                              <TextField alignment="CENTER" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="542.0" />
+                              <TextField fx:id="addressTextField" alignment="CENTER" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="542.0" />
                               <Label layoutX="28.0" layoutY="6.0" text="Home Address" />
                            </children>
                         </AnchorPane>
@@ -97,18 +97,18 @@
                               <AnchorPane prefHeight="50.0" prefWidth="294.0">
                                  <children>
                                     <Label layoutX="28.0" layoutY="6.0" text="Password" />
-                                    <PasswordField layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
+                                    <PasswordField fx:id="pwTextField" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="250.0" />
                                  </children>
                               </AnchorPane>
                               <AnchorPane prefHeight="50.0" prefWidth="308.0">
                                  <children>
                                     <Label layoutX="28.0" layoutY="6.0" text="Confirm Password" />
-                                    <PasswordField layoutX="28.0" layoutY="23.0" prefHeight="25.0" prefWidth="250.0" />
+                                    <PasswordField fx:id="confirmTextField" layoutX="28.0" layoutY="23.0" prefHeight="25.0" prefWidth="250.0" />
                                  </children>
                               </AnchorPane>
                            </children>
                         </HBox>
-                        <Button mnemonicParsing="false" onMouseClicked="#createAccount" prefHeight="25.0" prefWidth="200.0" text="Button">
+                        <Button mnemonicParsing="false" onMouseClicked="#createAccount" prefHeight="25.0" prefWidth="200.0" text="Create Account">
                            <VBox.margin>
                               <Insets top="30.0" />
                            </VBox.margin>

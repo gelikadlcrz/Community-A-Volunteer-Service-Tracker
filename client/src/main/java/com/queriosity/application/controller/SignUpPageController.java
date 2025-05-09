@@ -2,13 +2,26 @@ package com.queriosity.application.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import com.queriosity.application.model.*;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.util.StringConverter;
+
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 
 public class SignUpPageController {
 
-    @FXML
-    HBox logSignContainer;
+    @FXML public TextField fnameTextField;
+    @FXML public TextField lnameTextField;
+    @FXML public TextField conNumTextField;
+    @FXML public DatePicker dateOfBirthPicker;
+    @FXML public TextField addressTextField;
+    @FXML public PasswordField pwTextField;
+    @FXML public PasswordField confirmTextField;
+    @FXML public HBox logSignContainer;
 
     /**
      * Goes back to Login page
@@ -28,14 +41,35 @@ public class SignUpPageController {
 
 
 
-        //sql statement
-
-
     }
 
     @FXML
     public void initialize() {
 
+        /* Change default mm/dd/yyyy to <pattern> */
+        dateOfBirthPicker.setConverter(new StringConverter<LocalDate>() {
+
+            final String pattern = "yyyy/mm/dd";
+            DateTimeFormatter dtf = DateTimeFormatter.ofPattern(pattern);
+
+            // {dateOfBirthPicker.setPromptText(pattern);}
+
+            @Override
+            public String toString(LocalDate localDate) {
+                if (localDate != null)
+                    return dtf.format(localDate);
+                else
+                    return "";
+            }
+
+            @Override
+            public LocalDate fromString(String s) {
+                if (s != null && !s.isEmpty())
+                    return LocalDate.parse(s);
+                else
+                    return null;
+            }
+        });
     }
 
 }

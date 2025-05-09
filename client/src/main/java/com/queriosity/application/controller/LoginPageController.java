@@ -1,9 +1,17 @@
 package com.queriosity.application.controller;
 
 import javafx.fxml.FXML;
+import javafx.scene.control.PasswordField;
+import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
 
 public class LoginPageController {
+
+    @FXML public TextField fNameTextField;
+    @FXML public TextField lNameTextField;
+    @FXML public PasswordField pwTextField;
+    @FXML public HBox logSignContainer;
 
     /**
      * Goes to sign-up page
@@ -22,6 +30,12 @@ public class LoginPageController {
     @FXML
     public void goToHomepage(MouseEvent event) {
 
+    }
+
+    @FXML
+    public void initialize() {
+
+        logSignContainer.setStyle("-fx-border-radius: 18 18 18 18;");
     }
 
 }

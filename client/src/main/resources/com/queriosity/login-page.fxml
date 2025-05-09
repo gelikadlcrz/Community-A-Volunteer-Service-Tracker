@@ -17,7 +17,7 @@
             </ImageView>
             <VBox prefHeight="200.0" prefWidth="700.0">
                <children>
-                  <HBox prefHeight="98.0" prefWidth="658.0">
+                  <HBox prefHeight="122.0" prefWidth="658.0">
                      <children>
                         <Pane prefHeight="91.0" prefWidth="318.0" />
                         <ImageView fitHeight="62.0" fitWidth="325.0" pickOnBounds="true" preserveRatio="true">
@@ -37,33 +37,26 @@
                   </Label>
                   <AnchorPane prefHeight="53.0" prefWidth="658.0">
                      <children>
-                        <TextField layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
+                        <TextField fx:id="fNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
                         <Label layoutX="202.0" layoutY="-9.0" text="First Name" />
                      </children>
                   </AnchorPane>
                   <AnchorPane prefHeight="52.0" prefWidth="658.0">
                      <children>
-                        <TextField layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
+                        <TextField fx:id="lNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
                         <Label layoutX="202.0" layoutY="-9.0" text="Last Name" />
                      </children>
                   </AnchorPane>
                   <AnchorPane prefHeight="38.0" prefWidth="658.0">
                      <children>
                         <Label layoutX="202.0" layoutY="-9.0" text="Password" />
-                        <PasswordField layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />
+                        <PasswordField fx:id="pwTextField" layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />
                      </children>
                   </AnchorPane>
                   <AnchorPane prefHeight="104.0" prefWidth="658.0">
                      <children>
-                        <Label layoutX="225.0" layoutY="70.0" text="Don't Have an account?">
-                           <font>
-                              <Font size="14.0" />
-                           </font></Label>
-                        <Label layoutX="380.0" layoutY="70.0" onMouseClicked="#goToSignup" text="Sign-up!" textFill="#093bff">
-                           <font>
-                              <Font size="14.0" />
-                           </font></Label>
-                        <Button layoutX="355.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToHomepage" prefHeight="25.0" prefWidth="102.0" text="Log in" />
+                        <Button layoutX="357.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToHomepage" prefHeight="25.0" prefWidth="100.0" text="Log in" />
+                        <Button layoutX="202.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToSignup" prefHeight="25.0" prefWidth="100.0" text="Sign up" />
                      </children>
                   </AnchorPane>
                </children>
