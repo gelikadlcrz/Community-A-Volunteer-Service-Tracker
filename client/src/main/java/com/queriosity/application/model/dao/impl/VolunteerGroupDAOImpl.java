@@ -5,6 +5,7 @@ import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
@@ -22,8 +23,23 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
-    public List<VolunteerGroup> getAllVolunteerGroups() {
-        return List.of();
+    public List<VolunteerGroup> getAllVolunteerGroups() { // FOR TESTING, this should be its own method, maybe getDiscoverVolunteerGroups
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT * FROM volunteer_groups LIMIT 3";
+        try {
+             PreparedStatement stmt = connection.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery();
+                while (rs.next()) {
+                VolunteerGroup group = new VolunteerGroup();
+                group.setGroup_id(rs.getString("volunteergrp_id"));
+                group.setGroupName(rs.getString("volunteergrp_name"));
+                groups.add(group);
+                System.out.println("Fetched + " + group.getGroupName());
+                }
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
     }
 
     @Override
