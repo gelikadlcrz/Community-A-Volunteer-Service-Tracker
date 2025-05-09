@@ -1,21 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.control.Separator?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.TilePane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<HBox fx:id="hBoxActiveServices" fillHeight="false" layoutX="-1.0" layoutY="-3.0" minWidth="720.0" prefHeight="519.0" prefWidth="729.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ActiveServicesController">
+<HBox fx:id="hBoxActiveServices" fillHeight="false" layoutX="-1.0" layoutY="-3.0" minWidth="720.0" prefHeight="519.0" prefWidth="729.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ActiveServicesController">
     <children>
         <Pane minWidth="460.0" prefHeight="493.0" prefWidth="717.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
             <HBox.margin>
@@ -34,7 +25,7 @@
                 </ImageView>
             <ScrollPane fitToWidth="true" layoutX="17.0" layoutY="43.0" prefWidth="454.0">
                <content>
-                      <TilePane fx:id="tilePaneActiveServicesHome" prefColumns="1" prefHeight="436.0" prefRows="0" prefWidth="455.0" style="-fx-background-color: #FFFFFF;" vgap="10.0" />
+                      <TilePane fx:id="tilePaneActiveServicesHome" focusTraversable="true" prefColumns="1" prefHeight="436.0" prefRows="0" prefWidth="455.0" style="-fx-background-color: #FFFFFF;" vgap="10.0" />
                </content>
             </ScrollPane>
             <VBox alignment="TOP_CENTER" fillWidth="false" layoutX="488.0" layoutY="1.0" prefHeight="223.0" prefWidth="205.0" scaleShape="false" style="-fx-background-color: #ffffff;">
