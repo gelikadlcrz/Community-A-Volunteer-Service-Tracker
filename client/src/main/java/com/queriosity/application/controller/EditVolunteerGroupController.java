@@ -8,7 +8,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.ImagePattern;
@@ -16,7 +15,6 @@ import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
 import java.io.File;
 import java.io.IOException;
-import java.rmi.RemoteException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -25,7 +23,6 @@ import java.util.Optional;
 
 import javafx.scene.image.Image;
 import javafx.scene.shape.Rectangle;
-import javafx.stage.Stage;
 
 
 public class EditVolunteerGroupController {
@@ -189,7 +186,7 @@ public class EditVolunteerGroupController {
         servicesButton.setStyle("-fx-background-color:transparent ; -fx-text-fill:#636060; " +
                 "-fx-background-radius: 10; -fx-font-weight: bold; ");
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.queriosity/volunteergrp/editVolunteerGroup-members.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup-members.fxml"));
         Parent childRoot = null;
         try {
             childRoot = loader.load();
@@ -208,7 +205,7 @@ public class EditVolunteerGroupController {
         membersButton.setStyle("-fx-background-color:transparent ; -fx-text-fill:#636060; " +
                 "-fx-background-radius: 10; -fx-font-weight: bold; ");
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com.queriosity/volunteergrp/editVolunteerGroup-services.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup-services.fxml"));
         Parent childRoot;
         try {
             childRoot = loader.load();
