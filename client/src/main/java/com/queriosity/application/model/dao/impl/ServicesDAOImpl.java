@@ -1,6 +1,7 @@
 package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
+import com.queriosity.application.model.Recipient;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.Service;
 
@@ -24,18 +25,14 @@ public class ServicesDAOImpl implements ServicesDAO {
     }
 
     @Override
-    public List<Service> getAllServices() { // TODO Add other fields, CLean code
+    public List<Service> getAllServices() {
         List<Service> services = new ArrayList<>();
 
         try (java.sql.CallableStatement stmt = connection.prepareCall("{CALL GetAllServices()}")) {
             ResultSet rs = stmt.executeQuery();
 
             while (rs.next()) {
-                Service service = new Service();
-                service.setServiceName(rs.getString("service_name"));
-                service.setLocation(rs.getString("location"));
-                service.setStartDate(rs.getDate("startdate").toLocalDate());
-                service.setService_status(rs.getString("service_status"));
+                Service service = instantiateService(rs);
                 services.add(service);
             }
         } catch (SQLException e) {
@@ -88,9 +85,9 @@ public class ServicesDAOImpl implements ServicesDAO {
         String procedureCall = "{CALL GetServicesByStatus(?)}";
 
         try {
-        statement = (CallableStatement) connection.prepareCall(procedureCall);
-        statement.setString(1,status);
-        result = statement.executeQuery();
+            statement = (CallableStatement) connection.prepareCall(procedureCall);
+            statement.setString(1,status);
+            result = statement.executeQuery();
 
             while (result.next()){
             services.add(instantiateService(result));
@@ -98,6 +95,27 @@ public class ServicesDAOImpl implements ServicesDAO {
         } catch (SQLException e){
             e.printStackTrace();
         }
+        return services;
+    }
+
+    @Override
+    public List<Service> getServicePerVolunteer(String volId) {
+        CallableStatement statement = null;
+        List<Service> services = new ArrayList<>();
+        ResultSet result = null;
+        String procedureCall = "{CALL GetServicePerVolunteer(?)}";
+        try {
+            statement= (CallableStatement) connection.prepareCall(procedureCall);
+            statement.setString(1,volId);
+            result = statement.executeQuery();
+            while (result.next()){
+                services.add(instantiateService(result));
+            }
+
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+
         return services;
     }
 

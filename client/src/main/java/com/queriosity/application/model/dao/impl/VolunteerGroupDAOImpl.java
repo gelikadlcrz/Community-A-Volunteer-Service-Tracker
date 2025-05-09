@@ -5,6 +5,7 @@ import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
 import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
@@ -22,8 +23,53 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
-    public List<VolunteerGroup> getAllVolunteerGroups() {
-        return List.of();
+    public List<VolunteerGroup> getAllVolunteerGroups() { // FOR TESTING, this should be its own method, maybe getDiscoverVolunteerGroups
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT * FROM volunteer_groups";
+        try {
+             PreparedStatement stmt = connection.prepareStatement(query);
+             ResultSet rs = stmt.executeQuery();
+                while (rs.next()) {
+                VolunteerGroup group = new VolunteerGroup();
+                group.setGroup_id(rs.getString("volunteergrp_id"));
+                group.setGroupName(rs.getString("volunteergrp_name"));
+                groups.add(group);
+                System.out.println("Fetched + " + group.getGroupName());
+                }
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
+    }
+
+    @Override
+    public int getTotalMembers(String group_id) throws SQLException {
+        int totalMembers = 0;
+
+        if (connection == null || connection.isClosed()) {
+            throw new SQLException("Database connection is not available");
+        }
+
+        String procedureCall = "{CALL getTotalMembers(?)}";
+
+        try (CallableStatement statement = connection.prepareCall(procedureCall)) {
+            statement.setString(1, group_id);
+
+            boolean hasResults = statement.execute();
+
+            if (hasResults) {
+                try (ResultSet rs = statement.getResultSet()) {
+                    if (rs.next()) {
+                        totalMembers = rs.getInt(1);
+                        System.out.println("Total members: " + totalMembers);
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return totalMembers;
     }
 
     @Override

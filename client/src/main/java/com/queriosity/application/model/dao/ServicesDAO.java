@@ -19,6 +19,8 @@ public interface ServicesDAO extends Remote {
 
     List<Service> getServiceByStatus(String status);
 
+    List<Service> getServicePerVolunteer(String volId);
+
     void createService(Service service) throws SQLException;
 
     void updateService(Service service) throws SQLException;
