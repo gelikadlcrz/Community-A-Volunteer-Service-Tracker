@@ -8,7 +8,7 @@
 
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
    <children>
-      <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
+      <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="30.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
             <ImageView fitHeight="550.0" fitWidth="232.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -32,14 +32,14 @@
                   </HBox>
                   <AnchorPane prefHeight="92.0" prefWidth="658.0">
                      <children>
-                        <Label alignment="CENTER" layoutX="273.0" text="Join Our Community!" textFill="#4b4b4b">
+                        <Label alignment="CENTER" layoutX="259.0" layoutY="4.0" text="Join Our Community!" textFill="#4b4b4b">
                            <font>
                               <Font name="Century Gothic" size="15.0" />
                            </font>
                         </Label>
-                        <Label alignment="CENTER" layoutX="207.0" layoutY="18.0" text="Create an Account" textFill="#4b4b4b">
+                        <Label alignment="CENTER" layoutX="200.0" layoutY="23.0" text="Create an Account" textFill="#4b4b4b">
                            <font>
-                              <Font size="30.0" />
+                              <Font name="System Bold" size="30.0" />
                            </font>
                         </Label>
                      </children>

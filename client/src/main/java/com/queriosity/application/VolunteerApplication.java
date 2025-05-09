@@ -19,25 +19,16 @@ public class VolunteerApplication extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        try {
-            stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/signup-page.fxml"));
-            Scene scene = new Scene(fxmlLoader.load());
+        stage = new Stage();
+        FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/login-page.fxml"));
+        Scene scene = new Scene(fxmlLoader.load());
 
-            stage.setTitle("Queriosity Volunteer Application");
-            stage.setResizable(false);
-            stage.setScene(scene);
+        stage.setTitle("Queriosity Volunteer Application");
+        stage.setResizable(false);
+        stage.setScene(scene);
 
-            stage.show();
+        stage.show();
 
-
-        } catch (IOException ioe) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
-            alert.showAndWait();
-        }
 
     }
 }

@@ -2,13 +2,19 @@ package com.queriosity.application.controller;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import com.queriosity.application.model.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
+import javafx.stage.Stage;
 import javafx.util.StringConverter;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
@@ -30,6 +36,19 @@ public class SignUpPageController {
     @FXML
     public void goToLogin(MouseEvent event) {
 
+        try {
+
+            /* Switch scene */
+            Parent root = FXMLLoader.load(getClass().getResource("/com/queriosity/login-page.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+
+            System.err.println("Could not find FXML");
+            throw new RuntimeException(e);
+        }
     }
 
     /**
