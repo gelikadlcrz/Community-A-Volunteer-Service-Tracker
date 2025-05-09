@@ -10,8 +10,7 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
-<AnchorPane prefHeight="269.0" prefWidth="357.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.volunteergrplead.CreateServiceType">
+<AnchorPane prefHeight="269.0" prefWidth="357.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.CreateServiceTypeController">
    <children>
       <VBox prefHeight="269.0" prefWidth="357.0" spacing="8.0" style="-fx-background-color: EBF0F3;" AnchorPane.topAnchor="0.0">
          <children>
@@ -21,13 +20,13 @@
                </font>
             </Text>
             <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Service Type Name" />
-            <TextField />
+            <TextField fx:id="inputServiceTypeName" />
             <Text layoutX="10.0" layoutY="23.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Description" />
-            <TextArea prefHeight="200.0" prefWidth="200.0" />
+            <TextArea fx:id="inputServiceDescription" prefHeight="200.0" prefWidth="200.0" />
             <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="10.0">
                <children>
-                  <Button layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="160.0" style="-fx-text-fill: white; -fx-background-color: #853D3E;" text="Cancel" />
-                  <Button layoutX="110.0" layoutY="18.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="163.0" style="-fx-text-fill: white; -fx-background-color: #5F886E;" text="Add" />
+                  <Button fx:id="cancelButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#handleCancel" prefHeight="26.0" prefWidth="160.0" style="-fx-text-fill: white; -fx-background-color: #853D3E;" text="Cancel" />
+                  <Button fx:id="addButton" layoutX="110.0" layoutY="18.0" mnemonicParsing="false" onAction="#handleAddService" prefHeight="26.0" prefWidth="163.0" style="-fx-text-fill: white; -fx-background-color: #5F886E;" text="Add" />
                </children>
             </HBox>
          </children>

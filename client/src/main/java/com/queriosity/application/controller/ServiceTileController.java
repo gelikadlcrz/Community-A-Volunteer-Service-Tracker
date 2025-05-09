@@ -3,11 +3,11 @@ package com.queriosity.application.controller;
 import com.queriosity.application.model.Service;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.paint.Color;
 
-import java.awt.*;
 import java.io.IOException;
 
 public class ServiceTileController {
@@ -16,7 +16,8 @@ public class ServiceTileController {
     @FXML Label labelServiceDate;
     @FXML Label labelServiceStatus;
     @FXML Label labelGroupName;
-    @FXML Button btnViewServiceDetails;
+    @FXML
+    Button btnViewServiceDetails;
     @FXML Label labelServiceName;
 
     public void setService(Service service){

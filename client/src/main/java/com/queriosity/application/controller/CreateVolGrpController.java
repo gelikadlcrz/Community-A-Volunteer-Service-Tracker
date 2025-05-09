@@ -6,6 +6,9 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
@@ -13,8 +16,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.Service;
+import javafx.stage.Stage;
 
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.util.List;
 
@@ -70,7 +75,13 @@ public class CreateVolGrpController {
         }
     }
     @FXML
-    public void handleCreateServiceType(ActionEvent event){
+    public void toCreateServiceTypeTile(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("com.queriosity/volunteergrplead/CreateServiceType.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Create Service Type");
 
     }
     public void showAlert(String title, String message){
@@ -80,4 +91,5 @@ public class CreateVolGrpController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
 }
