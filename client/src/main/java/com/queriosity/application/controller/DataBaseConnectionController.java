@@ -1,11 +1,14 @@
 package com.queriosity.application.controller;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.*;
@@ -96,10 +99,10 @@ public class DataBaseConnectionController {
 
     private void toSignUp(Connection connection) {
         System.out.println("TO SIGN UP");
-        /*try {
+        try {
             Stage stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/placeVolunteerSignUpFXML_Here.fxml"));
-            SignUpController signUpController = fxmlLoader.getController();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
+            SignUpPageController signUpController = fxmlLoader.getController();
             signUpController.setConnection(connection); // pass SQL connection to the next fxml
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("Server Connection");
@@ -108,7 +111,7 @@ public class DataBaseConnectionController {
             stage.show();
         } catch (IOException ioe) {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
-        }*/
+        }
     }
 
     protected static void showErrorDialog(String title, String message) {

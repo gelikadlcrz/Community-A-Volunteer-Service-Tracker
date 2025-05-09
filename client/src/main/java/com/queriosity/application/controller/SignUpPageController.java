@@ -4,10 +4,14 @@ import javafx.fxml.FXML;
 import com.queriosity.application.model.*;
 import javafx.scene.layout.HBox;
 
+import java.sql.Connection;
+
 public class SignUpPageController {
 
     @FXML
     HBox logSignContainer;
+
+    private Connection connection;
 
     /**
      * Goes back to Login page
@@ -34,4 +38,7 @@ public class SignUpPageController {
 
     }
 
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
 }
