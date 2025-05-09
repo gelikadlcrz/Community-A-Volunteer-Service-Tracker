@@ -22,5 +22,7 @@ public interface ServicesDAO extends Remote {
     void createService(Service service) throws SQLException;
 
     void updateService(Service service) throws SQLException;
+
+    boolean createServiceType(String serviceTypeName, String description);
 }
 

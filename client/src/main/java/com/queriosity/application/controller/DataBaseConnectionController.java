@@ -2,6 +2,7 @@ package com.queriosity.application.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -20,7 +21,7 @@ public class DataBaseConnectionController {
     @FXML private TextField passwordTextField;
     @FXML private Button connectButton;
     private final Properties dbProperties = new Properties();
-
+    private static Connection connection;
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -70,7 +71,7 @@ public class DataBaseConnectionController {
         }
 
         try{
-            Connection connection = DriverManager.getConnection(dbUrl, username, password);
+            connection = DriverManager.getConnection(dbUrl, username, password);
             toSignUp(connection);
 
             // test print statements (keep for now if needed for debugging)
@@ -121,4 +122,20 @@ public class DataBaseConnectionController {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    public static Connection getConnection(){
+        return connection;
+    }
+
+    //for testing
+//    public void toCreateVolGroup() throws IOException {
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+//        Parent root = loader.load();
+//
+//        Stage stage = new Stage();
+//        stage.setScene(new Scene(root));
+//        stage.setTitle("Create Service Type");
+//        stage.show();
+//
+//    }
 }

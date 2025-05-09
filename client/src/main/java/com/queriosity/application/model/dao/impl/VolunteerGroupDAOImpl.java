@@ -39,8 +39,8 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
 
         String newGroupId = generateNewGroupId();
 
-        String sql = "INSERT INTO volunteer_groups (volunteergrp_id, volunteergrp_name, servicetype_id, group_lead) \n" +
-                "VALUES(?, ?, ?, ?)";
+        String sql = "INSERT INTO volunteer_groups (volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader) \n" +
+                "VALUES(?, ?, ?, ?, ?, ?)";
 
         try{
             PreparedStatement ps = connection.prepareStatement(sql);
@@ -48,6 +48,7 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
             ps.setString(2, groupName);
             ps.setString(3, serviceTypeId);
             ps.setString(4, creatorVolunteerId);
+            //code for adding images
 
             int affectedrows = ps.executeUpdate();
             if(affectedrows == 0){

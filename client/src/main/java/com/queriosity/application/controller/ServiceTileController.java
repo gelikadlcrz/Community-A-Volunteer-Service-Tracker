@@ -6,6 +6,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 
+import java.io.IOException;
+
 public class ServiceTileController {
 
     @FXML Label labelServiceLocation;
