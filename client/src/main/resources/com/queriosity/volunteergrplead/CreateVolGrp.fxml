@@ -4,6 +4,7 @@
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ChoiceBox?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.effect.ColorAdjust?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -14,72 +15,90 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.CreateVolGrpController">
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.CreateVolGrpController">
    <children>
-      <VBox prefHeight="400.0" prefWidth="600.0">
+      <VBox prefHeight="521.0" prefWidth="720.0">
          <children>
             <HBox prefHeight="159.0" prefWidth="600.0">
                <children>
-                  <StackPane alignment="TOP_CENTER" prefHeight="157.0" prefWidth="608.0">
+                  <StackPane alignment="TOP_CENTER" prefHeight="200.0" prefWidth="728.0">
                      <children>
-                        <ImageView fx:id="groupCoverImg" fitHeight="105.0" fitWidth="560.0" pickOnBounds="true" preserveRatio="true">
+                        <Button fx:id="createGroupButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleCreateGroup" prefHeight="22.0" prefWidth="118.0" style="-fx-text-fill: white; -fx-background-color: #6B9194; -fx-font-size: 10; -fx-padding: 1;" text="Create" textFill="WHITE">
                            <StackPane.margin>
-                              <Insets top="20.0" />
-                           </StackPane.margin>
-                           <image>
-                              <Image url="@../images/null_cover.png" />
-                           </image>
-                        </ImageView>
-                        <ImageView fx:id="groupProfileImg" fitHeight="72.0" fitWidth="74.0" pickOnBounds="true" preserveRatio="true">
-                           <image>
-                              <Image url="@../images/null_profile.png" />
-                           </image>
-                           <StackPane.margin>
-                              <Insets right="425.0" top="85.0" />
-                           </StackPane.margin>
-                        </ImageView>
-                        <TextField fx:id="inputGroupName" prefHeight="37.0" prefWidth="117.0" style="-fx-border-color: transparent; -fx-background-color: transparent; -fx-font-size: 16;" text="Input Volunteer Group Name">
-                           <StackPane.margin>
-                              <Insets left="135.0" right="210.0" top="123.0" />
-                           </StackPane.margin>
-                           <font>
-                              <Font size="24.0" />
-                           </font>
-                           <padding>
-                              <Insets bottom="1.0" top="1.0" />
-                           </padding>
-                        </TextField>
-                        <Button fx:id="createGroupButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleCreateGroup" prefHeight="22.0" prefWidth="115.0" style="-fx-text-fill: white; -fx-background-color: #6B9194; -fx-font-size: 10; -fx-padding: 1;" text="Create">
-                           <StackPane.margin>
-                              <Insets left="415.0" top="129.0" />
+                              <Insets left="500.0" top="150.0" />
                            </StackPane.margin>
                            <font>
                               <Font size="11.0" />
                            </font>
                         </Button>
+                        <Rectangle fx:id="groupCoverImg" arcHeight="20.0" arcWidth="20.0" fill="#d9d9d9" height="124.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="686.0">
+                           <StackPane.margin>
+                              <Insets top="20.0" />
+                           </StackPane.margin>
+                        </Rectangle>
+                        <Button fx:id="addCoverImgButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;">
+                           <StackPane.margin>
+                              <Insets right="10.0" top="65.0" />
+                           </StackPane.margin>
+                           <graphic>
+                              <ImageView fitHeight="31.0" fitWidth="41.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/add_image.png" />
+                                 </image>
+                                 <effect>
+                                    <ColorAdjust brightness="-0.7" />
+                                 </effect>
+                              </ImageView>
+                           </graphic>
+                        </Button>
+                        <Rectangle fx:id="groupProfileImg" arcHeight="20.0" arcWidth="20.0" fill="#c5c5c5" height="72.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="80.0">
+                           <StackPane.margin>
+                              <Insets right="570.0" top="105.0" />
+                           </StackPane.margin>
+                        </Rectangle>
+                        <Button fx:id="addProfileImgButton" layoutX="344.0" layoutY="75.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="32.0" style="-fx-background-color: transparent;">
+                           <graphic>
+                              <ImageView fitHeight="25.0" fitWidth="35.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../images/add_image.png" />
+                                 </image>
+                              </ImageView>
+                           </graphic>
+                           <StackPane.margin>
+                              <Insets right="568.0" top="125.0" />
+                           </StackPane.margin>
+                        </Button>
+                        <TextField fx:id="inputGroupName" prefHeight="26.0" prefWidth="517.0" style="-fx-background-color: transparent;" text="Input Volunteer Group Name Here">
+                           <StackPane.margin>
+                              <Insets left="125.0" right="250.0" top="144.0" />
+                           </StackPane.margin>
+                           <font>
+                              <Font size="18.0" />
+                           </font>
+                        </TextField>
                      </children>
                   </StackPane>
                </children>
             </HBox>
-            <HBox alignment="CENTER" prefHeight="245.0" prefWidth="600.0" spacing="20.0">
+            <HBox alignment="CENTER" prefHeight="294.0" prefWidth="662.0" spacing="20.0">
                <children>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
-                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#fcfcfc" height="200.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="340.0" />
-                        <VBox prefHeight="243.0" prefWidth="241.0" spacing="20.0">
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#fcfcfc" height="295.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="424.0" />
+                        <VBox prefHeight="252.0" prefWidth="412.0" spacing="20.0">
                            <children>
                               <Text fill="#545454" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 15;" text="Group Details">
                                  <VBox.margin>
                                     <Insets left="14.0" top="14.0" />
                                  </VBox.margin>
                                  <font>
-                                    <Font size="14.0" />
+                                    <Font size="17.0" />
                                  </font>
                               </Text>
                               <HBox alignment="CENTER_LEFT" prefHeight="26.0" prefWidth="294.0" spacing="20.0">
                                  <children>
-                                    <ChoiceBox fx:id="servicesChoiceBox" prefHeight="5.0" prefWidth="143.0" />
-                                    <Button fx:id="createServiceTypeButton" alignment="CENTER" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleCreateServiceType" prefHeight="22.0" prefWidth="109.0" style="-fx-text-fill: #373737; -fx-background-color: #d3d3d3; -fx-font-size: 10; -fx-padding: 1;" text="Create Service Type" textFill="#545454">
+                                    <ChoiceBox fx:id="servicesChoiceBox" onMouseClicked="#loadServices" prefHeight="5.0" prefWidth="143.0" />
+                                    <Button fx:id="createServiceTypeButton" alignment="CENTER" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#toCreateServiceTypeTile" prefHeight="22.0" prefWidth="109.0" style="-fx-text-fill: #373737; -fx-background-color: #d3d3d3; -fx-font-size: 10; -fx-padding: 1;" text="Create Service Type" textFill="#545454">
                                        <font>
                                           <Font size="11.0" />
                                        </font>
@@ -101,8 +120,8 @@
                   </StackPane>
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
-                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#fcfcfc" height="200.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="197.0" />
-                        <VBox prefHeight="243.0" prefWidth="241.0" spacing="20.0">
+                        <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#fcfcfc" height="295.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="218.0" />
+                        <VBox prefHeight="224.0" prefWidth="206.0" spacing="20.0">
                            <children>
                               <Text fill="#545454" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 15;" text="Members">
                                  <VBox.margin>

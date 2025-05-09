@@ -70,4 +70,10 @@ public class Service {
     public String getService_status() {return service_status;}
 
     public void setService_status(String service_status) {this.service_status = service_status;}
+
+    @Override
+    public String toString() {
+        return serviceName;
+    }
+
 }

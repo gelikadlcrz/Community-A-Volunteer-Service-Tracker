@@ -2,6 +2,9 @@ package com.queriosity.application.controller;
 
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
+import javafx.application.Application;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
@@ -16,26 +19,31 @@ import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.Service;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 
 import java.io.IOException;
 import java.sql.Connection;
 import java.util.List;
+import com.queriosity.application.controller.DataBaseConnectionController;
 
-public class CreateVolGrpController {
+public class CreateVolGrpController extends Application {
     @FXML private TextField inputGroupName;
     @FXML private ChoiceBox<Service> servicesChoiceBox;
     @FXML private Button createGroupButton;
     @FXML private Button createServiceTypeButton;
-    @FXML private ImageView groupCoverImg;
-    @FXML private ImageView groupProfileImg;
+    @FXML private Rectangle groupCoverImg;
+    @FXML private Rectangle groupProfileImg;
+    @FXML private Button addProfileImgButton;
+    @FXML private Button addCoverImgButton;
 
-    private Connection connection;
+    private final Connection connection = DataBaseConnectionController.getConnection();
+    private final ServicesDAO servicesDAO = new ServicesDAOImpl(connection);
+    private final VolunteerGroupDAO volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
+
     private Volunteer currentUser = new Volunteer("v123"); //for testing only, will update once login is implemented
     private List<Service> availableServices;
-    private VolunteerGroupDAO volunteerGroupDAO = null; // for testing only
-    private ServicesDAO servicesDAO = null;
 
     public void initialize(){
 
@@ -45,15 +53,19 @@ public class CreateVolGrpController {
         this.currentUser = currUser;
     }
 
-    public void loadServices(){
+    @FXML
+    public void loadServices() {
         List<Service> services = servicesDAO.getAllServices();
-        ObservableList<Service> servicesObservableList = FXCollections.observableArrayList();
 
-        servicesObservableList.setAll(services);
-
-        servicesChoiceBox.setItems(servicesObservableList);
-        //not finished?
+        if (services != null && !services.isEmpty()) {
+            ObservableList<Service> servicesObservableList = FXCollections.observableArrayList(services);
+            servicesChoiceBox.setItems(servicesObservableList);
+        } else {
+            servicesChoiceBox.setItems(FXCollections.observableArrayList()); // Optional: clear box if no data
+            System.out.println("No services found or error occurred.");
+        }
     }
+
 
     @FXML
     public void handleCreateGroup(ActionEvent event){
@@ -66,6 +78,7 @@ public class CreateVolGrpController {
         }
         if(selectedService == null || selectedService.isEmpty()){
             showAlert("Error", "Please select a service type");
+            return;
         }
         try{
             volunteerGroupDAO.createVolGroup(groupname, selectedService, volunteerId);
@@ -74,14 +87,16 @@ public class CreateVolGrpController {
             e.printStackTrace();
         }
     }
+
     @FXML
     public void toCreateServiceTypeTile(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("com.queriosity/volunteergrplead/CreateServiceType.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateServiceType.fxml"));
         Parent root = loader.load();
 
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Create Service Type");
+        stage.show();
 
     }
     public void showAlert(String title, String message){
@@ -90,6 +105,26 @@ public class CreateVolGrpController {
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
+    }
+
+    @Override
+    public void start(Stage stage) throws Exception {
+        try {
+            stage = new Stage();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            stage.setTitle("SQL Connection");
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException ioe) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
+            alert.showAndWait();
+        }
+
     }
 
 }

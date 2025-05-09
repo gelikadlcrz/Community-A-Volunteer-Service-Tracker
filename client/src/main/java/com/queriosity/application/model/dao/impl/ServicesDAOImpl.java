@@ -4,9 +4,7 @@ import com.mysql.cj.jdbc.CallableStatement;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.Service;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -156,5 +154,50 @@ public class ServicesDAOImpl implements ServicesDAO {
         service.setServiceType(rs.getString("servicetype_id"));
         service.setService_status(rs.getString("service_status"));
         return service;
+    }
+
+    @Override
+    public boolean createServiceType(String serviceTypeName, String description) {
+        String sql = "INSERT INTO service_types (servicetype_id, servicetype_name, description) VALUES (?, ?, ?)";
+
+        try (PreparedStatement statement = connection.prepareStatement(sql)) {
+            // Generate a new ID (like t1, t2, etc.)
+            String newId = generateNewServiceTypeId();
+
+            statement.setString(1, newId);
+            statement.setString(2, serviceTypeName);
+
+            if (description == null || description.trim().isEmpty()) {
+                statement.setNull(3, java.sql.Types.VARCHAR);
+            } else {
+                statement.setString(3, description);
+            }
+
+            int rowsAffected = statement.executeUpdate();
+            return rowsAffected > 0;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+    public String generateNewServiceTypeId() {
+        String sql = "SELECT MAX(CAST(SUBSTRING(servicetype_id,2) AS UNSIGNED)) FROM service_types";
+
+        try{
+            Statement statement = connection.createStatement();
+            ResultSet rs = statement.executeQuery(sql);
+
+            if(rs.next()){
+                int maxId = rs.getInt(1);
+                if(!rs.wasNull()){
+                    maxId++;
+                    return "t" + maxId;
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return "t1";
     }
 }

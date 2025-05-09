@@ -22,6 +22,7 @@ public class HomepageController {
 
     }
 
+
     public void toCreateGroupView() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateServiceType.fxml"));
         Parent root = loader.load();
