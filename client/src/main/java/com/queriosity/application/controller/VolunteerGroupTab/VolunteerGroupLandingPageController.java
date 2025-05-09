@@ -29,9 +29,9 @@ public class VolunteerGroupLandingPageController {
     private VolunteerGroupDAO volGroupDAO;
     private Connection connect() {
         try {
-            String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
+            String url = "jdbc:mysql://127.0.0.1:3306/Queriosity";
             String user = "root";
-            String password = "queriosity123";
+            String password = "";
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
