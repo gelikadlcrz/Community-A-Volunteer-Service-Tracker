@@ -1,20 +1,14 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.PasswordField?>
-<?import javafx.scene.control.TextField?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.SignUpPageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
    <children>
-      <HBox id="logSignContainer" layoutX="25.0" layoutY="41.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
+      <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="30.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
             <ImageView fitHeight="550.0" fitWidth="232.0" pickOnBounds="true" preserveRatio="true">
                <image>
@@ -23,7 +17,7 @@
             </ImageView>
             <VBox prefHeight="200.0" prefWidth="700.0">
                <children>
-                  <HBox prefHeight="98.0" prefWidth="658.0">
+                  <HBox prefHeight="122.0" prefWidth="658.0">
                      <children>
                         <Pane prefHeight="91.0" prefWidth="318.0" />
                         <ImageView fitHeight="62.0" fitWidth="325.0" pickOnBounds="true" preserveRatio="true">
@@ -36,27 +30,33 @@
                         </ImageView>
                      </children>
                   </HBox>
-                  <Label alignment="TOP_CENTER" prefHeight="72.0" prefWidth="658.0" text="Log in">
+                  <Label alignment="TOP_CENTER" prefHeight="76.0" prefWidth="658.0" text="Log in">
                      <font>
                         <Font name="System Bold" size="30.0" />
                      </font>
                   </Label>
                   <AnchorPane prefHeight="53.0" prefWidth="658.0">
                      <children>
-                        <TextField layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
+                        <TextField fx:id="fNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
                         <Label layoutX="202.0" layoutY="-9.0" text="First Name" />
                      </children>
                   </AnchorPane>
                   <AnchorPane prefHeight="52.0" prefWidth="658.0">
                      <children>
-                        <TextField layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
+                        <TextField fx:id="lNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
                         <Label layoutX="202.0" layoutY="-9.0" text="Last Name" />
                      </children>
                   </AnchorPane>
                   <AnchorPane prefHeight="38.0" prefWidth="658.0">
                      <children>
                         <Label layoutX="202.0" layoutY="-9.0" text="Password" />
-                        <PasswordField layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />
+                        <PasswordField fx:id="pwTextField" layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />
+                     </children>
+                  </AnchorPane>
+                  <AnchorPane prefHeight="104.0" prefWidth="658.0">
+                     <children>
+                        <Button layoutX="357.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToHomepage" prefHeight="25.0" prefWidth="100.0" text="Log in" />
+                        <Button layoutX="202.0" layoutY="14.0" mnemonicParsing="false" onMouseClicked="#goToSignup" prefHeight="25.0" prefWidth="100.0" text="Sign up" />
                      </children>
                   </AnchorPane>
                </children>
