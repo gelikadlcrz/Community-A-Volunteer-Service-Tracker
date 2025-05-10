@@ -58,8 +58,6 @@ public class LoginPageController {
             alert.setContentText("Incorrect password");
             alert.show();
         }
-
-
     }
 
     @FXML

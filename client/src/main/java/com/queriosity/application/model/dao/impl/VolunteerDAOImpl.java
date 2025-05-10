@@ -59,7 +59,8 @@ public class VolunteerDAOImpl implements VolunteerDAO {
 
     /**
      * Accessed through sign-up. Inserts new volunteer to the db
-     * @param vol
+     * @param vol volunteer to be added to the db
+     * @param password password of the new volunteer
      */
     @Override
     public void insertVolunteer(Volunteer vol, String password) {
@@ -87,6 +88,10 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         }
     }
 
+    /**
+     * Used to iterate through the volunteers table to add new IDs
+     * @return number of volunteers in the DB
+     */
     public int countVolunteers() {
         try {
 
@@ -100,6 +105,11 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         }
     }
 
+    /**
+     * Checks if volunteer's contact number is already in the DB
+     * @param contact contact number of the user
+     * @return true if the user is already a volunteer, false if otherwise
+     */
     @Override
     public boolean isAVolunteer(String contact) {
         try {
@@ -120,6 +130,12 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         return false;
     }
 
+    /**
+     * Used to validate the user's password on log in
+     * @param contact contact number of user
+     * @param pw password of user
+     * @return
+     */
     @Override
     public boolean passwordCorrect(String contact, String pw) {
         try {
