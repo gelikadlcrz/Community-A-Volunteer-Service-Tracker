@@ -12,13 +12,11 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.event.Event;
 
-import java.awt.event.ActionEvent;
 import java.io.IOException;
 
 public class LoginPageController {
 
-    @FXML public TextField fNameTextField;
-    @FXML public TextField lNameTextField;
+    @FXML public TextField cnumTextField;
     @FXML public PasswordField pwTextField;
     @FXML public HBox logSignContainer;
 

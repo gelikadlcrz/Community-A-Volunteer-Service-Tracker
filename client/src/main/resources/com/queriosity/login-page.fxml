@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
    <children>
       <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="30.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
@@ -30,24 +30,18 @@
                         </ImageView>
                      </children>
                   </HBox>
-                  <Label alignment="TOP_CENTER" prefHeight="76.0" prefWidth="658.0" text="Log in">
+                  <Label alignment="TOP_CENTER" prefHeight="80.0" prefWidth="658.0" text="Log in">
                      <font>
                         <Font name="System Bold" size="30.0" />
                      </font>
                   </Label>
                   <AnchorPane prefHeight="53.0" prefWidth="658.0">
                      <children>
-                        <TextField fx:id="fNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
-                        <Label layoutX="202.0" layoutY="-9.0" text="First Name" />
+                        <TextField fx:id="cnumTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
+                        <Label layoutX="202.0" layoutY="-9.0" text="Contact Number" />
                      </children>
                   </AnchorPane>
-                  <AnchorPane prefHeight="52.0" prefWidth="658.0">
-                     <children>
-                        <TextField fx:id="lNameTextField" layoutX="202.0" layoutY="12.0" prefHeight="26.0" prefWidth="255.0" />
-                        <Label layoutX="202.0" layoutY="-9.0" text="Last Name" />
-                     </children>
-                  </AnchorPane>
-                  <AnchorPane prefHeight="38.0" prefWidth="658.0">
+                  <AnchorPane prefHeight="55.0" prefWidth="658.0">
                      <children>
                         <Label layoutX="202.0" layoutY="-9.0" text="Password" />
                         <PasswordField fx:id="pwTextField" layoutX="202.0" layoutY="11.0" prefHeight="26.0" prefWidth="255.0" />

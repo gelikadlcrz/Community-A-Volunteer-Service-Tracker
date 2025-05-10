@@ -13,4 +13,8 @@ public interface VolunteerDAO extends Remote  {
     List<Volunteer> getAllVolunteers();
 
     List<Volunteer> searchVolunteers();
+
+    void insertVolunteer(Volunteer vol, String password);
+
+    boolean isAVolunteer(Volunteer vol, String password);
 }

@@ -102,7 +102,7 @@ public class EditServiceController {
                     String statusOption = rs.getString("service_status");
                     statuses.add(statusOption);
                     MenuItem menuItem = new MenuItem(statusOption);
-                    menuItem.setOnAction(_ -> statusField.setText(statusOption));
+                    menuItem.setOnAction((actionEvent) -> statusField.setText(statusOption));
                     statusField.getItems().add(menuItem);
                 }
             } catch (SQLException sqle) {
