@@ -16,5 +16,5 @@ public interface VolunteerDAO extends Remote  {
 
     void insertVolunteer(Volunteer vol, String password);
 
-    boolean isAVolunteer(Volunteer vol, String password);
+    boolean isAVolunteer(String contactNum);
 }

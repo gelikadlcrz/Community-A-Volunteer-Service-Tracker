@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Volunteer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -12,6 +13,8 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.event.Event;
 
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
+
 import java.io.IOException;
 
 public class LoginPageController {
@@ -19,6 +22,8 @@ public class LoginPageController {
     @FXML public TextField cnumTextField;
     @FXML public PasswordField pwTextField;
     @FXML public HBox logSignContainer;
+
+    private VolunteerDAOImpl volDAO;
 
     /**
      * Goes to sign-up page
