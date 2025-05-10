@@ -1,4 +1,4 @@
-package com.queriosity.application.controller;
+package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
@@ -62,6 +62,8 @@ public class EditVolunteerGroupController {
 
     @FXML
     private AnchorPane switchAnchorPane;
+
+    Service service;
 
     Connection connection;
 
@@ -211,6 +213,7 @@ public class EditVolunteerGroupController {
             childRoot = loader.load();
             EditVolunteerGroupServices servicesController = loader.getController();
             servicesController.setServiceArrayList(services);
+            servicesController.setVolunteerGroup(volunteerGroup);
             servicesController.loadServices();
         } catch (IOException e) {
             throw new RuntimeException(e);
@@ -243,6 +246,7 @@ public class EditVolunteerGroupController {
         } catch (Exception e) {
             throw new RuntimeException(e);
         }
+
     }
 
 

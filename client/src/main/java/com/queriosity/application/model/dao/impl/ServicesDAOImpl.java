@@ -1,6 +1,7 @@
 package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Recipient;
 import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.ServicesDAO;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public class ServicesDAOImpl implements ServicesDAO {
 
-    private Connection connection;
+    private Connection connection = DataBaseConnectionController.getConnection();
 
     public ServicesDAOImpl() {}
 
@@ -22,7 +23,7 @@ public class ServicesDAOImpl implements ServicesDAO {
 
     @Override
     public Service getService(String serviceID) {
-        return null;
+        return null ;
     }
 
     @Override
