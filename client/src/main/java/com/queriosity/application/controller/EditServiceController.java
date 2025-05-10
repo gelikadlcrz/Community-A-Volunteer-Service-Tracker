@@ -1,13 +1,19 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.dao.ServicesDAO;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -29,24 +35,23 @@ public class EditServiceController {
     @FXML private Button viewAllParticipantsButton;
     @FXML private Button viewAllRecipientsButton;
 
+    private HBox parentHBox;
     private Connection connection;
-    private List<Service> services;
-    private String serviceID;
+    private ServicesDAO servicesDAO;
+    private Service service;
     private String dbServiceName;
     private String dbStatus;
     private String dbLocation;
     private LocalDate dbDate;
 
+    public void setParentHBox(HBox parentHBox) {this.parentHBox = parentHBox;}
+
     public void setConnection(Connection connection) {
         this.connection = connection;
     }
 
-    public void setServices(List<Service> services){
-        this.services = services;
-    }
-
-    public void setServiceID(String serviceID) {
-        this.serviceID = serviceID;
+    public void setService(Service service) {
+        this.service = service;
     }
 
     public void initialize() {
@@ -56,45 +61,33 @@ public class EditServiceController {
         viewAllParticipantsButton.setOnAction(this::toParticipantsView);
         viewAllRecipientsButton.setOnAction(this::toRecipientsView);
 
-        if (serviceID != null && !serviceID.isEmpty() && services != null) {
-            loadServiceDataFromList();
-        } else if (serviceID != null && !serviceID.isEmpty()) {
-            showMessageDialog("Data Error", "Services list is not provided.",
+        servicesDAO = new ServicesDAOImpl(connection);
+
+        if (service == null) {
+            showMessageDialog("Data Error", "Service data is not provided.",
                     "Going back to the previous view.");
             loadPreviousView();
+        } else {
+            loadServiceDataFromList();
         }
     }
 
     private void loadServiceDataFromList() {
-        Service currentService = null;
-        for (Service service : services) {
-            if (service.getService_id().equals(serviceID)) {
-                currentService = service;
-                break;
-            }
-        }
+        dbServiceName = service.getServiceName();
+        dbStatus = service.getService_status();
+        dbLocation = service.getLocation();
+        dbDate = service.getStartDate();
 
-        if (currentService != null) {
-            dbServiceName = currentService.getServiceName();
-            dbStatus = currentService.getService_status();
-            dbLocation = currentService.getLocation();
-            dbDate = currentService.getStartDate();
+        serviceHeader.setText("Service: " + dbServiceName);
+        serviceNameTextField.setText(dbServiceName);
+        locationTextField.setText(dbLocation);
+        dateField.setValue(dbDate);
 
-            serviceHeader.setText("Service: " + dbServiceName);
-            serviceNameTextField.setText(dbServiceName);
-            locationTextField.setText(dbLocation);
-            dateField.setValue(dbDate);
+        populateStatusMenuButton();
+        statusField.setText(dbStatus);
 
-            populateStatusMenuButton();
-            statusField.setText(dbStatus);
-
-            populateParticipantsTilePane();
-            populateRecipientsTilePane();
-        } else {
-            showMessageDialog("Service Missing", "Service with ID '" + serviceID + "' not found in the database.",
-                    "Going back to the previous view.");
-            loadPreviousView();
-        }
+        populateParticipantsTilePane();
+        populateRecipientsTilePane();
     }
 
     private void populateStatusMenuButton() {
@@ -119,16 +112,15 @@ public class EditServiceController {
     }
 
     private void populateParticipantsTilePane() {
-        if (connection != null && serviceID != null && !serviceID.isEmpty()) {
+        if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             participantsTilePane.getChildren().clear();
 
-            String sql = "SELECT CONCAT(firstname, ' ', lastname) AS full_name FROM volunteers JOIN participation_records USING (volunteer_id) JOIN services USING (service_id) WHERE service_id = 's1'";
+            String sql = "SELECT CONCAT(firstname, ' ', lastname) AS full_name FROM volunteers JOIN participation_records USING (volunteer_id) JOIN services USING (service_id) WHERE service_id = ?";
             try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-                pstmt.setString(1, serviceID);
+                pstmt.setString(1, service.getService_id());
                 ResultSet rs = pstmt.executeQuery();
 
                 while (rs.next()) {
-                    //TODO: Update when participant-tile is created
                     String participantName = rs.getString("participant_name");
                     Label participantLabel = new Label(participantName);
                     participantsTilePane.getChildren().add(participantLabel);
@@ -140,12 +132,12 @@ public class EditServiceController {
     }
 
     private void populateRecipientsTilePane() {
-        if (connection != null && serviceID != null && !serviceID.isEmpty()) {
+        if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             recipientsTilePane.getChildren().clear();
 
             String sql = "SELECT recipient_name FROM recipients JOIN service_details USING (recipient_id) JOIN services USING (service_id) WHERE service_id = ?";
             try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-                pstmt.setString(1, serviceID);
+                pstmt.setString(1, service.getService_id());
                 ResultSet rs = pstmt.executeQuery();
 
                 while (rs.next()) {
@@ -184,29 +176,39 @@ public class EditServiceController {
 
     private void saveChanges(ActionEvent event) {
         if (isServiceEdited()) {
+
             String currentServiceName = serviceNameTextField.getText();
+            if (currentServiceName.length() > 100) {
+                showMessageDialog("Exceeded Length Limit", "The entered service name is too long:", currentServiceName);
+                return;
+            }
+
             String currentLocation = locationTextField.getText();
+            if (currentLocation.length() > 255) {
+                showMessageDialog("Exceeded Length Limit", "The entered service location is too long:", currentLocation);
+                return;
+            }
+
             LocalDate currentDate = dateField.getValue();
             String currentStatus = statusField.getText();
-            Date updatedDate = currentDate != null ? Date.valueOf(currentDate) : null;
 
-            String sql = "UPDATE services SET service_name = ?, service_status = ?, location = ?, startdate = ? WHERE service_id = ?";
-            try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-                pstmt.setString(1, currentServiceName);
-                pstmt.setString(2, currentStatus);
-                pstmt.setString(3, currentLocation);
-                pstmt.setDate(4, updatedDate);
-                pstmt.setString(5, serviceID);
-                int affectedRows = pstmt.executeUpdate();
-                if (affectedRows > 0) {
+            if (service != null) {
+                service.setServiceName(currentServiceName);
+                service.setStartDate(currentDate);
+                service.setLocation(currentLocation);
+                service.setService_status(currentStatus);
+
+                try {
+                    servicesDAO.updateService(service); // Use the DAO's updateService method
                     showMessageDialog("Changes Saved", "Your changes have been saved.", "Going back to the previous view.");
                     loadPreviousView();
-                } else {
-                    showMessageDialog("Error", "Failed to save changes.", "Please try again later.");
+                } catch (SQLException sqle) {
+                    showMessageDialog("Database Error", "Error saving changes.", sqle.getMessage());
                 }
-            } catch (SQLException sqle) {
-                showMessageDialog("Database Error", "Error saving changes.", sqle.getMessage());
+            } else {
+                showMessageDialog("Error", "Could not retrieve current service details.", "Unable to update.");
             }
+
         } else {
             showMessageDialog("No Changes", "No changes were made to this service.", "Please make changes before saving.");
         }
@@ -239,8 +241,18 @@ public class EditServiceController {
     }
 
     private void loadPreviousView() {
-        Stage stage = (Stage) toBackButton.getScene().getWindow();
-        stage.close();
-        //TODO: Implement view loading
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup-services.fxml"));
+            Parent editVolGrpServices = loader.load();
+            EditVolunteerGroupServices prevController = loader.getController();
+
+            if (parentHBox != null) {
+                parentHBox.getChildren().setAll(editVolGrpServices);
+            } else {
+                showMessageDialog("Navigation Error", "Parent container not set.", "Unable to go back.");
+            }
+        } catch (IOException ioe) {
+            showMessageDialog("Load Error", "Error loading previous view.", "Please try again later. Error: " + ioe.getMessage());
+        }
     }
 }
