@@ -80,6 +80,29 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
+    public List<VolunteerGroup> getVolunteerGroupJoined(String volId) {
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT v.volunteergrp_name, v.volunteergrp_id FROM volunteer_groups v " +
+                "JOIN membership m ON v.volunteergrp_id = m.volunteergrp_id " +
+                "WHERE m.volunteer_id = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1,volId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                VolunteerGroup group = new VolunteerGroup();
+                group.setGroupName(rs.getString("volunteergrp_name"));
+
+                groups.add(group);
+                System.out.println("Fetched + " + group.getGroupName());
+            }
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
+    }
+
+    @Override
     public void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId) {
         if (groupName == null || groupName.trim().isEmpty()) {
             throw new IllegalArgumentException("Group name cannot be empty");
