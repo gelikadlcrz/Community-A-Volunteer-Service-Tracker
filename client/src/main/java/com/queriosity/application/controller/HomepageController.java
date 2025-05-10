@@ -75,7 +75,7 @@ public class HomepageController {
         hBoxMainRight.getChildren().add(content);
     }
     public void onBtnViewProfile() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("")); // ADD PROFILE FXML HERE
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-details.fxml")); // ADD PROFILE FXML HERE
         Parent content = loader.load();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);

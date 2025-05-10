@@ -10,6 +10,7 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 import java.awt.event.MouseEvent;
@@ -38,11 +39,17 @@ public class UserProfilePageController implements Initializable {
     @FXML
     private Label locationLabel;
     private String volunteerId;
-
+    @FXML private HBox parentHbox;
     String URL = "jdbc:mysql://localhost:3306/queriosity";
     String USER = "root";
     String PASSWORD = "Hakdog123";
 
+    private HomepageController homepageController;
+
+    // Method to set the reference
+    public void setHomepageController(HomepageController controller) {
+        this.homepageController = controller;
+    }
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -52,43 +59,52 @@ public class UserProfilePageController implements Initializable {
             locationLabel.setText(v.getHomeAddress());
             positionLabel.setText(positionLabel.getText());
         }
+
+
     }
 
     @FXML
     private void toEditProfile(ActionEvent event) {
         try {
-            // 1) resolve the resource - using a more specific path
+            // 1) resolve the resource
             URL fxmlUrl = getClass().getResource("/com/queriosity/userprofile-details.fxml");
             if (fxmlUrl == null) {
-                throw new IllegalStateException("Cannot find userprofile-page.fxml in the expected location");
+                throw new IllegalStateException("Cannot find userprofile-details.fxml in the expected location");
             }
 
             // 2) create loader
             FXMLLoader loader = new FXMLLoader(fxmlUrl);
 
-            // Optional: Set controller factory if needed
-            // loader.setControllerFactory(...);
-
             // 3) load
             Parent editProfileRoot = loader.load();
 
-            // Apply CSS if you have any stylesheets
-            // editProfileRoot.getStylesheets().add(getClass().getResource("/com/queriosity/application/css/styles.css").toExternalForm());
-
-            // 4) swap scene
+            // 4) get current stage and window properties
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+
+            // Store current window properties
+            double currentWidth = stage.getWidth();
+            double currentHeight = stage.getHeight();
+            double currentX = stage.getX();
+            double currentY = stage.getY();
+            boolean maximized = stage.isMaximized();
+
+            // 5) create new scene
             Scene scene = new Scene(editProfileRoot);
 
-            // Set the same dimensions as the current scene
-            Scene currentScene = stage.getScene();
-            stage.setWidth(currentScene.getWidth());
-            stage.setHeight(currentScene.getHeight());
-
+            // 6) set new scene and restore properties
             stage.setScene(scene);
-            stage.show();
+
+            if (!maximized) {
+                stage.setWidth(currentWidth);
+                stage.setHeight(currentHeight);
+                stage.setX(currentX);
+                stage.setY(currentY);
+            } else {
+                stage.setMaximized(true);
+            }
+
         } catch (IOException | IllegalStateException e) {
             e.printStackTrace();
-            // Show error to user
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setTitle("Error");
             alert.setHeaderText("Failed to load profile editor");
@@ -96,27 +112,26 @@ public class UserProfilePageController implements Initializable {
             alert.showAndWait();
         }
     }
-
     private Volunteer loadVolunteer() {
         String sql = """
-        SELECT
-          volunteer_id,
-          firstname,
-          lastname,
-          home_address,
-          CASE
-            WHEN EXISTS (
-              SELECT 1
-                FROM volunteer_groups vg
-               WHERE vg.group_lead = volunteers.volunteer_id
-            )
-            THEN 'Leader'
-            ELSE 'Member'
-          END AS position
-        FROM volunteers
-        ORDER BY volunteer_id
-        LIMIT 1
-        """;
+                SELECT
+                  volunteer_id,
+                  firstname,
+                  lastname,
+                  home_address,
+                  CASE
+                    WHEN EXISTS (
+                      SELECT 1
+                        FROM volunteer_groups vg
+                       WHERE vg.group_lead = volunteers.volunteer_id
+                    )
+                    THEN 'Leader'
+                    ELSE 'Member'
+                  END AS position
+                FROM volunteers
+                ORDER BY volunteer_id
+                LIMIT 1
+                """;
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
              Statement stmt = conn.createStatement();
@@ -228,6 +243,7 @@ public class UserProfilePageController implements Initializable {
 
                 showAlert("Success", "Update Complete", "Profile updated successfully!");
                 toProfilePage(actionEvent); // Navigate back to profile page
+
             } else {
                 showAlert("Error", "Update Failed", "No changes were made to the record.");
             }
@@ -235,8 +251,11 @@ public class UserProfilePageController implements Initializable {
             System.err.println("Database error during update:");
             e.printStackTrace();
             showAlert("Database Error", "Update Failed", "Error: " + e.getMessage());
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
     }
+
     private void showAlert(String title, String header, String content) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);
@@ -244,46 +263,45 @@ public class UserProfilePageController implements Initializable {
         alert.setContentText(content);
         alert.showAndWait();
     }
-    private void toProfilePage(ActionEvent event) {
+
+    private void toProfilePage(ActionEvent event) throws IOException {
+
+    }
+
+    @FXML
+    private void backButton(ActionEvent event) {
         try {
-            // Load the profile page FXML
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-page.fxml"));
-            Parent root = loader.load();
+            // Load the main homepage view (with sidebar)
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
+            Parent homepageView = loader.load();
+
+            // Get the homepage controller
+            HomepageController homepageController = loader.getController();
+
+            // Optionally trigger showing of profile content
+            // homepageController.onBtnViewProfile();
 
             // Get the current stage
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
 
             // Set the new scene
-            Scene scene = new Scene(root);
+            Scene scene = new Scene(homepageView);
+
+            // Maintain window size
+            stage.setWidth(stage.getWidth());
+            stage.setHeight(stage.getHeight());
+
             stage.setScene(scene);
             stage.show();
+
         } catch (IOException e) {
             e.printStackTrace();
-            showAlert("Error", "Navigation Failed", "Could not load profile page: " + e.getMessage());
+            showAlert("Navigation Error", "Failed to load homepage",
+                    "Could not return to homepage: " + e.getMessage());
         }
     }
-    @FXML
-    private void backButton(ActionEvent event) throws IOException {
-            try {
-                // Load the profile page FXML
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-page.fxml"));
-                Parent root = loader.load();
+}
 
-                // Get the current stage
-                Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-
-                // Set the new scene
-                Scene scene = new Scene(root);
-                stage.setScene(scene);
-                stage.show();
-            } catch (IOException e) {
-                e.printStackTrace();
-                showAlert("Error", "Navigation Failed", "Could not load profile page: " + e.getMessage());
-            }
-        }
-
-
-    }
 
 
 
