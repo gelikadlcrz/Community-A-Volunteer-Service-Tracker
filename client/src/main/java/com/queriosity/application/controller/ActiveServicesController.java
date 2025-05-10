@@ -6,7 +6,10 @@ import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.ScrollPane;
 import javafx.scene.control.TextField;
+import javafx.scene.layout.Border;
 import javafx.scene.layout.TilePane;
 
 import java.awt.*;
@@ -25,6 +28,10 @@ public class ActiveServicesController {
     @FXML TilePane tilePaneActiveServicesHome;
     @FXML TextField searchServiceField;
     @FXML Button searchButton;
+    @FXML ScrollPane scrollPane;
+    @FXML ComboBox statusFilter;
+    @FXML ComboBox dateFilter;
+    @FXML Button goButton;
 
     // TESTING ONLY, ALREADY WORKING WHEN CONNECTED TO DATABASE
 
@@ -50,10 +57,12 @@ public class ActiveServicesController {
             return;
         }
         servicesDAO = new ServicesDAOImpl(conn);
+        statusFilter.getItems().addAll("All", "Ongoing", "Completed", "Pending", "Cancelled");
+        dateFilter.getItems().addAll("All", "Recent", "Oldest");
         loadTiles();
-
+        scrollPane.setBorder(Border.EMPTY);
         searchButton.setOnAction(actionEvent -> searchService());
-
+        goButton.setOnAction(actionEvent -> filterServices());
     }
 
     private void loadTiles() {
@@ -115,6 +124,44 @@ public class ActiveServicesController {
                     System.err.println("Failed to load tile for service: " + service.getServiceName());
                     e.printStackTrace();
                 }
+            }
+        }
+
+        if (tilePaneActiveServicesHome.getChildren().isEmpty()) {
+            System.out.println("No matching services found.");
+        }
+    }
+
+    private void filterServices() {
+        String selectedStatus = (String) statusFilter.getValue();
+        String selectedDate = (String) dateFilter.getValue();
+
+        tilePaneActiveServicesHome.getChildren().clear();
+
+        List<Service> filteredServices = new ArrayList<>(allServices);
+
+        if (selectedStatus != null && !selectedStatus.equals("All")) {
+            filteredServices.removeIf(service -> !service.getService_status().equalsIgnoreCase(selectedStatus));
+        }
+
+        if (selectedDate != null && !selectedDate.equals("All")) {
+            if (selectedDate.equals("Recent")) {
+                filteredServices.sort((service1, service2) -> service2.getStartDate().compareTo(service1.getStartDate()));
+            } else if (selectedDate.equals("Oldest")) {
+                filteredServices.sort((service1, service2) -> service1.getStartDate().compareTo(service2.getStartDate()));
+            }
+        }
+
+        for (Service service : filteredServices) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/service-tile.fxml"));
+                Parent tile = loader.load();
+                ServiceTileController controller = loader.getController();
+                controller.setService(service);
+                tilePaneActiveServicesHome.getChildren().add(tile);
+            } catch (IOException e) {
+                System.err.println("Failed to load tile for service: " + service.getServiceName());
+                e.printStackTrace();
             }
         }
 

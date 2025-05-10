@@ -13,4 +13,6 @@ public interface VolunteerDAO extends Remote  {
     List<Volunteer> getAllVolunteers();
 
     List<Volunteer> searchVolunteers();
+
+    List<Volunteer> getVolunteersOfService();
 }

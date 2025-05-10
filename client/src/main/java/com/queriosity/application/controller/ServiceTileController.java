@@ -28,28 +28,29 @@ public class ServiceTileController {
         labelServiceLocation.setText(serviceLocation);
         labelServiceDate.setText(serviceDate);
 
-        if (service.getService_status().equalsIgnoreCase("active")){
-            serviceStatus = "⚫ active";
+        if (service.getService_status().toString().equalsIgnoreCase("ongoing")){
+            serviceStatus = "⚫ ongoing";
             labelServiceStatus.setTextFill(Color.FORESTGREEN);
             labelServiceStatus.setText(serviceStatus);
 
         }
-        if (service.getService_status().equalsIgnoreCase("pending")){
+        else if (service.getService_status().toString().equalsIgnoreCase("pending")){
             serviceStatus = "⚫ pending";
             labelServiceStatus.setTextFill(Color.ORANGE);
             labelServiceStatus.setText(serviceStatus);
         }
-        if (service.getService_status().equalsIgnoreCase("cancelled")){
+        else if (service.getService_status().toString().equalsIgnoreCase("cancelled")){
             serviceStatus = "⚫ cancelled";
             labelServiceStatus.setTextFill(Color.RED);
             labelServiceStatus.setText(serviceStatus);
         }
         else {
-            serviceStatus = "⚫ inactive";
+            serviceStatus = "⚫ completed";
             labelServiceStatus.setTextFill(Color.GRAY);
             labelServiceStatus.setText(serviceStatus);
 
         }
+        System.out.println(service.getService_status() + service.getServiceName());
     }
 
 }
