@@ -12,6 +12,7 @@ public class tester extends Application {
 
     public static void main(String[] args) {
         launch(args);
+
     }
 
     @Override

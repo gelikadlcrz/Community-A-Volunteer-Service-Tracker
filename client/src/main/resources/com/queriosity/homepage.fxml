@@ -1,13 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
-<?import javafx.scene.control.*?>
-<?import javafx.scene.effect.*?>
-<?import javafx.scene.image.*?>
-<?import javafx.scene.layout.*?>
-<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.effect.Blend?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.TilePane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.HomepageController">
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.HomepageController">
     <children>
         <AnchorPane fx:id="mainHomePane" minHeight="600.0" minWidth="950.0" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: #EBF0F3;">
             <children>
@@ -169,7 +176,7 @@
                                     <children>
                                         <HBox fx:id="hBoxMainRight" fillHeight="false" layoutX="-1.0" layoutY="-3.0" minWidth="720.0" prefHeight="519.0" prefWidth="729.0">
                                             <children>
-                                                <Pane minWidth="460.0" prefHeight="360.0" prefWidth="460.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
+                                                <Pane minWidth="460.0" prefHeight="484.0" prefWidth="460.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
                                                     <HBox.margin>
                                                         <Insets bottom="12.0" left="5.0" right="12.0" top="15.0" />
                                                     </HBox.margin>
@@ -184,7 +191,11 @@
                                                                 <Image url="@images/iconMembership.png" />
                                                             </image>
                                                         </ImageView>
-                                                        <TilePane fx:id="tilePaneMembershipsHome" layoutX="20.0" layoutY="45.0" prefHeight="294.0" prefWidth="424.0" />
+                                          <ScrollPane fx:id="scrollPane" layoutX="20.0" layoutY="45.0" style="-fx-border-width: 0; -fx-background-color: transparent;">
+                                             <content>
+                                                              <TilePane fx:id="tilePaneMembershipsHome" prefHeight="415.0" prefWidth="424.0" style="-fx-background-color: #ffffff;" />
+                                             </content>
+                                          </ScrollPane>
                                                     </children>
                                                 </Pane>
                                                 <Pane minHeight="10.0" minWidth="200.0" prefHeight="192.0" prefWidth="250.0" style="-fx-background-color: #ffffff; -fx-background-radius: 10,10,10,10;">
