@@ -100,10 +100,10 @@ public class DataBaseConnectionController {
 
     private void toSignUp(Connection connection) {
         System.out.println("TO SIGN UP");
-        /*try {
+        try {
             Stage stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/placeVolunteerSignUpFXML_Here.fxml"));
-            SignUpController signUpController = fxmlLoader.getController();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
+            SignUpPageController signUpController = fxmlLoader.getController();
             signUpController.setConnection(connection); // pass SQL connection to the next fxml
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("Server Connection");
@@ -112,7 +112,7 @@ public class DataBaseConnectionController {
             stage.show();
         } catch (IOException ioe) {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
-        }*/
+        }
     }
 
     protected static void showErrorDialog(String title, String message) {

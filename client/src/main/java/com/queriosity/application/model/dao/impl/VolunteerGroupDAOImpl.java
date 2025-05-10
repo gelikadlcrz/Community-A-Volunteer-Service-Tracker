@@ -4,6 +4,8 @@ package com.queriosity.application.model.dao.impl;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
@@ -78,7 +80,30 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
-    public void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId){
+    public List<VolunteerGroup> getVolunteerGroupJoined(String volId) {
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT v.volunteergrp_name, v.volunteergrp_id FROM volunteer_groups v " +
+                "JOIN membership m ON v.volunteergrp_id = m.volunteergrp_id " +
+                "WHERE m.volunteer_id = ?";
+        try {
+            PreparedStatement stmt = connection.prepareStatement(query);
+            stmt.setString(1,volId);
+            ResultSet rs = stmt.executeQuery();
+            while (rs.next()) {
+                VolunteerGroup group = new VolunteerGroup();
+                group.setGroupName(rs.getString("volunteergrp_name"));
+
+                groups.add(group);
+                System.out.println("Fetched + " + group.getGroupName());
+            }
+        }catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
+    }
+
+    @Override
+    public void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId) {
         if (groupName == null || groupName.trim().isEmpty()) {
             throw new IllegalArgumentException("Group name cannot be empty");
         }
@@ -94,16 +119,34 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
             ps.setString(2, groupName);
             ps.setString(3, serviceTypeId);
             ps.setString(4, creatorVolunteerId);
-            //code for adding images
+
+            //temp only
+            //set to default
+            InputStream profileImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png");
+            if (profileImgStream != null) {
+                ps.setBlob(5, profileImgStream);
+            } else {
+                ps.setNull(5, Types.BLOB);
+                System.err.println("Default profile image not found");
+            }
+            // temp only
+            // set to default
+            InputStream headerImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png");
+            if (headerImgStream != null) {
+                ps.setBlob(6, headerImgStream);
+            } else {
+                ps.setNull(6, Types.BLOB);
+                System.err.println("Default header image not found");
+            }
 
             int affectedrows = ps.executeUpdate();
-            if(affectedrows == 0){
+            if(affectedrows == 0) {
                 throw new SQLException("Creating group failed, no rows affected");
             }
             System.out.println("Group " + groupName + " successfully created!");
 
-        }catch (Exception e){
-            e.printStackTrace();
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to create volunteer group", e);
         }
     }
 

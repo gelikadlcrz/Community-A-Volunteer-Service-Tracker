@@ -32,7 +32,8 @@ public class EditVolunteerGroupServiceItemController {
 
     @FXML
     void toEditService(ActionEvent event) {
-
+        // unsure how to update just the hbox
+        // pass service
     }
 
     public void setItemData(Service service) {

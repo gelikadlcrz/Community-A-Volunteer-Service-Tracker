@@ -18,6 +18,8 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 
+import java.sql.Connection;
+
 public class SignUpPageController {
 
     @FXML public TextField fnameTextField;
@@ -28,6 +30,8 @@ public class SignUpPageController {
     @FXML public PasswordField pwTextField;
     @FXML public PasswordField confirmTextField;
     @FXML public HBox logSignContainer;
+
+    private Connection connection;
 
     /**
      * Goes back to Login page
@@ -91,4 +95,7 @@ public class SignUpPageController {
         });
     }
 
+    public void setConnection(Connection connection) {
+        this.connection = connection;
+    }
 }
