@@ -2,6 +2,7 @@ package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
 import com.queriosity.application.model.Recipient;
+import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.Service;
 
@@ -45,6 +46,29 @@ public class ServicesDAOImpl implements ServicesDAO {
     @Override
     public List<Service> getAllServicesByType(String serviceType) {
         return List.of();
+    }
+
+    public List<ServiceType> getAllServiceTypes(){
+        List<ServiceType> serviceTypes = new ArrayList<>();
+        String query = "SELECT * FROM service_types";
+
+        try (PreparedStatement statement = connection.prepareStatement(query);
+             ResultSet resultSet = statement.executeQuery()) {
+
+            while (resultSet.next()) {
+                String id = resultSet.getString("servicetype_id");
+                String name = resultSet.getString("servicetype_name");
+                String description = resultSet.getString("description");
+
+
+                ServiceType serviceType = new ServiceType(id, name, description);
+                serviceTypes.add(serviceType);
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Failed to fetch service types", e);
+        }
+
+        return serviceTypes;
     }
 
     @Override

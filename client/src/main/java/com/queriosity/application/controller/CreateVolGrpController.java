@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -30,7 +31,7 @@ import com.queriosity.application.controller.DataBaseConnectionController;
 
 public class CreateVolGrpController extends Application {
     @FXML private TextField inputGroupName;
-    @FXML private ChoiceBox<Service> servicesChoiceBox;
+    @FXML private ChoiceBox<ServiceType> servicesChoiceBox;
     @FXML private Button createGroupButton;
     @FXML private Button createServiceTypeButton;
     @FXML private Rectangle groupCoverImg;
@@ -42,11 +43,15 @@ public class CreateVolGrpController extends Application {
     private final ServicesDAO servicesDAO = new ServicesDAOImpl(connection);
     private final VolunteerGroupDAO volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
 
-    private Volunteer currentUser = new Volunteer("v123"); //for testing only, will update once login is implemented
+    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
     private List<Service> availableServices;
 
     public void initialize(){
-
+        inputGroupName.setStyle(
+                        "-fx-border-color: transparent transparent black transparent; " +
+                        "-fx-border-width: 0 0 1 0;"  +
+                        "-fx-background-color: transparent"
+        );
     }
 
     public void setCurrentUser(Volunteer currUser){
@@ -54,12 +59,12 @@ public class CreateVolGrpController extends Application {
     }
 
     @FXML
-    public void loadServices() {
-        List<Service> services = servicesDAO.getAllServices();
+    public void loadServiceTypes() {
+        List<ServiceType> serviceTypes = servicesDAO.getAllServiceTypes();
 
-        if (services != null && !services.isEmpty()) {
-            ObservableList<Service> servicesObservableList = FXCollections.observableArrayList(services);
-            servicesChoiceBox.setItems(servicesObservableList);
+        if (serviceTypes != null && !serviceTypes.isEmpty()) {
+            ObservableList<ServiceType> serviceTypesObservableList = FXCollections.observableArrayList(serviceTypes);
+            servicesChoiceBox.setItems(serviceTypesObservableList);
         } else {
             servicesChoiceBox.setItems(FXCollections.observableArrayList()); // Optional: clear box if no data
             System.out.println("No services found or error occurred.");
@@ -70,24 +75,35 @@ public class CreateVolGrpController extends Application {
     @FXML
     public void handleCreateGroup(ActionEvent event){
         String groupname = inputGroupName.getText().trim();
-        String selectedService = servicesChoiceBox.getValue().getService_id();
-        String volunteerId = currentUser.getVolunteer_id();
 
-        if(groupname.isEmpty()){
-            showAlert("Error", "Group name cannot be empty");
+        ServiceType selectedServiceType = servicesChoiceBox.getValue();
+        if (selectedServiceType == null && groupname.isEmpty()) {
+            showAlert("Error", "Please select a service type and enter a group name");
+            return;
         }
-        if(selectedService == null || selectedService.isEmpty()){
+        if (selectedServiceType == null) {
             showAlert("Error", "Please select a service type");
             return;
         }
-        try{
-            volunteerGroupDAO.createVolGroup(groupname, selectedService, volunteerId);
 
+        String selectedServiceId = selectedServiceType.getServiceTypeId();
+        String volunteerId = currentUser.getVolunteer_id();
+
+        if(groupname.isEmpty()){
+            showAlert("Error", "Please Enter a Group Name");
+            return;
+        }
+
+
+        try{
+            volunteerGroupDAO.createVolGroup(groupname, selectedServiceId, volunteerId);
+            showAlert("Success", "Group created successfully");
+            toVolGrpDetailsPage();
         } catch (Exception e) {
             e.printStackTrace();
+            showAlert("Error", "Failed to create group: " + e.getMessage());
         }
     }
-
     @FXML
     public void toCreateServiceTypeTile(ActionEvent event) throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateServiceType.fxml"));
@@ -98,6 +114,15 @@ public class CreateVolGrpController extends Application {
         stage.setTitle("Create Service Type");
         stage.show();
 
+    }
+    public void toVolGrpDetailsPage() throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Volunteer Group Details Page");
+        stage.show();
     }
     public void showAlert(String title, String message){
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
