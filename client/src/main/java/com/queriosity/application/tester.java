@@ -18,7 +18,7 @@ public class tester extends Application {
     public void start(Stage stage) throws Exception {
         try {
             stage = new Stage(); // change FXML url to anything to test
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/signup-page.fxml"));
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/login-page.fxml"));
             Scene scene = new Scene(fxmlLoader.load());
             stage.setTitle("SQL Connection");
             stage.setResizable(false);

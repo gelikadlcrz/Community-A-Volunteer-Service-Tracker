@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/16" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: EBF0F3;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.LoginPageController">
    <children>
       <HBox fx:id="logSignContainer" layoutX="25.0" layoutY="30.0" prefHeight="519.0" prefWidth="900.0" style="-fx-background-color: white;">
          <children>
@@ -15,7 +15,7 @@
                   <Image url="@images/login-sign-img.png" />
                </image>
             </ImageView>
-            <VBox prefHeight="200.0" prefWidth="700.0">
+            <VBox onMouseClicked="#sendPassword" prefHeight="200.0" prefWidth="700.0">
                <children>
                   <HBox prefHeight="122.0" prefWidth="658.0">
                      <children>

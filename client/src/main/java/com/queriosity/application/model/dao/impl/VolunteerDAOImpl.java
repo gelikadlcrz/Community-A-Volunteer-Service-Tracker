@@ -19,9 +19,27 @@ public class VolunteerDAOImpl implements VolunteerDAO {
     public  VolunteerDAOImpl(Connection connection) {
         con = connection;
     }
+
     @Override
-    public Volunteer getVolunteer(String volunteerID) {
-        return null;
+    public Volunteer getVolunteer(String contact) {
+        try {
+
+            String query = "SELECT contact_num FROM volunteers WHERE contact_num = ?";
+            PreparedStatement stmt = con.prepareStatement(query);
+            stmt.setString(1, contact);
+            ResultSet rs = stmt.executeQuery();
+
+            rs.next();
+            Volunteer volunteer = new Volunteer(rs.getString(1),rs.getString(2),
+                    rs.getString(3),rs.getString(4),rs.getString(5),
+                    LocalDate.parse(rs.getString(6)));
+            rs.close();
+
+            return volunteer;
+        } catch (SQLException e) {
+
+            throw new RuntimeException();
+        }
     }
 
     @Override
@@ -96,6 +114,36 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             rs.close();
 
             return contact.equals(fetchedContact);
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public boolean passwordCorrect(String contact, String pw) {
+        try {
+
+            String query = "SELECT contact_num, password FROM volunteers WHERE contact_num = ?";
+            PreparedStatement stmt = con.prepareStatement(query);
+            stmt.setString(1, contact);
+            stmt.setString(2, pw);
+            ResultSet rs = stmt.executeQuery();
+
+            rs.next();
+            /*Check if rs has not returned a result*/
+            if (!rs.isBeforeFirst()) {
+
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setContentText("Contact number not found. Please sign-up");
+                alert.show();
+                return false;
+            }
+
+            String fetchedPassword = rs.getString(2);
+            rs.close();
+
+            return pw.equals(fetchedPassword);
         } catch (SQLException e) {
             e.printStackTrace();
         }

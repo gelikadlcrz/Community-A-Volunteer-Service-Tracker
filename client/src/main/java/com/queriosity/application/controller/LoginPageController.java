@@ -6,6 +6,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
@@ -16,6 +17,8 @@ import javafx.event.Event;
 import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 
 import java.io.IOException;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class LoginPageController {
 
@@ -23,6 +26,7 @@ public class LoginPageController {
     @FXML public PasswordField pwTextField;
     @FXML public HBox logSignContainer;
 
+    private Volunteer loggedInUser;
     private VolunteerDAOImpl volDAO;
 
     /**
@@ -44,17 +48,31 @@ public class LoginPageController {
     public void goToHomepage(MouseEvent event) {
 
         /* Validation goes here */
+        if (volDAO.passwordCorrect(cnumTextField.getText(), pwTextField.getText())) {
+
+            switchScene("homepage", event);
+            loggedInUser = volDAO.getVolunteer(cnumTextField.getText());
+        } else {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Incorrect password");
+            alert.show();
+        }
 
 
-        /*----------------------*/
-
-        switchScene("homepage", event);
     }
 
     @FXML
-    public void initialize() {
+    public void initialize() throws SQLException {
+        volDAO = new VolunteerDAOImpl(DriverManager.getConnection("jdbc:mysql://localhost:3306/queriosity", "root", "password"));
+    }
 
-        //logSignContainer.setStyle("-fx-border-radius: 0 0 0 0;");
+    /**
+     * Export this controller from FXMLLoader to access this method.
+     * @return user that was logged in
+     */
+    public Volunteer getLoggedInUser() {
+        return loggedInUser;
     }
 
     /**
