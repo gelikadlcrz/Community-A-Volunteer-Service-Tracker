@@ -127,15 +127,15 @@ public class DataBaseConnectionController {
         return connection;
     }
 
-    //for testing
-//    public void toCreateVolGroup() throws IOException {
-//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-//        Parent root = loader.load();
-//
-//        Stage stage = new Stage();
-//        stage.setScene(new Scene(root));
-//        stage.setTitle("Create Service Type");
-//        stage.show();
-//
-//    }
+//    for testing
+    public void toCreateVolGroup() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Create Service Type");
+        stage.show();
+
+    }
 }

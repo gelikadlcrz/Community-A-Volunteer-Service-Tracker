@@ -5,6 +5,8 @@ public class VolunteerGroup  {
     private String groupName;
     private Volunteer groupLeader;
     private String groupService;
+    private byte[] grpProfileImg;
+    private byte[] grpHeader;
 
     public VolunteerGroup() {}
 
@@ -24,8 +26,8 @@ public class VolunteerGroup  {
         this.groupName = groupName;
     }
 
-    public Volunteer getGroupLeader() {
-        return groupLeader;
+    public String getGroupLeader() {
+        return groupLeader.getVolunteer_id();
     }
 
     public void setGroupLeader(Volunteer groupLeader) {
@@ -40,5 +42,20 @@ public class VolunteerGroup  {
         this.groupService = groupService;
     }
 
+    public byte[] getGrpProfileImg() {
+        return grpProfileImg;
+    }
+
+    public void setGrpProfileImg(byte[] grpProfileImg) {
+        this.grpProfileImg = grpProfileImg;
+    }
+
+    public byte[] getGrpHeader() {
+        return grpHeader;
+    }
+
+    public void setGrpHeader(byte[] grpHeader) {
+        this.grpHeader = grpHeader;
+    }
 }
 

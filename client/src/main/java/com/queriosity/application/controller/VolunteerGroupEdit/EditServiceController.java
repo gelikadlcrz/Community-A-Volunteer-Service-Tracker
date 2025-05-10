@@ -1,4 +1,4 @@
-package com.queriosity.application.controller;
+package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.dao.ServicesDAO;
