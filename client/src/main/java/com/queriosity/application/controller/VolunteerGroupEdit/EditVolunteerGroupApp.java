@@ -33,6 +33,7 @@ public class EditVolunteerGroupApp extends Application {
             alert.setHeaderText(null);
             alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
             alert.showAndWait();
+            ioe.printStackTrace();
         }
 
     }

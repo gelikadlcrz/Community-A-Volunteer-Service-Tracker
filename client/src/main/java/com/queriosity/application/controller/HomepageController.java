@@ -39,7 +39,7 @@ public class HomepageController {
         try {
             String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
             String user = "root";
-            String password = "queriosity123";
+            String password = "root";
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
@@ -106,7 +106,7 @@ public class HomepageController {
         hBoxMainRight.getChildren().add(content);
     }
     public void onBtnViewProfile() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("")); // ADD PROFILE FXML HERE
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("filePath")); // ADD PROFILE FXML HERE
         Parent content = loader.load();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
@@ -201,6 +201,13 @@ public class HomepageController {
             System.err.println("ERROR in loadTiles(): " + e.getMessage());
             e.printStackTrace();
         }
+    }
+
+    public void switchView(String path) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(path)); // ADD PROFILE FXML HERE
+        Parent content = loader.load();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
     }
 
 }
