@@ -1,10 +1,18 @@
-package com.queriosity.application.controller;
+package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Service;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+
 import javafx.scene.control.Button;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
+import com.queriosity.application.controller.HomepageController;
+
+import java.io.IOException;
+import java.util.Objects;
 
 public class EditVolunteerGroupServiceItemController {
 
@@ -30,6 +38,8 @@ public class EditVolunteerGroupServiceItemController {
 
     private Service service;
 
+    private Stage stage;
+
     @FXML
     void toEditService(ActionEvent event) {
         // unsure how to update just the hbox
@@ -38,7 +48,6 @@ public class EditVolunteerGroupServiceItemController {
 
     public void setItemData(Service service) {
         this.service = service;
-
         serviceIdTextView.setText(service.getService_id());
         serviceNameTextView.setText(truncateText(service.getServiceName(), 25));
         startDateTextView.setText(service.getStartDate().toString());
