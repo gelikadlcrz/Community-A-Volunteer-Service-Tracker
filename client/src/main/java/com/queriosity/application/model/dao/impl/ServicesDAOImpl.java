@@ -243,4 +243,34 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
         return "t1";
     }
+
+
+    public String generateNewServiceId() {
+        // SQL query to fetch the highest number from service_id
+        String sql = "SELECT MAX(CAST(SUBSTRING(service_id, 2) AS UNSIGNED)) AS max_number FROM services";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql);
+             ResultSet rs = stmt.executeQuery()) {
+
+            int nextIdNumber = 1;
+
+            if (rs.next()) {
+                // Fetch the max number from the query result
+                int maxNumber = rs.getInt("max_number");
+                if (rs.wasNull()) {
+                    nextIdNumber = 1;
+                } else {
+                    // Increment the max number by 1
+                    nextIdNumber = maxNumber + 1;
+                }
+            }
+            return "s" + nextIdNumber;
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
+    }
+
+
+
 }

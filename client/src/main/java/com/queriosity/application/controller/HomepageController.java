@@ -203,4 +203,11 @@ public class HomepageController {
         }
     }
 
+    public void switchView(String path) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(path)); // ADD PROFILE FXML HERE
+        Parent content = loader.load();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
+    }
+
 }

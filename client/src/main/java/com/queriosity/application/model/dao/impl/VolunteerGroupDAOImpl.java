@@ -1,9 +1,11 @@
 package com.queriosity.application.model.dao.impl;
 
 
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.*;
@@ -170,6 +172,72 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         }
         return "g1";
     }
+
+    public boolean updateVolunteerGroup(Connection conn, VolunteerGroup group) {
+        String sql = "{CALL UpdateVolunteerGroup(?, ?, ?, ?, ?)}";
+
+        try (CallableStatement stmt = conn.prepareCall(sql)) {
+            stmt.setString(1, group.getGroup_id());
+            stmt.setString(2, group.getGroupName());
+            stmt.setString(3, group.getGroupService());
+
+
+
+            // Set the profile image as binary
+            if (group.getGrpProfileImg() != null) {
+                stmt.setBinaryStream(5, new ByteArrayInputStream(group.getGrpProfileImg()), group.getGrpProfileImg().length);
+            } else {
+                stmt.setNull(5, java.sql.Types.BLOB);
+            }
+
+            // Set the header image as binary
+            if (group.getGrpHeader() != null) {
+                stmt.setBinaryStream(6, new ByteArrayInputStream(group.getGrpHeader()), group.getGrpHeader().length);
+            } else {
+                stmt.setNull(6, java.sql.Types.BLOB);
+            }
+
+            int rowsAffected = stmt.executeUpdate();
+            return rowsAffected > 0;
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+
+    public VolunteerGroup getVolunteerGroupById(String groupId) {
+        String sql = "SELECT * FROM volunteer_groups WHERE volunteergrp_id = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {  // 'connection' is the external variable
+            stmt.setString(1, groupId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                VolunteerGroup group = new VolunteerGroup();
+                group.setGroup_id(rs.getString("volunteergrp_id"));
+                group.setGroupName(rs.getString("volunteergrp_name"));
+                group.setGroupService(rs.getString("servicetype_id"));
+
+                String leaderId = rs.getString("group_lead");
+                if (leaderId != null) {
+                    group.setGroupLeader(new Volunteer(leaderId));
+                }
+
+                group.setGrpProfileImg(rs.getBytes("grpprofileimg"));
+                group.setGrpHeader(rs.getBytes("grpheader"));
+
+                return group;
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return null;
+    }
+
+
 
 
 }
