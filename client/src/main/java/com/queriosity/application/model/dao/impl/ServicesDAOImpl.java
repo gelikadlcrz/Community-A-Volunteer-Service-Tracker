@@ -14,6 +14,8 @@ public class ServicesDAOImpl implements ServicesDAO {
 
     private Connection connection;
 
+    public ServicesDAOImpl() {}
+
     public ServicesDAOImpl(Connection connection) {
         this.connection = connection;
     }

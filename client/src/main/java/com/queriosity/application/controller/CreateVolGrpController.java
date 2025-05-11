@@ -35,7 +35,7 @@ import java.sql.Connection;
 import java.util.List;
 import com.queriosity.application.controller.DataBaseConnectionController;
 
-public class CreateVolGrpController extends Application {
+public class CreateVolGrpController {
     @FXML private TextField inputGroupName;
     @FXML private ChoiceBox<ServiceType> servicesChoiceBox;
     @FXML private Button createGroupButton;
@@ -68,6 +68,12 @@ public class CreateVolGrpController extends Application {
 
     public void setCurrentUser(Volunteer currUser){
         this.currentUser = currUser;
+    }
+    public Volunteer getCurrentUser(){
+        return currentUser;
+    }
+    public VolunteerGroup getCreatedGroup(){
+        return createdGroup;
     }
 
     @FXML
@@ -153,7 +159,7 @@ public class CreateVolGrpController extends Application {
 
             String groupId = volunteerGroupDAO.createVolGroup(groupname, selectedServiceId, volunteerId,
                     profileImgBytes, coverImgBytes);
-            createdGroup = new VolunteerGroup(groupId, groupname, currentUser, selectedServiceId);
+            createdGroup = new VolunteerGroup(groupId, groupname, currentUser, selectedServiceId, profileImgBytes, coverImgBytes);
             showAlert("Success", "Group created successfully");
             toVolGrpDetailsPage();
         } catch (Exception e) {
@@ -197,9 +203,11 @@ public class CreateVolGrpController extends Application {
     public void toVolGrpDetailsPage() throws IOException{
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
         Parent root = loader.load();
-        VolGrpDetailsPageController controller = new VolGrpDetailsPageController();
+
+        VolGrpDetailsPageController controller = loader.getController();
         controller.setCurrentUser(currentUser);
         controller.setCurrentVolunteerGroup(createdGroup);
+
         Stage stage = new Stage();
         stage.setScene(new Scene(root));
         stage.setTitle("Volunteer Group Details Page");
@@ -212,25 +220,25 @@ public class CreateVolGrpController extends Application {
         alert.setContentText(message);
         alert.showAndWait();
     }
-
-    @Override
-    public void start(Stage stage) throws Exception {
-        try {
-            stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle("SQL Connection");
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ioe) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Error");
-            alert.setHeaderText(null);
-            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
-            alert.showAndWait();
-        }
-
-    }
+//
+//    @Override
+//    public void start(Stage stage) throws Exception {
+//        try {
+//            stage = new Stage();
+//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+//            Scene scene = new Scene(fxmlLoader.load());
+//            stage.setTitle("SQL Connection");
+//            stage.setResizable(false);
+//            stage.setScene(scene);
+//            stage.show();
+//        } catch (IOException ioe) {
+//            Alert alert = new Alert(Alert.AlertType.ERROR);
+//            alert.setTitle("Error");
+//            alert.setHeaderText(null);
+//            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
+//            alert.showAndWait();
+//        }
+//
+//    }
 
 }
