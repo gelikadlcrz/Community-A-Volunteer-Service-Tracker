@@ -114,6 +114,7 @@ public class VolunteerDAOImpl implements VolunteerDAO {
     @Override
     public boolean isAVolunteer(String contact) {
         try {
+            String fetchedContact = null;
 
             String query = "SELECT contact_num FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
@@ -121,10 +122,16 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
-            String fetchedContact = rs.getString(1);
-            rs.close();
+            if (!rs.isBeforeFirst() ) {
+                fetchedContact = rs.getString(1);;
+                return contact.equals(fetchedContact);
+            } else {
+                Alert alert = new Alert(Alert.AlertType.WARNING);
+                alert.setContentText("Are you sure you are a new volunteer? Contact the admin if you forgot your password");
+                alert.show();
+                return false;
+            }
 
-            return contact.equals(fetchedContact);
         } catch (SQLException e) {
             e.printStackTrace();
         }
@@ -144,7 +151,6 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             String query = "SELECT contact_num, password FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
             stmt.setString(1, contact);
-            stmt.setString(2, pw);
             ResultSet rs = stmt.executeQuery();
 
             rs.next();

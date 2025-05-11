@@ -15,7 +15,7 @@
                   <Image url="@images/login-sign-img.png" />
                </image>
             </ImageView>
-            <VBox onMouseClicked="#sendPassword" prefHeight="200.0" prefWidth="700.0">
+            <VBox prefHeight="200.0" prefWidth="700.0">
                <children>
                   <HBox prefHeight="122.0" prefWidth="658.0">
                      <children>
