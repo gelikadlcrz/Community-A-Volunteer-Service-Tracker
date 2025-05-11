@@ -339,4 +339,21 @@ public class ServicesDAOImpl implements ServicesDAO {
             return null;
         }
     }
+    public boolean addVolunteerToService(String volunteerId, String serviceId) throws SQLException {
+        String sql = "INSERT INTO participation_records (volunteer_id, service_id) VALUES (?, ?)";
+
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, serviceId);
+
+            int affectedRows = ps.executeUpdate();
+            return affectedRows > 0;
+        } catch (SQLException e) {
+            if (e.getSQLState().equals("23505")) { // Unique constraint violation (already participating)
+                return false;
+            }
+            throw e;
+        }
+    }
+
 }

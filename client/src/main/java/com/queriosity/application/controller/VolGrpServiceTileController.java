@@ -14,21 +14,17 @@ import javafx.stage.Stage;
 import java.io.IOException;
 
 public class VolGrpServiceTileController {
-    @FXML Label serviceName;
-    @FXML Label serviceStatus;
-    @FXML Label serviceLocation;
-    @FXML Label serviceStartDate;
+    @FXML Label labelServiceName;
+    @FXML Label labelServiceStatus;
+    @FXML Label labelServiceLocation;
+    @FXML Label labelServiceStartDate;
+    @FXML Label labelNoOfParticipants;
+
     @FXML Button joinServiceButton;
     @FXML Button viewRecipientsButton;
     @FXML Button viewParticipantsButton;
 
 
-    @FXML Label labelServiceLocation;
-    @FXML Label labelServiceDate;
-    @FXML Label labelServiceStatus;
-    @FXML Label labelGroupName;
-    @FXML Button btnViewServiceDetails;
-    @FXML Label labelServiceName;
 
     public void setService(Service service){
         System.out.println("Loaded service: " + service.getServiceName());
@@ -39,7 +35,7 @@ public class VolGrpServiceTileController {
 
         labelServiceName.setText(serviceName);
         labelServiceLocation.setText(serviceLocation);
-        labelServiceDate.setText(serviceDate);
+        labelServiceStartDate.setText(serviceDate);
 
         if (service.getService_status().equalsIgnoreCase("active")){
             serviceStatus = "⚫ Active";
@@ -65,9 +61,35 @@ public class VolGrpServiceTileController {
         }
     }
 
-    public void handleJoin(ActionEvent event){
-    }
-
+//    public void handleJoinService(ActionEvent event) {
+//        String volunteerId = currentUser.getVolunteer_id();
+//        String serviceId = selectedService.getServiceId(); // You'll need to get this from your UI
+//
+//        try {
+//            if (volunteerGroupDAO.addVolunteerToService(volunteerId, serviceId)) {
+//                showAlert("Success", "Successfully joined the service!");
+//            } else {
+//                showAlert("Info", "You're already participating in this service");
+//            }
+//        } catch (SQLException e) {
+//            showAlert("Error", "Failed to join service: " + e.getMessage());
+//        }
+//    }
+//
+//    public void handleLeaveService(ActionEvent event) {
+//        String volunteerId = currentUser.getVolunteer_id();
+//        String serviceId = selectedService.getServiceId();
+//
+//        try {
+//            if (volunteerGroupDAO.removeVolunteerFromService(volunteerId, serviceId)) {
+//                showAlert("Success", "Successfully left the service");
+//            } else {
+//                showAlert("Info", "You weren't participating in this service");
+//            }
+//        } catch (SQLException e) {
+//            showAlert("Error", "Failed to leave service: " + e.getMessage());
+//        }
+//    }
     @FXML
     public void toRecipientsView() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(""));
