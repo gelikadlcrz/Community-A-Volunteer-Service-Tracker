@@ -25,9 +25,9 @@ public class DataBaseConnectionController {
     private final Properties dbProperties = new Properties();
     private static Connection connection;
 
-    //for testing
-    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
-    private VolunteerGroup createdGroup = new VolunteerGroup("g2");
+//    //for testing
+//    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+//    private VolunteerGroup createdGroup = new VolunteerGroup("g2");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
