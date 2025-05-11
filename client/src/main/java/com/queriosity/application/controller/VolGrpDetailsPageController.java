@@ -249,6 +249,10 @@ public class VolGrpDetailsPageController {
     public void handleLeave(ActionEvent event){
         try {
             if (volunteerGroupDAO.removeVolunteerFromGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id())) {
+                List<Service> serviceList = servicesDAO.getAllServicesByGroup(currentVolunteerGroup.getGroup_id());
+                for(Service service: serviceList){
+                    servicesDAO.removeVolunteerFromService(currentUser.getVolunteer_id(), service.getService_id());
+                }
                 updateButtonVisibility();
                 loadGroupDetails();
                 showAlert("Success", "Successfully left the group");
@@ -257,6 +261,8 @@ public class VolGrpDetailsPageController {
             }
         } catch (SQLException e) {
             showAlert("Error", "Failed to leave group: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 
