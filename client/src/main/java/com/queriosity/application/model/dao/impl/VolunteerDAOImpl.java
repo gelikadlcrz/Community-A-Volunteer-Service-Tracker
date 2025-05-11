@@ -124,13 +124,12 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
-            if (!rs.isBeforeFirst() ) {
-                fetchedContact = rs.getString(1);;
+            if (rs.isBeforeFirst() ) {
+
+                fetchedContact = rs.getString(1);
                 return contact.equals(fetchedContact);
             } else {
-                Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setContentText("Are you sure you are a new volunteer? Contact the admin if you forgot your password");
-                alert.show();
+
                 return false;
             }
 
