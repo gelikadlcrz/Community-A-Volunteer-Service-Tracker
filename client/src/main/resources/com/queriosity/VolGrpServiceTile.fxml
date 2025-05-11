@@ -19,7 +19,7 @@
          <children>
             <HBox fillHeight="false" prefHeight="15.0" prefWidth="292.0">
                <children>
-                  <Label fx:id="serviceName" prefHeight="25.0" text="Service Name" textFill="#5c5c5c">
+                  <Label fx:id="labelServiceName" prefHeight="25.0" text="Service Name" textFill="#5c5c5c">
                      <padding>
                         <Insets left="8.0" top="8.0" />
                      </padding>

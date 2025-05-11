@@ -1,6 +1,7 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -23,45 +24,73 @@ public class VolGrpServiceTileController {
     @FXML Button joinServiceButton;
     @FXML Button viewRecipientsButton;
     @FXML Button viewParticipantsButton;
+    private Service service;
+    private Volunteer currentUser;
+    @FXML
+    public void initialize() {
+        // This method is automatically called after FXML fields are injected
+        System.out.println("VolGrpServiceTileController initialized");
 
+        // Verify FXML components are properly injected
+        if (labelServiceName == null) {
+            System.err.println("Warning: labelServiceName is null after FXML initialization");
+        }
+        if (labelServiceStatus == null) {
+            System.err.println("Warning: labelServiceStatus is null after FXML initialization");
+        }
+        // Add similar checks for other controls
+    }
+    public void setCurrentUser(Volunteer currUser){
+        this.currentUser = currUser;
+    }
 
-
-    public void setService(Service service){
+    public void setService(Service service) {
+        this.service = service;
         System.out.println("Loaded service: " + service.getServiceName());
+
+        // Check if labels are null before trying to set text
+        if (labelServiceName == null) {
+            System.err.println("labelServiceName is null. FXML field injection failed.");
+            return;
+        }
+
         String serviceStatus;
         String serviceDate = service.getStartDate().toString();
         String serviceName = service.getServiceName();
         String serviceLocation = service.getLocation();
 
         labelServiceName.setText(serviceName);
-        labelServiceLocation.setText(serviceLocation);
-        labelServiceStartDate.setText(serviceDate);
 
-        if (service.getService_status().equalsIgnoreCase("active")){
-            serviceStatus = "⚫ Active";
-            labelServiceStatus.setTextFill(Color.FORESTGREEN);
-            labelServiceStatus.setText(serviceStatus);
+        if (labelServiceLocation != null) {
+            labelServiceLocation.setText(serviceLocation);
+        }
 
+        if (labelServiceStartDate != null) {
+            labelServiceStartDate.setText(serviceDate);
         }
-        if (service.getService_status().equalsIgnoreCase("pending")){
-            serviceStatus = "⚫ Pending";
-            labelServiceStatus.setTextFill(Color.ORANGE);
-            labelServiceStatus.setText(serviceStatus);
-        }
-        if (service.getService_status().equalsIgnoreCase("cancelled")){
-            serviceStatus = "⚫ Cancelled";
-            labelServiceStatus.setTextFill(Color.RED);
-            labelServiceStatus.setText(serviceStatus);
-        }
-        else {
-            serviceStatus = "⚫ Inactive";
-            labelServiceStatus.setTextFill(Color.GRAY);
-            labelServiceStatus.setText(serviceStatus);
 
+        if (labelServiceStatus != null) {
+            if (service.getService_status().equalsIgnoreCase("active")) {
+                serviceStatus = "⚫ Active";
+                labelServiceStatus.setTextFill(Color.FORESTGREEN);
+                labelServiceStatus.setText(serviceStatus);
+            } else if (service.getService_status().equalsIgnoreCase("pending")) {
+                serviceStatus = "⚫ Pending";
+                labelServiceStatus.setTextFill(Color.ORANGE);
+                labelServiceStatus.setText(serviceStatus);
+            } else if (service.getService_status().equalsIgnoreCase("cancelled")) {
+                serviceStatus = "⚫ Cancelled";
+                labelServiceStatus.setTextFill(Color.RED);
+                labelServiceStatus.setText(serviceStatus);
+            } else {
+                serviceStatus = "⚫ Inactive";
+                labelServiceStatus.setTextFill(Color.GRAY);
+                labelServiceStatus.setText(serviceStatus);
+            }
         }
     }
 
-//    public void handleJoinService(ActionEvent event) {
+    public void handleJoinService(ActionEvent event) {
 //        String volunteerId = currentUser.getVolunteer_id();
 //        String serviceId = selectedService.getServiceId(); // You'll need to get this from your UI
 //
@@ -74,9 +103,9 @@ public class VolGrpServiceTileController {
 //        } catch (SQLException e) {
 //            showAlert("Error", "Failed to join service: " + e.getMessage());
 //        }
-//    }
-//
-//    public void handleLeaveService(ActionEvent event) {
+    }
+
+    public void handleLeaveService(ActionEvent event) {
 //        String volunteerId = currentUser.getVolunteer_id();
 //        String serviceId = selectedService.getServiceId();
 //
@@ -89,7 +118,7 @@ public class VolGrpServiceTileController {
 //        } catch (SQLException e) {
 //            showAlert("Error", "Failed to leave service: " + e.getMessage());
 //        }
-//    }
+    }
     @FXML
     public void toRecipientsView() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(""));
@@ -112,4 +141,6 @@ public class VolGrpServiceTileController {
         stage.show();
     }
 
+    public void handleJoin(ActionEvent event) {
+    }
 }
