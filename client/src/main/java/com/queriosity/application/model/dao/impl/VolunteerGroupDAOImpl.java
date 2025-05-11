@@ -172,10 +172,10 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         return "g1";
     }
 
-    public boolean updateVolunteerGroup(Connection conn, VolunteerGroup group) {
+    public boolean updateVolunteerGroup(VolunteerGroup group) {
         String sql = "{CALL UpdateVolunteerGroup(?, ?, ?, ?, ?)}";
 
-        try (CallableStatement stmt = conn.prepareCall(sql)) {
+        try (CallableStatement stmt = connection.prepareCall(sql)) {
             stmt.setString(1, group.getGroup_id());
             stmt.setString(2, group.getGroupName());
             stmt.setString(3, group.getGroupService());
@@ -184,16 +184,16 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
 
             // Set the profile image as binary
             if (group.getGrpProfileImg() != null) {
-                stmt.setBinaryStream(5, new ByteArrayInputStream(group.getGrpProfileImg()), group.getGrpProfileImg().length);
+                stmt.setBinaryStream(4, new ByteArrayInputStream(group.getGrpProfileImg()), group.getGrpProfileImg().length);
             } else {
-                stmt.setNull(5, java.sql.Types.BLOB);
+                stmt.setNull(4, java.sql.Types.BLOB);
             }
 
             // Set the header image as binary
             if (group.getGrpHeader() != null) {
-                stmt.setBinaryStream(6, new ByteArrayInputStream(group.getGrpHeader()), group.getGrpHeader().length);
+                stmt.setBinaryStream(5, new ByteArrayInputStream(group.getGrpHeader()), group.getGrpHeader().length);
             } else {
-                stmt.setNull(6, java.sql.Types.BLOB);
+                stmt.setNull(5, java.sql.Types.BLOB);
             }
 
             int rowsAffected = stmt.executeUpdate();
