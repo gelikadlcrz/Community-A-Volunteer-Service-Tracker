@@ -84,7 +84,7 @@ public class LoginPageController {
 
     @FXML
     public void initialize() throws SQLException {
-        volDAO = new VolunteerDAOImpl(DriverManager.getConnection("jdbc:mysql://localhost:3306/queriosity", "root", "password"));
+        volDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());
     }
 
     /**
