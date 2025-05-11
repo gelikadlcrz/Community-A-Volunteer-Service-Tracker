@@ -75,10 +75,10 @@ public class VolunteerGroupTileController {
         volunteerGroupService = new VolunteerGroupDAOImpl(conn);
         String groupName = volunteerGroup.getGroupName();
 
-        int totalMembers = volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id());
+//        int totalMembers = volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id());
 
         groupNameTextD.setText(groupName);
-        TotalMemTextD.setText(String.valueOf(totalMembers) + " Total Members");
+//        TotalMemTextD.setText(String.valueOf(totalMembers) + " Total Members");
 
         //TODO Create a stored procedure that counts active members of this group
 
