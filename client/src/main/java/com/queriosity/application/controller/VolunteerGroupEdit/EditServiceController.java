@@ -60,7 +60,7 @@ public class EditServiceController {
         servicesDAO = new ServicesDAOImpl(connection);
 
         if (service == null) {
-            showMessageDialog("Data Error", "Service data is not provided.",
+            showErrorDialog("Data Error", "Service data is not provided.",
                     "Going back to the previous view.");
             loadPreviousView();
         } else {
@@ -151,13 +151,13 @@ public class EditServiceController {
 
             String currentServiceName = serviceNameTextField.getText();
             if (currentServiceName.length() > 100) {
-                showMessageDialog("Exceeded Length Limit", "The entered service name is too long:", currentServiceName);
+                showWarningDialog("Exceeded Length Limit", "The entered service name is too long:", currentServiceName);
                 return;
             }
 
             String currentLocation = locationTextField.getText();
             if (currentLocation.length() > 255) {
-                showMessageDialog("Exceeded Length Limit", "The entered service location is too long:", currentLocation);
+                showWarningDialog("Exceeded Length Limit", "The entered service location is too long:", currentLocation);
                 return;
             }
 
@@ -175,10 +175,10 @@ public class EditServiceController {
                     showMessageDialog("Changes Saved", "Your changes have been saved.", "Going back to the previous view.");
                     loadPreviousView();
                 } catch (SQLException sqle) {
-                    showMessageDialog("Database Error", "Error saving changes.", sqle.getMessage());
+                    showErrorDialog("Database Error", "Error saving changes.", sqle.getMessage());
                 }
             } else {
-                showMessageDialog("Error", "Could not retrieve current service details.", "Unable to update.");
+                showErrorDialog("Error", "Could not retrieve current service details.", "Unable to update.");
             }
 
         } else {
@@ -204,8 +204,24 @@ public class EditServiceController {
                 !statusField.getText().equals(dbStatus);
     }
 
+    private void showErrorDialog(String title, String header, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
     private void showMessageDialog(String title, String header, String message) {
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
+
+    private void showWarningDialog(String title, String header, String message) {
+        Alert alert = new Alert(Alert.AlertType.WARNING);
         alert.setTitle(title);
         alert.setHeaderText(header);
         alert.setContentText(message);
