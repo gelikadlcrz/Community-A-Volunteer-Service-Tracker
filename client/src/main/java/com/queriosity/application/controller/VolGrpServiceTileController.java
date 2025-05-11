@@ -61,9 +61,9 @@ public class VolGrpServiceTileController {
         String serviceDate = currentService.getStartDate().toString();
         String serviceName = currentService.getServiceName();
         String serviceLocation = currentService.getLocation();
-
+        String totalParticipants = String.valueOf(servicesDAO.countParticipantsByService(currentService.getService_id()));
         labelServiceName.setText(serviceName);
-
+        labelNoOfParticipants.setText(totalParticipants);
         if (labelServiceLocation != null) {
             labelServiceLocation.setText(serviceLocation);
         }

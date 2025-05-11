@@ -376,5 +376,24 @@ public class ServicesDAOImpl implements ServicesDAO {
             }
         }
     }
+    public int countParticipantsByService(String serviceId) {
+        String sql = "SELECT COUNT(volunteer_id) FROM participation_records WHERE service_id = ?";
 
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, serviceId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            // Handle exception (log it or wrap in a custom exception)
+            throw new RuntimeException("Error counting participants for service " + serviceId, e);
+        }
+
+        return 0;
+    }
 }
+
+
