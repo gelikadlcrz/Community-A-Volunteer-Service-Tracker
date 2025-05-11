@@ -26,7 +26,7 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         Volunteer volunteer = null;
         try {
 
-            String query = "SELECT contact_num FROM volunteers WHERE contact_num = ?";
+            String query = "SELECT * FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
             stmt.setString(1, contact);
             ResultSet rs = stmt.executeQuery();
@@ -36,9 +36,10 @@ public class VolunteerDAOImpl implements VolunteerDAO {
                     rs.getString(3),rs.getString(4),rs.getString(5),
                     LocalDate.parse(rs.getString(6)));
             rs.close();
-
+            System.out.println(volunteer.getFirstName());
 
         } catch (SQLException e) {
+            e.printStackTrace();
             // if it caught this exception, that would mean no volunteer was returned.
         }
         return volunteer;
@@ -148,21 +149,21 @@ public class VolunteerDAOImpl implements VolunteerDAO {
     @Override
     public boolean passwordCorrect(String contact, String pw) {
         try {
-
-            String query = "SELECT contact_num, password FROM volunteers WHERE contact_num = ?";
+            String query = "SELECT password FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
             stmt.setString(1, contact);
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
             /*Check if rs has not returned a result*/
-            if (!rs.isBeforeFirst()) {
+            if (rs.isBeforeFirst()) {
 
                 return false;
             }
 
-            String fetchedPassword = rs.getString(2);
-            rs.close();
+
+            String fetchedPassword = rs.getString(1);
+            System.out.println("input: "+pw);
 
             return pw.equals(fetchedPassword);
         } catch (SQLException e) {
