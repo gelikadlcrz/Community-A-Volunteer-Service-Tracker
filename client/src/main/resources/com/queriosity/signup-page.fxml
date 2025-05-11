@@ -88,7 +88,7 @@
                         </HBox>
                         <AnchorPane prefHeight="50.0" prefWidth="200.0">
                            <children>
-                              <TextField fx:id="addressTextField" alignment="CENTER" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="542.0" />
+                              <TextField fx:id="addressTextField" alignment="TOP_LEFT" layoutX="28.0" layoutY="24.0" prefHeight="25.0" prefWidth="542.0" />
                               <Label layoutX="28.0" layoutY="6.0" text="Home Address" />
                            </children>
                         </AnchorPane>

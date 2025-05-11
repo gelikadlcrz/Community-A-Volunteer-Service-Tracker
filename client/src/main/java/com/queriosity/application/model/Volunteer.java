@@ -6,13 +6,13 @@ public class Volunteer {
     private String volunteer_id;
     private String firstName;
     private String lastName;
-    private int contactNum;
+    private String contactNum;
     private String homeAddress;
     private LocalDate birthDate;
 
     public Volunteer() {}
 
-    public Volunteer(String volunteer_id, String firstName, String lastName, int contactNum, String homeAddress, LocalDate birthDate) {
+    public Volunteer(String volunteer_id, String firstName, String lastName, String contactNum, String homeAddress, LocalDate birthDate) {
         this.volunteer_id = volunteer_id;
         this.firstName = firstName;
         this.lastName = lastName;
@@ -26,7 +26,7 @@ public class Volunteer {
         this.volunteer_id = volunteer_id;
         this.firstName = "first name";
         this.lastName = "last name";
-        this.contactNum = 123;
+        //this.contactNum = 123;
         this.homeAddress = "address";
         this.birthDate = LocalDate.parse("2025-03-29");
     }
@@ -55,11 +55,11 @@ public class Volunteer {
         this.lastName = lastName;
     }
 
-    public int getContactNum() {
+    public String getContactNum() {
         return contactNum;
     }
 
-    public void setContactNum(int contactNum) {
+    public void setContactNum(String contactNum) {
         this.contactNum = contactNum;
     }
 

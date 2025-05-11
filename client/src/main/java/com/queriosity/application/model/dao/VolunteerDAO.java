@@ -6,13 +6,19 @@ import java.rmi.Remote;
 import java.util.List;
 
 public interface VolunteerDAO extends Remote  {
-    Volunteer getVolunteer(String volunteerID);
+    Volunteer getVolunteer(String contact);
 
     List<Volunteer> getVolunteersOfGroup(String volunteerGrpName);
 
     List<Volunteer> getAllVolunteers();
 
     List<Volunteer> searchVolunteers();
+
+    void insertVolunteer(Volunteer vol, String password);
+
+    boolean isAVolunteer(String contactNum);
+
+    boolean passwordCorrect(String contact, String password);
 
     List<Volunteer> getVolunteersOfService();
 }
