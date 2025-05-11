@@ -1,8 +1,6 @@
 package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
-import com.queriosity.application.controller.DataBaseConnectionController;
-import com.queriosity.application.model.Recipient;
 import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.Service;
@@ -23,7 +21,7 @@ public class ServicesDAOImpl implements ServicesDAO {
 
     @Override
     public Service getService(String serviceID) {
-        return null ;
+        return null;
     }
 
     @Override
@@ -153,11 +151,18 @@ public class ServicesDAOImpl implements ServicesDAO {
             statement.setString(1,service.getService_id());
             statement.setString(2,service.getServiceName());
             statement.setDate(3, java.sql.Date.valueOf(service.getStartDate()));
-            statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
+
+            if (service.getEndDate() == null) {
+                statement.setNull(4, java.sql.Types.DATE); // for handling null value
+            } else {
+                statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
+            }
+
             statement.setString(5, service.getLocation());
             statement.setString(6, service.getGroup_id());
             statement.setString(7, service.getServiceType());
             statement.setString(8, service.getService_status());
+
             statement.execute();
         } catch (SQLException e){
             e.printStackTrace();
@@ -185,19 +190,29 @@ public class ServicesDAOImpl implements ServicesDAO {
 
     }
 
-
     private Service instantiateService(ResultSet rs) throws SQLException {
-        Service service = new Service();
-        service.setService_id(rs.getString("service_id"));
-        service.setServiceName(rs.getString("service_name"));
-        service.setStartDate(rs.getDate("startdate").toLocalDate());
-        service.setEndDate(rs.getDate("enddate").toLocalDate());
-        service.setLocation(rs.getString("location"));
-        service.setGroup_id(rs.getString("volunteergrp_id"));
-        service.setServiceType(rs.getString("servicetype_id"));
-        service.setService_status(rs.getString("service_status"));
-        return service;
+        String id = rs.getString("service_id");
+        String name = rs.getString("service_name");
+        String type = rs.getString("servicetype_id");
+        String location = rs.getString("location");
+        String groupId = rs.getString("volunteergrp_id");
+        String status = rs.getString("service_status");
+
+        Date sqlStartDate = rs.getDate("startdate");
+        Date sqlEndDate = rs.getDate("enddate");
+
+        LocalDate startDate = (sqlStartDate != null) ? sqlStartDate.toLocalDate() : null;
+        LocalDate endDate = (sqlEndDate != null) ? sqlEndDate.toLocalDate() : null;
+
+        // Optional: use default strings if values are null
+        if (name == null) name = "Unnamed";
+        if (type == null) type = "Unknown";
+        if (location == null) location = "No location";
+        if (status == null) status = "Pending";
+
+        return new Service(id, name, type, location, groupId, status, startDate, endDate);
     }
+
 
     @Override
     public boolean createServiceType(String serviceTypeName, String description) {
@@ -244,6 +259,59 @@ public class ServicesDAOImpl implements ServicesDAO {
         return "t1";
     }
 
+    public List<String> getAllServiceStatuses() {
+        List<String> serviceTypes = new ArrayList<>();
+        String sql = "SELECT DISTINCT service_status FROM services";
+
+        try (Statement stmt = connection.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
+            while (rs.next()) {
+                String statusOption = rs.getString("service_status");
+                serviceTypes.add(statusOption);
+            }
+        } catch (SQLException sqle) {
+            sqle.printStackTrace();
+        }
+
+        return serviceTypes;
+    }
+
+    public List<String> getAllServiceParticipants(String service_id) {
+        List<String> serviceParticipants = new ArrayList<>();
+        String sql = "SELECT CONCAT(firstname, ' ', lastname) AS full_name FROM volunteers JOIN participation_records USING (volunteer_id) JOIN services USING (service_id) WHERE service_id = ?";
+
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, service_id);
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                String serviceparticipant = rs.getString("full_name");
+                serviceParticipants.add(serviceparticipant);
+            }
+        } catch (SQLException sqle) {
+            sqle.printStackTrace();
+        }
+
+        return serviceParticipants;
+    }
+
+    public List<String> getAllServiceRecipients(String service_id) {
+        List<String> serviceRecipients = new ArrayList<>();
+        String sql = "SELECT recipient_name FROM recipients JOIN service_details USING (recipient_id) JOIN services USING (service_id) WHERE service_id = ?";
+
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, service_id);
+            ResultSet rs = pstmt.executeQuery();
+
+            while (rs.next()) {
+                String serviceRecipient = rs.getString("recipient_name");
+                serviceRecipients.add(serviceRecipient);
+            }
+        } catch (SQLException sqle) {
+            sqle.printStackTrace();
+        }
+
+        return serviceRecipients;
+    }
 
     public String generateNewServiceId() {
         // SQL query to fetch the highest number from service_id
@@ -270,7 +338,4 @@ public class ServicesDAOImpl implements ServicesDAO {
             return null;
         }
     }
-
-
-
 }
