@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -11,12 +12,10 @@ import javafx.scene.control.*;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Text;
-import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -46,10 +45,6 @@ public class EditServiceController {
 
     public void setParentHBox(HBox parentHBox) {this.parentHBox = parentHBox;}
 
-    public void setConnection(Connection connection) {
-        this.connection = connection;
-    }
-
     public void setService(Service service) {
         this.service = service;
     }
@@ -61,6 +56,7 @@ public class EditServiceController {
         viewAllParticipantsButton.setOnAction(this::toParticipantsView);
         viewAllRecipientsButton.setOnAction(this::toRecipientsView);
 
+        connection = DataBaseConnectionController.getConnection();
         servicesDAO = new ServicesDAOImpl(connection);
 
         if (service == null) {
@@ -92,21 +88,13 @@ public class EditServiceController {
 
     private void populateStatusMenuButton() {
         if (connection != null) {
-            List<String> statuses = new ArrayList<>();
+            statusField.getItems().clear();
+            List<String> statuses = servicesDAO.getAllServiceStatuses();
 
-            String sql = "SELECT DISTINCT service_status FROM services";
-            try (Statement stmt = connection.createStatement(); ResultSet rs = stmt.executeQuery(sql)) {
-                statusField.getItems().clear();
-
-                while (rs.next()) {
-                    String statusOption = rs.getString("service_status");
-                    statuses.add(statusOption);
-                    MenuItem menuItem = new MenuItem(statusOption);
-                    menuItem.setOnAction(_ -> statusField.setText(statusOption));
-                    statusField.getItems().add(menuItem);
-                }
-            } catch (SQLException sqle) {
-                showMessageDialog("Database Error", "Error loading statuses.", sqle.getMessage());
+            for (String status : statuses) {
+                MenuItem menuItem = new MenuItem(status);
+                menuItem.setOnAction(_ -> statusField.setText(status));
+                statusField.getItems().add(menuItem);
             }
         }
     }
@@ -114,19 +102,11 @@ public class EditServiceController {
     private void populateParticipantsTilePane() {
         if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             participantsTilePane.getChildren().clear();
+            List<String> participantNames = servicesDAO.getAllServiceParticipants(service.getService_id());
 
-            String sql = "SELECT CONCAT(firstname, ' ', lastname) AS full_name FROM volunteers JOIN participation_records USING (volunteer_id) JOIN services USING (service_id) WHERE service_id = ?";
-            try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-                pstmt.setString(1, service.getService_id());
-                ResultSet rs = pstmt.executeQuery();
-
-                while (rs.next()) {
-                    String participantName = rs.getString("participant_name");
-                    Label participantLabel = new Label(participantName);
-                    participantsTilePane.getChildren().add(participantLabel);
-                }
-            } catch (SQLException sqle) {
-                showMessageDialog("Database Error", "Error loading participants.", sqle.getMessage());
+            for (String participantName : participantNames) {
+                Label participantLabel = new Label(participantName);
+                participantsTilePane.getChildren().add(participantLabel);
             }
         }
     }
@@ -135,19 +115,11 @@ public class EditServiceController {
         if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             recipientsTilePane.getChildren().clear();
 
-            String sql = "SELECT recipient_name FROM recipients JOIN service_details USING (recipient_id) JOIN services USING (service_id) WHERE service_id = ?";
-            try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
-                pstmt.setString(1, service.getService_id());
-                ResultSet rs = pstmt.executeQuery();
+            List<String> recipientNames = servicesDAO.getAllServiceRecipients(service.getService_id());
 
-                while (rs.next()) {
-                    //TODO: Update when recipient-tile is created
-                    String recipientName = rs.getString("recipient_name");
-                    Label recipientLabel = new Label(recipientName);
-                    recipientsTilePane.getChildren().add(recipientLabel);
-                }
-            } catch (SQLException sqle) {
-                showMessageDialog("Database Error", "Error loading recipients.", sqle.getMessage());
+            for (String recipientName : recipientNames) {
+                Label recipientLabel = new Label(recipientName);
+                recipientsTilePane.getChildren().add(recipientLabel);
             }
         }
     }
