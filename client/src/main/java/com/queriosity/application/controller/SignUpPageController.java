@@ -109,16 +109,7 @@ public class SignUpPageController {
     @FXML
     public void initialize() {
 
-        try {
-
-            volDAO = new VolunteerDAOImpl(DriverManager.getConnection("jdbc:mysql://localhost:3306/queriosity", "root", "password"));
-        } catch (SQLException e) {
-
-            System.err.println("Could not connect");
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setContentText(e.getMessage());
-            alert.showAndWait();
-        }
+        volDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());
 
         /* Change default mm/dd/yyyy to <pattern> */
         dateOfBirthPicker.setConverter(new StringConverter<LocalDate>() {

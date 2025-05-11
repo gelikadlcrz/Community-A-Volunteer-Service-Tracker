@@ -2,7 +2,6 @@ package com.queriosity.application.controller;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -72,21 +71,9 @@ public class DataBaseConnectionController {
 
         try{
             connection = DriverManager.getConnection(dbUrl, username, password);
-//            toSignUp(connection); // connection is static no need to pass an instance
-
-            // test print statements (keep for now if needed for debugging)
-            Statement statement = connection.createStatement();
-            ResultSet resultSet = statement.executeQuery("SELECT * FROM membership");
-
-            while (resultSet.next()){
-                System.out.println(resultSet.getString("membership_status"));
-                System.out.println(resultSet.getString("volunteer_id"));
-            }
-
-            System.out.println(connection.getMetaData().getURL());
-            System.out.println(connection.getMetaData().getUserName());
-            System.out.println(connection.getMetaData().getDatabaseProductName());
-            System.out.println(connection.getMetaData().getDatabaseProductVersion());
+            toSignUp();
+            Stage stage = (Stage) connectButton.getScene().getWindow();
+            stage.close();
         } catch (SQLException e) {
             showErrorDialog("SQL Exception", "Failed to establish a SQL Connection: " + e.getMessage());
         }
@@ -97,24 +84,20 @@ public class DataBaseConnectionController {
             handleConnectButtonClick();
         }
     }
-// connection is static no need to pass an instance
 
-//    private void toSignUp(Connection connection) {
-//        System.out.println("TO SIGN UP");
-//        try {
-//            Stage stage = new Stage();
-//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
-//            SignUpPageController signUpController = fxmlLoader.getController();
-//            signUpController.setConnection(connection); // pass SQL connection to the next fxml
-//            Scene scene = new Scene(fxmlLoader.load());
-//            stage.setTitle("Server Connection");
-//            stage.setResizable(false);
-//            stage.setScene(scene);
-//            stage.show();
-//        } catch (IOException ioe) {
-//            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
-//        }
-//    }
+    private void toSignUp() {
+        try {
+            Stage stage = new Stage();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/signup-page.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            stage.setTitle("Volunteer Sign Up");
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException ioe) {
+            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
+        }
+    }
 
     protected static void showErrorDialog(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -126,17 +109,5 @@ public class DataBaseConnectionController {
 
     public static Connection getConnection(){
         return connection;
-    }
-
-//    for testing
-    public void toCreateVolGroup() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-        Parent root = loader.load();
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Create Service Type");
-        stage.show();
-
     }
 }
