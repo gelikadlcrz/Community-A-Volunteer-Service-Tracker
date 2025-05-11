@@ -38,17 +38,9 @@ public class ActiveServicesController {
     private ServicesDAO servicesDAO;
     private List<Service> allServices = new ArrayList<>(); // for search
     private Connection connect() {
-        try {
-            String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
-            String user = "root";
-            String password = "queriosity123";
-            return DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
-            System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
-            e.printStackTrace();
-            return null;
-        }
+        return DataBaseConnectionController.getConnection();
     }
+
 
     public void initialize() {
         Connection conn = connect();

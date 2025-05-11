@@ -36,17 +36,9 @@ public class HomepageController {
 
     private VolunteerGroupDAO volunteerGroupDAO;
     private Connection connect() {
-        try {
-            String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
-            String user = "root";
-            String password = "password"; // change this according to host machine
-            return DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
-            System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
-            e.printStackTrace();
-            return null;
-        }
+        return DataBaseConnectionController.getConnection();
     }
+
     private List<Node> homeContent;
     @FXML public void initialize() throws IOException {
         Connection conn = connect();

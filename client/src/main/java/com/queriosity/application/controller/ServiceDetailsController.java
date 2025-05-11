@@ -15,6 +15,7 @@ public class ServiceDetailsController {
     @FXML private Label dateStartLabel;
     @FXML private Label dateEndedLabel;
 
+
     public void setServiceDetails(Service service) {
         servicenameLabel.setText(service.getServiceName());
        // groupNameLabel.setText(service.getGroupName());
