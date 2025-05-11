@@ -13,7 +13,6 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.RowConstraints?>
 <?import javafx.scene.layout.StackPane?>
-<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -44,7 +43,7 @@
                               <Insets bottom="6.0" right="-410.0" top="149.0" />
                            </padding>
                         </HBox>
-                        <ImageView fx:id="groupCoverImg" fitHeight="256.0" fitWidth="686.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="groupCoverImg" fitHeight="256.0" fitWidth="686.0" pickOnBounds="true" preserveRatio="true" style="-fx-fit-height: 256; -fx-fit-width: 686;">
                            <image>
                               <Image url="@images/default_groupcover.png" />
                            </image>
@@ -52,7 +51,7 @@
                               <Insets top="20.0" />
                            </StackPane.margin>
                         </ImageView>
-                        <ImageView fx:id="groupProfileImg" fitHeight="67.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fx:id="groupProfileImg" fitHeight="67.0" fitWidth="80.0" pickOnBounds="true" preserveRatio="true" style="-fx-fit-height: 67; -fx-fit-width: 80;">
                            <image>
                               <Image url="@images/default_groupprofile.png" />
                            </image>
@@ -136,11 +135,21 @@
                               <Insets right="-528.0" top="149.5" />
                            </StackPane.margin>
                         </Button>
+                        <Rectangle fx:id="groupCoverRectangle" arcHeight="20.0" arcWidth="20.0" fill="#d9d9d9" height="124.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="686.0">
+                           <StackPane.margin>
+                              <Insets top="20.0" />
+                           </StackPane.margin>
+                        </Rectangle>
+                        <Rectangle fx:id="groupProfileRectangle" arcHeight="20.0" arcWidth="20.0" fill="#c5c5c5" height="72.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="80.0">
+                           <StackPane.margin>
+                              <Insets right="570.0" top="105.0" />
+                           </StackPane.margin>
+                        </Rectangle>
                      </children>
                   </StackPane>
                </children>
             </HBox>
-            <HBox alignment="CENTER" prefHeight="294.0" prefWidth="662.0" spacing="20.0">
+            <HBox alignment="CENTER" prefHeight="294.0" prefWidth="662.0" spacing="15.0">
                <children>
                   <StackPane prefHeight="295.0" prefWidth="447.0">
                      <children>
@@ -154,7 +163,7 @@
                                     <Font size="17.0" />
                                  </font>
                               </Text>
-                              <ScrollPane hbarPolicy="NEVER" hvalue="1.0" prefHeight="253.0" prefWidth="447.0" style="-fx-background-insets: 0;">
+                              <ScrollPane hbarPolicy="NEVER" prefHeight="253.0" prefWidth="447.0" style="-fx-background-insets: 0; -fx-hbar-policy: never;">
                                 <content>
                                     <GridPane fx:id="gridForService" alignment="TOP_RIGHT" prefHeight="100.0" prefWidth="445.0" vgap="10.0">
                                       <columnConstraints>
@@ -189,14 +198,17 @@
                                     <Font size="14.0" />
                                  </font>
                               </Text>
-                              <ScrollPane prefHeight="268.0" prefWidth="190.0">
-                                <content>
-                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="274.0" prefWidth="188.0">
-                                       <children>
-                                          <TilePane prefHeight="59.0" prefWidth="189.0" />
-                                       </children>
-                                    </AnchorPane>
-                                </content>
+                              <ScrollPane hbarPolicy="NEVER" prefHeight="268.0" prefWidth="190.0" style="-fx-background-insets: 0; bac: transparent;">
+                                 <content>
+                                    <GridPane fx:id="gridForMember" alignment="TOP_RIGHT" prefHeight="60.0" prefWidth="186.0" vgap="4.0">
+                                       <columnConstraints>
+                                          <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                                       </columnConstraints>
+                                       <rowConstraints>
+                                          <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                                       </rowConstraints>
+                                    </GridPane>
+                                 </content>
                               </ScrollPane>
                            </children>
                            <StackPane.margin>

@@ -27,7 +27,7 @@ public class DataBaseConnectionController {
 
     //for testing
     private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
-    private VolunteerGroup createdGroup = new VolunteerGroup("g2");
+    private VolunteerGroup createdGroup = new VolunteerGroup("g4");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -107,12 +107,12 @@ public class DataBaseConnectionController {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
 //        for testing
-//        try {
-////            toCreateVolGroup();
+        try {
+            toCreateVolGroup();
 //            toVolGrpDetailsPage();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     protected static void showErrorDialog(String title, String message) {

@@ -44,12 +44,57 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         }
         return volunteer;
     }
+    public Volunteer getVolunteerById(String volunteerId) {
+        String sql = "SELECT * FROM volunteers WHERE volunteer_id = ?";
+        Volunteer volunteer = null;
 
-    @Override
-    public List<Volunteer> getVolunteersOfGroup(String volunteerGrpName) {
-        return List.of();
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                volunteer = new Volunteer(
+                        rs.getString("volunteer_id"),
+                        rs.getString("firstname"),
+                        rs.getString("lastname"),
+                        rs.getString("contact_num"),
+                        rs.getString("home_address"),
+                        rs.getDate("birthdate").toLocalDate(),
+                        rs.getBytes("profileimg"),
+                        rs.getString("password")
+                );
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+
+        return volunteer;
     }
+    @Override
+    public List<Volunteer> getVolunteersOfGroup(String volunteerGrpId)  {
+        List<Volunteer> volunteers = new ArrayList<>();
 
+        // First SQL query gets all volunteer IDs in the group
+        String sql = "SELECT volunteer_id FROM membership WHERE volunteergrp_id = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerGrpId);
+            ResultSet rs = stmt.executeQuery();
+
+            // For each volunteer ID found, get their full details
+            while (rs.next()) {
+                String volunteerId = rs.getString("volunteer_id");
+                Volunteer volunteer = getVolunteerById(volunteerId);
+                if (volunteer != null) {
+                    volunteers.add(volunteer);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return volunteers;
+    }
     @Override
     public List<Volunteer> getAllVolunteers() {
         return List.of();
