@@ -2,6 +2,7 @@ package com.queriosity.application.model.dao;
 
 import com.queriosity.application.model.VolunteerGroup;
 
+import java.io.InputStream;
 import java.rmi.Remote;
 import java.sql.SQLException;
 import java.util.List;
@@ -17,6 +18,8 @@ public interface VolunteerGroupDAO extends Remote {
 
     List<VolunteerGroup> getVolunteerGroupJoined(String volId);
 
-    void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId);
+    String createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId, byte[] profileImageStream, byte[] coverImageStream);
+
+
 }
 

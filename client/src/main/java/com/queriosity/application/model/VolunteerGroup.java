@@ -10,6 +10,25 @@ public class VolunteerGroup  {
 
     public VolunteerGroup() {}
 
+
+    public VolunteerGroup(String group_id, String groupName, Volunteer groupLeader, String groupService) {
+        this.group_id = group_id;
+        this.groupName = groupName;
+        this.groupLeader = groupLeader;
+        this.groupService = groupService;
+        this.grpProfileImg = null;
+        this.grpHeader = null;
+    }
+
+    public VolunteerGroup(String group_id, String groupName, Volunteer groupLeader, String groupService, byte[] grpProfileImg, byte[] grpHeader) {
+        this.group_id = group_id;
+        this.groupName = groupName;
+        this.groupLeader = groupLeader;
+        this.groupService = groupService;
+        this.grpProfileImg = grpProfileImg;
+        this.grpHeader = grpHeader;
+    }
+
     public String getGroup_id() {
         return group_id;
     }

@@ -6,7 +6,6 @@ import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
 import java.io.ByteArrayInputStream;
-import java.io.IOException;
 import java.io.InputStream;
 import java.sql.*;
 import java.util.ArrayList;
@@ -105,7 +104,8 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
-    public void createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId) {
+    public String createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId,
+                                 byte[] profileImageBytes, byte[] coverImageBytes) {
         if (groupName == null || groupName.trim().isEmpty()) {
             throw new IllegalArgumentException("Group name cannot be empty");
         }
@@ -115,30 +115,29 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         String sql = "INSERT INTO volunteer_groups (volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader) \n" +
                 "VALUES(?, ?, ?, ?, ?, ?)";
 
-        try{
+        try {
             PreparedStatement ps = connection.prepareStatement(sql);
             ps.setString(1, newGroupId);
             ps.setString(2, groupName);
             ps.setString(3, serviceTypeId);
             ps.setString(4, creatorVolunteerId);
 
-            //temp only
-            //set to default
-            InputStream profileImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png");
-            if (profileImgStream != null) {
-                ps.setBlob(5, profileImgStream);
+            // Set profile image
+            if (profileImageBytes != null) {
+                ps.setBytes(5, profileImageBytes);
             } else {
-                ps.setNull(5, Types.BLOB);
-                System.err.println("Default profile image not found");
+                // Use default if no image provided
+                InputStream defaultProfile = getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png");
+                ps.setBlob(5, defaultProfile);
             }
-            // temp only
-            // set to default
-            InputStream headerImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png");
-            if (headerImgStream != null) {
-                ps.setBlob(6, headerImgStream);
+
+            // Set cover image
+            if (coverImageBytes != null) {
+                ps.setBytes(6, coverImageBytes);
             } else {
-                ps.setNull(6, Types.BLOB);
-                System.err.println("Default header image not found");
+                // Use default if no image provided
+                InputStream defaultCover = getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png");
+                ps.setBlob(6, defaultCover);
             }
 
             int affectedrows = ps.executeUpdate();
@@ -146,7 +145,7 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
                 throw new SQLException("Creating group failed, no rows affected");
             }
             System.out.println("Group " + groupName + " successfully created!");
-
+            return newGroupId;
         } catch (SQLException e) {
             throw new RuntimeException("Failed to create volunteer group", e);
         }

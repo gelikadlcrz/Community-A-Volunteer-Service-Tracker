@@ -72,7 +72,7 @@ public class DataBaseConnectionController {
 
         try{
             connection = DriverManager.getConnection(dbUrl, username, password);
-            toSignUp(connection);
+//            toSignUp(connection); // connection is static no need to pass an instance
 
             // test print statements (keep for now if needed for debugging)
             Statement statement = connection.createStatement();
@@ -97,23 +97,24 @@ public class DataBaseConnectionController {
             handleConnectButtonClick();
         }
     }
+// connection is static no need to pass an instance
 
-    private void toSignUp(Connection connection) {
-        System.out.println("TO SIGN UP");
-        try {
-            Stage stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
-            SignUpPageController signUpController = fxmlLoader.getController();
-            signUpController.setConnection(connection); // pass SQL connection to the next fxml
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle("Server Connection");
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ioe) {
-            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
-        }
-    }
+//    private void toSignUp(Connection connection) {
+//        System.out.println("TO SIGN UP");
+//        try {
+//            Stage stage = new Stage();
+//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
+//            SignUpPageController signUpController = fxmlLoader.getController();
+//            signUpController.setConnection(connection); // pass SQL connection to the next fxml
+//            Scene scene = new Scene(fxmlLoader.load());
+//            stage.setTitle("Server Connection");
+//            stage.setResizable(false);
+//            stage.setScene(scene);
+//            stage.show();
+//        } catch (IOException ioe) {
+//            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
+//        }
+//    }
 
     protected static void showErrorDialog(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
