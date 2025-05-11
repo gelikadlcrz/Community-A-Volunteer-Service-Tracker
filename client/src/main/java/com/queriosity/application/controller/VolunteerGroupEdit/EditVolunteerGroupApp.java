@@ -9,6 +9,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -41,37 +42,42 @@ public class EditVolunteerGroupApp extends Application {
 
         VolunteerGroup volgrp = volunteerGrp.getVolunteerGroupById("g1");
 
-//        try {
-//            stage = new Stage(); // change FXML url to anything to test
-//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
-//            Scene scene = new Scene(fxmlLoader.load());
-//            HomepageController homepageController = fxmlLoader.getController();
-//            homepageController.switchView("/com/queriosity/volunteergrp/editVolunteerGroup.fxml");
-//
-//
-//            stage.setTitle("SQL Connection");
-//            stage.setResizable(false);
-//            stage.setScene(scene);
-//            stage.show();
-//        } catch (IOException ioe) {
-//            Alert alert = new Alert(Alert.AlertType.ERROR);
-//            alert.setTitle("Error");
-//            alert.setHeaderText(null);
-//            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
-//            alert.showAndWait();
-//            ioe.printStackTrace();
-//        }
+        try {
+            stage = new Stage(); // change FXML url to anything to test
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            HomepageController homepageController = fxmlLoader.getController();
+            HBox hBoxMainRight = homepageController.gethBoxMainRight();
 
-        Stage primaryStage = new Stage();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
 
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
-        Parent root = loader.load();
-        EditVolunteerGroupController editVolunteerGroupController = loader.getController();
-        editVolunteerGroupController.setVolunteerGroup(volgrp);
-        editVolunteerGroupController.loadData();
-        primaryStage.setTitle("Edit Volunteer Group");
-        primaryStage.setScene(new Scene(root));
-        primaryStage.show();
+            Parent content = null;
+            try {
+                content = loader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+
+
+            EditVolunteerGroupController editVolGrp = loader.getController();
+            editVolGrp.setVolunteerGroup(volgrp);
+            editVolGrp.setHomepageController(homepageController);
+            hBoxMainRight.getChildren().clear();
+            hBoxMainRight.getChildren().add(content);
+
+
+            stage.setTitle("SQL Connection");
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException ioe) {
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
+            alert.showAndWait();
+            ioe.printStackTrace();
+        }
 
     }
 }

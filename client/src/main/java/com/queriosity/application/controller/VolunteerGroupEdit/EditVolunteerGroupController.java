@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -69,6 +70,8 @@ public class EditVolunteerGroupController {
     private File selectedProfileImageFile;
     private File selectedBannerImageFile;
 
+    private HomepageController homepageController;
+
 
     Service service;
 
@@ -76,6 +79,15 @@ public class EditVolunteerGroupController {
 
     public EditVolunteerGroupController() {
     }
+
+    public HomepageController getHomepageController() {
+        return homepageController;
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
+
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
@@ -255,6 +267,7 @@ public class EditVolunteerGroupController {
         Parent childRoot = null;
         try {
             childRoot = loader.load();
+            EditVolunteerGroupServices servicesController = loader.getController();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -276,6 +289,7 @@ public class EditVolunteerGroupController {
             childRoot = loader.load();
             EditVolunteerGroupServices servicesController = loader.getController();
             servicesController.setServiceArrayList(services);
+            servicesController.setHomepageController(homepageController);
             servicesController.setVolunteerGroup(volunteerGroup);
             servicesController.loadServices();
         } catch (IOException e) {
