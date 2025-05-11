@@ -107,7 +107,7 @@
                   <Font name="Century Gothic" size="8.0" />
                </font>
             </Label>
-            <Button fx:id="btnViewServiceDetais" alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
+            <Button fx:id="btnViewServiceDetails" alignment="CENTER" mnemonicParsing="false" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #87946B;" text="View details" textFill="WHITE">
                <font>
                   <Font name="Century Gothic Bold" size="8.0" />
                </font>

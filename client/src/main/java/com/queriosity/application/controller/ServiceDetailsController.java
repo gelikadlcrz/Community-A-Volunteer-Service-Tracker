@@ -1,8 +1,17 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.dao.ServicesDAO;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Label;
+import javafx.scene.layout.TilePane;
+
+import java.io.IOException;
+import java.sql.Connection;
+import java.util.List;
 
 public class ServiceDetailsController {
 
@@ -14,16 +23,50 @@ public class ServiceDetailsController {
     @FXML private Label statusLabel;
     @FXML private Label dateStartLabel;
     @FXML private Label dateEndedLabel;
+    @FXML private TilePane participantTilePane;
 
-
+    private ServicesDAO servicesDAO;
+    private Connection connect() {
+        return DataBaseConnectionController.getConnection();
+    }
+    public void initialize(){
+        servicesDAO = new ServicesDAOImpl(connect());
+    }
     public void setServiceDetails(Service service) {
         servicenameLabel.setText(service.getServiceName());
-       // groupNameLabel.setText(service.getGroupName());
         serviceTypeLabel.setText(service.getServiceType());
         loactionLabel.setText(service.getLocation());
-       // recipientLabel.setText(service.getRecipientName());
         statusLabel.setText(service.getService_status());
         dateStartLabel.setText(service.getStartDate().toString());
         dateEndedLabel.setText(service.getEndDate().toString());
+
+        loadParticipantTiles(service.getService_id());
+    }
+
+    private void loadParticipantTiles(String serviceID) {
+        if (servicesDAO == null) {
+            System.err.println("ServicesDAO is null");
+            return;
+        }
+
+        try {
+            List<String> participants = servicesDAO.getAllServiceParticipants(serviceID);
+
+            for (String name : participants) {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/participant-tile.fxml"));
+                Parent tile = loader.load();
+                ParticipantTileController controller = loader.getController();
+                controller.setParticipantName(name);
+                participantTilePane.getChildren().add(tile);
+            }
+
+        } catch (IOException e) {
+            System.err.println("Error loading participant tiles: " + e.getMessage());
+            e.printStackTrace();
+        } catch (Exception e) {
+            System.err.println("Failed to retrieve participants: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
 }
+

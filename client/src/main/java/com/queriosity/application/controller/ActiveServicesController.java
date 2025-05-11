@@ -33,7 +33,6 @@ public class ActiveServicesController {
     @FXML ComboBox dateFilter;
     @FXML Button goButton;
 
-    // TESTING ONLY, ALREADY WORKING WHEN CONNECTED TO DATABASE
 
     private ServicesDAO servicesDAO;
     private List<Service> allServices = new ArrayList<>(); // for search
