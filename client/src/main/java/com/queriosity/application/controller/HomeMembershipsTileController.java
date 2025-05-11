@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,7 +20,7 @@ public class HomeMembershipsTileController {
     @FXML private Button ViewDetailsButton;
 
     private VolunteerGroup currentGroup;
-
+    private Volunteer currentUser;
 
     public HomeMembershipsTileController() {
         System.out.println("HomeMembershipsTileController constructor called");
@@ -34,6 +35,10 @@ public class HomeMembershipsTileController {
             System.err.println("EXCEPTION in HomeMembershipsTileController.initialize(): " + e);
             e.printStackTrace();
         }
+    }
+    //implement this
+    public void setCurrentUser(Volunteer currentUser){
+        this.currentUser = currentUser;
     }
 
     public void setVolGroup(VolunteerGroup volunteerGroup) {
@@ -87,7 +92,17 @@ public class HomeMembershipsTileController {
 
     public void onbtnViewDetailsClick() {
         try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+            Parent root = loader.load();
 
+            VolGrpDetailsPageController controller = loader.getController();
+            controller.setCurrentUser(currentUser);
+            controller.setCurrentVolunteerGroup(currentGroup);
+
+            Stage stage = new Stage();
+            stage.setScene(new Scene(root));
+            stage.setTitle("Volunteer Group Details Page");
+            stage.show();
         } catch (Exception e) {
             System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
             e.printStackTrace();

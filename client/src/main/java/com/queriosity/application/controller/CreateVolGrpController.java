@@ -220,25 +220,6 @@ public class CreateVolGrpController {
         alert.setContentText(message);
         alert.showAndWait();
     }
-//
-//    @Override
-//    public void start(Stage stage) throws Exception {
-//        try {
-//            stage = new Stage();
-//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-//            Scene scene = new Scene(fxmlLoader.load());
-//            stage.setTitle("SQL Connection");
-//            stage.setResizable(false);
-//            stage.setScene(scene);
-//            stage.show();
-//        } catch (IOException ioe) {
-//            Alert alert = new Alert(Alert.AlertType.ERROR);
-//            alert.setTitle("Error");
-//            alert.setHeaderText(null);
-//            alert.setContentText("Cannot display Server Connection Screen. Please try again later. Error: " + ioe.getMessage());
-//            alert.showAndWait();
-//        }
-//
-//    }
+
 
 }

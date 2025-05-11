@@ -26,7 +26,7 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         Volunteer volunteer = null;
         try {
 
-            String query = "SELECT contact_num FROM volunteers WHERE contact_num = ?";
+            String query = "SELECT * FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
             stmt.setString(1, contact);
             ResultSet rs = stmt.executeQuery();
@@ -36,19 +36,65 @@ public class VolunteerDAOImpl implements VolunteerDAO {
                     rs.getString(3),rs.getString(4),rs.getString(5),
                     LocalDate.parse(rs.getString(6)));
             rs.close();
-
+            System.out.println(volunteer.getFirstName());
 
         } catch (SQLException e) {
+            e.printStackTrace();
             // if it caught this exception, that would mean no volunteer was returned.
         }
         return volunteer;
     }
+    public Volunteer getVolunteerById(String volunteerId) {
+        String sql = "SELECT * FROM volunteers WHERE volunteer_id = ?";
+        Volunteer volunteer = null;
 
-    @Override
-    public List<Volunteer> getVolunteersOfGroup(String volunteerGrpName) {
-        return List.of();
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerId);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                volunteer = new Volunteer(
+                        rs.getString("volunteer_id"),
+                        rs.getString("firstname"),
+                        rs.getString("lastname"),
+                        rs.getString("contact_num"),
+                        rs.getString("home_address"),
+                        rs.getDate("birthdate").toLocalDate(),
+                        rs.getBytes("profileimg"),
+                        rs.getString("password")
+                );
+            }
+        } catch (SQLException e){
+            e.printStackTrace();
+        }
+
+        return volunteer;
     }
+    @Override
+    public List<Volunteer> getVolunteersOfGroup(String volunteerGrpId)  {
+        List<Volunteer> volunteers = new ArrayList<>();
 
+        // First SQL query gets all volunteer IDs in the group
+        String sql = "SELECT volunteer_id FROM membership WHERE volunteergrp_id = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerGrpId);
+            ResultSet rs = stmt.executeQuery();
+
+            // For each volunteer ID found, get their full details
+            while (rs.next()) {
+                String volunteerId = rs.getString("volunteer_id");
+                Volunteer volunteer = getVolunteerById(volunteerId);
+                if (volunteer != null) {
+                    volunteers.add(volunteer);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return volunteers;
+    }
     @Override
     public List<Volunteer> getAllVolunteers() {
         return List.of();
@@ -123,13 +169,12 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
-            if (!rs.isBeforeFirst() ) {
-                fetchedContact = rs.getString(1);;
+            if (rs.isBeforeFirst() ) {
+
+                fetchedContact = rs.getString(1);
                 return contact.equals(fetchedContact);
             } else {
-                Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setContentText("Are you sure you are a new volunteer? Contact the admin if you forgot your password");
-                alert.show();
+
                 return false;
             }
 
@@ -148,21 +193,21 @@ public class VolunteerDAOImpl implements VolunteerDAO {
     @Override
     public boolean passwordCorrect(String contact, String pw) {
         try {
-
-            String query = "SELECT contact_num, password FROM volunteers WHERE contact_num = ?";
+            String query = "SELECT password FROM volunteers WHERE contact_num = ?";
             PreparedStatement stmt = con.prepareStatement(query);
             stmt.setString(1, contact);
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
             /*Check if rs has not returned a result*/
-            if (!rs.isBeforeFirst()) {
+            if (rs.isBeforeFirst()) {
 
                 return false;
             }
 
-            String fetchedPassword = rs.getString(2);
-            rs.close();
+
+            String fetchedPassword = rs.getString(1);
+            System.out.println("input: "+pw);
 
             return pw.equals(fetchedPassword);
         } catch (SQLException e) {

@@ -1,10 +1,16 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.dao.ServicesDAO;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -17,8 +23,15 @@ public class ServiceTileController {
     @FXML Button btnViewServiceDetails;
     @FXML Label labelServiceName;
 
+    private Service service;
     public void setService(Service service){
+        this.service = service;
         System.out.println("Loaded service: " + service.getServiceName());
+        if (service == null) {
+            System.err.println("Service passed to setService() is null");
+            return;
+        }
+        this.service = service;
         String serviceStatus;
         String serviceDate = service.getStartDate().toString();
         String serviceName = service.getServiceName();
@@ -51,6 +64,25 @@ public class ServiceTileController {
 
         }
         System.out.println(service.getService_status() + service.getServiceName());
+        btnViewServiceDetails.setOnAction(e -> openServiceDetailsWindow());
     }
 
+    private void openServiceDetailsWindow() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/service-details.fxml"));
+            Parent root = loader.load();
+
+            ServiceDetailsController controller = loader.getController();
+            controller.setServiceDetails(service);
+
+            Stage stage = new Stage();
+            stage.initModality(Modality.APPLICATION_MODAL);
+            stage.setTitle("Service Details");
+            stage.setScene(new Scene(root));
+            stage.show();
+        } catch (IOException e) {
+            System.err.println("Failed to open service details window");
+            e.printStackTrace();
+        }
+    }
 }

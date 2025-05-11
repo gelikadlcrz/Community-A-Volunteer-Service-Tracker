@@ -9,9 +9,36 @@ public class Volunteer {
     private String contactNum;
     private String homeAddress;
     private LocalDate birthDate;
+    private byte[] volProfileimg;
+    private String password;
+
+    public byte[] getVolProfileimg() {
+        return volProfileimg;
+    }
+
+    public void setVolProfileimg(byte[] volProfileimg) {
+        this.volProfileimg = volProfileimg;
+    }
+
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
 
     public Volunteer() {}
-
+    public Volunteer(String volunteer_id, String firstName, String lastName, String contactNum, String homeAddress, LocalDate birthDate, byte[] volProfileimg, String password) {
+        this.volunteer_id = volunteer_id;
+        this.firstName = firstName;
+        this.lastName = lastName;
+        this.contactNum = contactNum;
+        this.homeAddress = homeAddress;
+        this.birthDate = birthDate;
+        this.volProfileimg = volProfileimg;
+        this.password = password;
+    }
     public Volunteer(String volunteer_id, String firstName, String lastName, String contactNum, String homeAddress, LocalDate birthDate) {
         this.volunteer_id = volunteer_id;
         this.firstName = firstName;

@@ -10,6 +10,14 @@ public class VolunteerGroup  {
 
     public VolunteerGroup() {}
 
+    //for testing only
+    public VolunteerGroup(String group_id) {
+        this.group_id = group_id;
+        this.groupName = "test group name";
+        this.groupService = "test service";
+        this.grpProfileImg = null;
+        this.grpHeader = null;
+    }
 
     public VolunteerGroup(String group_id, String groupName, Volunteer groupLeader, String groupService) {
         this.group_id = group_id;

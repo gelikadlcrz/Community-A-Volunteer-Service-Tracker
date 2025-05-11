@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
@@ -18,6 +19,10 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.paint.ImagePattern;
 import javafx.stage.Stage;
 
 import java.io.ByteArrayInputStream;
@@ -27,25 +32,31 @@ import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Types;
 import java.util.List;
+import javafx.scene.shape.Rectangle;
+
 
 public class VolGrpDetailsPageController {
     @FXML private ImageView groupCoverImg;
     @FXML private ImageView groupProfileImg;
+    @FXML private Rectangle groupCoverRectangle;
+    @FXML private Rectangle groupProfileRectangle;
     @FXML private TextField groupName;
     @FXML private Label noOfParticipants;
     @FXML private Label noOfActiveParticipants;
-    @FXML private Label serviceStatus;
     @FXML private Button leaveLeaderButton;
     @FXML private Button editButton;
     @FXML private Button joinButton;
     @FXML private Button leaveButton;
+    @FXML private GridPane gridForService;
+    @FXML private GridPane gridForMember;
+
 
     private Connection connection;
     private ServicesDAOImpl servicesDAO;
     private VolunteerGroupDAOImpl volunteerGroupDAO;
     private VolunteerDAOImpl volunteerDAO;
 
-    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+    private Volunteer currentUser;
     private VolunteerGroup currentVolunteerGroup;
 
     public void initialize(){
@@ -53,6 +64,9 @@ public class VolGrpDetailsPageController {
         servicesDAO = new ServicesDAOImpl(connection);
         volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
         volunteerDAO = new VolunteerDAOImpl(connection);
+        groupCoverRectangle.setVisible(false);
+        groupProfileRectangle.setVisible(false);
+
     }
 
     public void setCurrentUser(Volunteer currUser){
@@ -63,6 +77,7 @@ public class VolGrpDetailsPageController {
         if (currentVolunteerGroup != null) {
             loadGroupDetails();
             updateButtonVisibility();
+            loadMembersOfGroup();
         }
     }
 
@@ -70,13 +85,21 @@ public class VolGrpDetailsPageController {
     public void loadGroupDetails() {
         if (currentVolunteerGroup != null) {
             groupName.setText(currentVolunteerGroup.getGroupName());
+            try {
+//                noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id())));
+                noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
 
-//          noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id()))); uncomment once stored proc is added
-            noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
-
+                // Load services for this group
+                loadServicesOfGroup();
+            } catch (SQLException e) {
+                e.printStackTrace();
+            }
             // Load group profile image if available
             if (currentVolunteerGroup.getGrpProfileImg() != null) {
-                groupProfileImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpProfileImg()));
+                groupProfileRectangle.setVisible(true);
+                groupProfileImg.setVisible(false);
+                groupProfileRectangle.setFill(new ImagePattern(convertByteArrayToImage(currentVolunteerGroup.getGrpProfileImg())));
+
             } else {
                 // Set a default image if no profile image exists
                 groupProfileImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png")));
@@ -84,14 +107,80 @@ public class VolGrpDetailsPageController {
 
             // Load group cover image if available
             if (currentVolunteerGroup.getGrpHeader() != null) {
-                groupCoverImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader()));
+                groupCoverRectangle.setVisible(true);
+                groupCoverImg.setVisible(false);
+                groupCoverRectangle.setFill(new ImagePattern(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader())));
             } else {
                 // Set a default image if no cover image exists
                 groupCoverImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png")));
             }
         }
     }
+    private void loadServicesOfGroup() throws SQLException {
+        gridForService.getChildren().clear(); // Clear existing services
 
+        List<Service> services = null;
+        try {
+            services = servicesDAO.getAllServicesByGroup(currentVolunteerGroup.getGroup_id());
+        } catch (Exception e) {
+            showAlert("Error", "Failed to load services");
+            e.printStackTrace();
+        }
+
+        int row = 1;
+        int col = 0;
+
+        for (Service service : services) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpServiceTile.fxml"));
+                FlowPane serviceTile = loader.load();
+
+                VolGrpServiceTileController controller = loader.getController();
+                controller.setCurrentUser(currentUser);
+                controller.setService(service);
+
+                // Add to grid
+                gridForService.add(serviceTile, col, row++);
+
+
+            } catch (IOException e) {
+                e.printStackTrace();
+                System.err.println("Failed to load service tile for: " + service.getServiceName());
+            }
+        }
+    }
+    public void loadMembersOfGroup() {
+        gridForMember.getChildren().clear(); // Clear existing members
+
+        try {
+            List<Volunteer> members = volunteerDAO.getVolunteersOfGroup(currentVolunteerGroup.getGroup_id());
+
+            int row = 1;
+            int col = 0;
+
+            for (Volunteer member : members) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpMemberTile.fxml"));
+                    AnchorPane memberTile = loader.load();
+
+                    VolGrpMemberTileController controller = loader.getController();
+                    controller.setCurrentUser(currentUser);
+                    controller.setCurrentVolunteerGroup(currentVolunteerGroup);
+                    controller.setMember(member);
+                    controller.loadMemberDetails();
+                    // Add to grid
+                    gridForMember.add(memberTile, col, row++);
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    System.err.println("Failed to load member tile for: " + member.getFirstName());
+                }
+            }
+        } catch (Exception e) {
+            showAlert("Error", "Failed to load group members");
+            e.printStackTrace();
+        }
+    }
     private Image convertByteArrayToImage(byte[] imageData) {
         try {
             return new Image(new ByteArrayInputStream(imageData));
@@ -105,8 +194,6 @@ public class VolGrpDetailsPageController {
     private void updateButtonVisibility() {
         boolean isMember = isCurrentUserMember();
         boolean isLeader = isCurrentUserLeader();
-        System.out.println("is leader? " +isLeader);
-        System.out.println("is member? " +isMember);
 
         // Hide and disable all buttons
         leaveLeaderButton.setVisible(false);
@@ -194,6 +281,9 @@ public class VolGrpDetailsPageController {
     public void handleJoin(ActionEvent event){
         try {
             if (volunteerGroupDAO.addVolunteerToGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id(), "active")) {
+                updateButtonVisibility();
+                loadGroupDetails();
+                loadMembersOfGroup();
                 showAlert("Success", "Successfully joined the group!");
             } else {
                 showAlert("Error", "You are already a member of this group");
@@ -208,12 +298,21 @@ public class VolGrpDetailsPageController {
     public void handleLeave(ActionEvent event){
         try {
             if (volunteerGroupDAO.removeVolunteerFromGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id())) {
+                List<Service> serviceList = servicesDAO.getAllServicesByGroup(currentVolunteerGroup.getGroup_id());
+                for(Service service: serviceList){
+                    servicesDAO.removeVolunteerFromService(currentUser.getVolunteer_id(), service.getService_id());
+                }
+                updateButtonVisibility();
+                loadGroupDetails();
+                loadMembersOfGroup();
                 showAlert("Success", "Successfully left the group");
             } else {
                 showAlert("Error", "You weren't a member of this group");
             }
         } catch (SQLException e) {
             showAlert("Error", "Failed to leave group: " + e.getMessage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
         }
     }
 

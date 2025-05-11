@@ -4,7 +4,6 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-
 <AnchorPane prefHeight="60.0" prefWidth="370.0" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #6a6a6a;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ParticipantTileController">
    <children>
       <Label fx:id="participantName" layoutX="23.0" layoutY="19.0" prefHeight="23.0" prefWidth="327.0" text="name" textFill="#5c5c5c">

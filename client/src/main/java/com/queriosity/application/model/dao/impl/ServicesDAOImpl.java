@@ -340,20 +340,61 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
     }
     public boolean addVolunteerToService(String volunteerId, String serviceId) throws SQLException {
-        String sql = "INSERT INTO participation_records (volunteer_id, service_id) VALUES (?, ?)";
+        String sql = "{CALL AddVolunteerToService(?, ?)}";
 
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, volunteerId);
-            ps.setString(2, serviceId);
+        try (CallableStatement cs = (CallableStatement) connection.prepareCall(sql)) {
+            cs.setString(1, volunteerId);
+            cs.setString(2, serviceId);
 
-            int affectedRows = ps.executeUpdate();
+            int affectedRows = cs.executeUpdate();
             return affectedRows > 0;
         } catch (SQLException e) {
-            if (e.getSQLState().equals("23505")) { // Unique constraint violation (already participating)
+            if ("23000".equals(e.getSQLState())) { // MySQL unique constraint violation
                 return false;
             }
             throw e;
         }
     }
 
+
+    public boolean removeVolunteerFromService(String volunteerId, String serviceId) throws SQLException {
+        String sql = "{CALL RemoveVolunteerFromService(?, ?)}";
+
+        try (CallableStatement cs = (CallableStatement) connection.prepareCall(sql)) {
+            cs.setString(1, volunteerId);
+            cs.setString(2, serviceId);
+            int affectedRows = cs.executeUpdate();
+            return affectedRows > 0;
+        }
+    }
+
+    public boolean isVolunteerInService(String volunteerId, String serviceId) throws SQLException {
+        String sql = "SELECT 1 FROM participation_records WHERE volunteer_id = ? AND service_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, serviceId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+    public int countParticipantsByService(String serviceId) {
+        String sql = "SELECT COUNT(volunteer_id) FROM participation_records WHERE service_id = ?";
+
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, serviceId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error counting participants for service " + serviceId, e);
+        }
+
+        return 0;
+    }
 }
+
+

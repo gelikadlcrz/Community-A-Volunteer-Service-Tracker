@@ -1,7 +1,10 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
@@ -21,6 +24,10 @@ public class DataBaseConnectionController {
     @FXML private Button connectButton;
     private final Properties dbProperties = new Properties();
     private static Connection connection;
+
+    //for testing
+    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+    private VolunteerGroup createdGroup = new VolunteerGroup("g4");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -48,6 +55,8 @@ public class DataBaseConnectionController {
         String pw = passwordTextField.getText();
         String username = dbProperties.getProperty("db.username");
         String password = dbProperties.getProperty("db.password");
+        System.out.println(username);
+        System.out.println(password);
 
         if (un == null || un.isEmpty() || pw == null || pw.isEmpty()) {
             showErrorDialog("Empty Fields", "Please enter both username and password.");
@@ -97,6 +106,13 @@ public class DataBaseConnectionController {
         } catch (IOException ioe) {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
+//        for testing
+        try {
+            toCreateVolGroup();
+//            toVolGrpDetailsPage();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     protected static void showErrorDialog(String title, String message) {
@@ -109,5 +125,29 @@ public class DataBaseConnectionController {
 
     public static Connection getConnection(){
         return connection;
+    }
+//        for testing
+    public void toCreateVolGroup() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Create Service Type");
+        stage.show();
+
+    }
+    public void toVolGrpDetailsPage() throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent root = loader.load();
+
+        VolGrpDetailsPageController controller = loader.getController();
+        controller.setCurrentUser(currentUser);
+        controller.setCurrentVolunteerGroup(createdGroup);
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Volunteer Group Details Page");
+        stage.show();
     }
 }
