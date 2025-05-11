@@ -55,6 +55,8 @@ public class DataBaseConnectionController {
         String pw = passwordTextField.getText();
         String username = dbProperties.getProperty("db.username");
         String password = dbProperties.getProperty("db.password");
+        System.out.println(username);
+        System.out.println(password);
 
         if (un == null || un.isEmpty() || pw == null || pw.isEmpty()) {
             showErrorDialog("Empty Fields", "Please enter both username and password.");

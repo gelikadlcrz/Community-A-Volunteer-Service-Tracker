@@ -47,22 +47,25 @@ public class LoginPageController {
     @FXML
     public void goToHomepage(MouseEvent event) {
 
+        String cnum = cnumTextField.getText(), pw = pwTextField.getText();
+        System.out.println(pw);
+
         /* Validation goes here */
-        if (cnumTextField.getText().isEmpty()) {
+        if (cnum.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setContentText("Please type your contact number");
             alert.show();
             return;
         }
 
-        if (pwTextField.getText().isEmpty()) {
+        if (pw.isEmpty()) {
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setContentText("Please type your password");
             alert.show();
             return;
         }
 
-        loggedInUser = volDAO.getVolunteer(cnumTextField.getText());
+        loggedInUser = volDAO.getVolunteer(cnum);
         if (loggedInUser == null) {
 
             Alert alert = new Alert(Alert.AlertType.WARNING);
@@ -71,7 +74,7 @@ public class LoginPageController {
             return;
         }
 
-        if (volDAO.passwordCorrect(cnumTextField.getText(), pwTextField.getText())) {
+        if (volDAO.passwordCorrect(cnum, pw)) {
 
             switchScene("homepage", event);
         } else {
