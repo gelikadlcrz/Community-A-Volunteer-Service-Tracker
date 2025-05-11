@@ -213,7 +213,7 @@
                                                                 <Font name="Century Gothic Bold" size="14.0" />
                                                             </font>
                                                         </Label>
-                                                        <ImageView fx:id="btnCreateGroups" accessibleRole="BUTTON" fitHeight="21.0" fitWidth="59.0" layoutX="166.0" layoutY="19.0" pickOnBounds="true" preserveRatio="true">
+                                                        <ImageView fx:id="btnCreateGroups" accessibleRole="BUTTON" fitHeight="21.0" fitWidth="59.0" layoutX="166.0" layoutY="19.0" onMouseClicked="#toCreateGroupView" pickOnBounds="true" preserveRatio="true">
                                                             <image>
                                                                 <Image url="@images/buttonCreate.png" />
                                                             </image>
