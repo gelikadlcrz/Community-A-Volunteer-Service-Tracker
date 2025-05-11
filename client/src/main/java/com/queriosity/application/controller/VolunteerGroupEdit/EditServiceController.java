@@ -1,7 +1,9 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.event.ActionEvent;
@@ -42,6 +44,16 @@ public class EditServiceController {
     private String dbStatus;
     private String dbLocation;
     private LocalDate dbDate;
+    private HomepageController homepageController;
+    private VolunteerGroup volunteerGroup;
+
+    public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
+        this.volunteerGroup = volunteerGroup;
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
 
     public void setParentHBox(HBox parentHBox) {this.parentHBox = parentHBox;}
 
@@ -59,16 +71,16 @@ public class EditServiceController {
         connection = DataBaseConnectionController.getConnection();
         servicesDAO = new ServicesDAOImpl(connection);
 
-        if (service == null) {
-            showMessageDialog("Data Error", "Service data is not provided.",
-                    "Going back to the previous view.");
-            loadPreviousView();
-        } else {
-            loadServiceDataFromList();
-        }
+//        if (service == null) {
+//            showMessageDialog("Data Error", "Service data is not provided.",
+//                    "Going back to the previous view.");
+//            loadPreviousView();
+//        } else {
+//            loadServiceDataFromList();
+//        }
     }
 
-    private void loadServiceDataFromList() {
+    public void loadServiceDataFromList() {
         dbServiceName = service.getServiceName();
         dbStatus = service.getService_status();
         dbLocation = service.getLocation();
@@ -214,11 +226,15 @@ public class EditServiceController {
 
     private void loadPreviousView() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup-services.fxml"));
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
             Parent editVolGrpServices = loader.load();
-            EditVolunteerGroupServices prevController = loader.getController();
+            EditVolunteerGroupController prevController = loader.getController();
+            prevController.setHomepageController(homepageController);
+            prevController.setVolunteerGroup(volunteerGroup);
+            prevController.switchToServices(new ActionEvent());
 
             if (parentHBox != null) {
+                parentHBox.getChildren().clear();
                 parentHBox.getChildren().setAll(editVolGrpServices);
             } else {
                 showMessageDialog("Navigation Error", "Parent container not set.", "Unable to go back.");

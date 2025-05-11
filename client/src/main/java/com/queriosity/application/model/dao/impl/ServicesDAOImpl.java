@@ -337,4 +337,22 @@ public class ServicesDAOImpl implements ServicesDAO {
             return null;
         }
     }
+
+    public String getServiceTypeNameById(String serviceTypeId) {
+        String query = "SELECT servicetype_name FROM service_types WHERE servicetype_id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(query)) {
+            stmt.setString(1, serviceTypeId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getString("servicetype_name");
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // You might want to use a logger instead
+        }
+        return null; // Return null if not found or if there's an error
+    }
+
+
+
 }
