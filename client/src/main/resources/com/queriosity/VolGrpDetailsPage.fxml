@@ -57,15 +57,15 @@
                               <Insets right="570.0" top="105.0" />
                            </StackPane.margin>
                         </ImageView>
-                        <TextField fx:id="groupName" editable="false" prefHeight="26.0" prefWidth="517.0" style="-fx-background-color: transparent;" text="Volunteer Group Name Here">
+                        <TextField fx:id="groupName" editable="false" prefHeight="35.0" prefWidth="307.0" style="-fx-background-color: transparent;" text="Volunteer Group Name Here">
                            <StackPane.margin>
-                              <Insets left="125.0" right="250.0" top="138.0" />
+                              <Insets left="125.0" right="285.0" top="138.0" />
                            </StackPane.margin>
                            <font>
                               <Font size="18.0" />
                            </font>
                         </TextField>
-                        <HBox alignment="CENTER_LEFT">
+                        <HBox alignment="CENTER_LEFT" prefHeight="57.0" prefWidth="749.0">
                            <children>
                               <Label fx:id="serviceStatus" text="⚫ " textFill="#4ee646">
                                  <padding>
@@ -113,9 +113,9 @@
                                  </font>
                               </Label>
                            </children>
-                           <padding>
-                              <Insets left="120.0" top="165.0" />
-                           </padding>
+                           <StackPane.margin>
+                              <Insets left="120.0" right="350.0" top="165.0" />
+                           </StackPane.margin>
                         </HBox>
                         <Button fx:id="joinButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleJoin" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: #6B9194; -fx-font-size: 10; -fx-padding: 1;" text="Join">
                            <font>

@@ -147,7 +147,7 @@ public class VolGrpDetailsPageController {
 
     @FXML
     public void toEditPage(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/editVolunteerGroup.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
         Parent root = loader.load();
 
         Stage stage = new Stage();
@@ -192,13 +192,31 @@ public class VolGrpDetailsPageController {
 
     @FXML
     public void handleJoin(ActionEvent event){
+        try {
+            if (volunteerGroupDAO.addVolunteerToGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id(), "active")) {
+                showAlert("Success", "Successfully joined the group!");
+            } else {
+                showAlert("Error", "You are already a member of this group");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to join group: " + e.getMessage());
+        }
 
     }
 
     @FXML
     public void handleLeave(ActionEvent event){
-
+        try {
+            if (volunteerGroupDAO.removeVolunteerFromGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id())) {
+                showAlert("Success", "Successfully left the group");
+            } else {
+                showAlert("Error", "You weren't a member of this group");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to leave group: " + e.getMessage());
+        }
     }
+
     public void showAlert(String title, String message){
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle(title);

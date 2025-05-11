@@ -140,38 +140,62 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
 
         String newGroupId = generateNewGroupId();
 
-        String sql = "INSERT INTO volunteer_groups (volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader) \n" +
-                "VALUES(?, ?, ?, ?, ?, ?)";
-
+        // Use transaction to ensure both operations succeed or fail together
         try {
-            PreparedStatement ps = connection.prepareStatement(sql);
-            ps.setString(1, newGroupId);
-            ps.setString(2, groupName);
-            ps.setString(3, serviceTypeId);
-            ps.setString(4, creatorVolunteerId);
+            connection.setAutoCommit(false); // Start transaction
 
-            // Set profile image
-            if (profileImageBytes != null) {
-                ps.setBytes(5, profileImageBytes);
-            } else {
-                ps.setBlob(5, (Blob) null);
+            // 1. Insert into volunteer_groups table
+            String groupSql = "INSERT INTO volunteer_groups (volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader) " +
+                    "VALUES(?, ?, ?, ?, ?, ?)";
+
+            try (PreparedStatement groupPs = connection.prepareStatement(groupSql)) {
+                groupPs.setString(1, newGroupId);
+                groupPs.setString(2, groupName);
+                groupPs.setString(3, serviceTypeId);
+                groupPs.setString(4, creatorVolunteerId);
+
+                // Set profile image
+                if (profileImageBytes != null) {
+                    groupPs.setBytes(5, profileImageBytes);
+                } else {
+                    groupPs.setNull(5, Types.BLOB);
+                }
+
+                // Set cover image
+                if (coverImageBytes != null) {
+                    groupPs.setBytes(6, coverImageBytes);
+                } else {
+                    groupPs.setNull(6, Types.BLOB);
+                }
+
+                int affectedRows = groupPs.executeUpdate();
+                if (affectedRows == 0) {
+                    throw new SQLException("Creating group failed, no rows affected");
+                }
             }
 
-            // Set cover image
-            if (coverImageBytes != null) {
-                ps.setBytes(6, coverImageBytes);
-            } else {
-                ps.setBlob(6, (Blob) null);
+            // 2. Add creator to membership table using the new method
+            if (!addVolunteerToGroup(creatorVolunteerId, newGroupId, "active")) {
+                throw new SQLException("Failed to add creator to group membership");
             }
 
-            int affectedrows = ps.executeUpdate();
-            if(affectedrows == 0) {
-                throw new SQLException("Creating group failed, no rows affected");
-            }
-            System.out.println("Group " + groupName + " successfully created!");
+            connection.commit(); // Commit transaction if both operations succeeded
+            System.out.println("Group " + groupName + " successfully created with creator as member!");
             return newGroupId;
+
         } catch (SQLException e) {
+            try {
+                connection.rollback(); // Rollback if any operation fails
+            } catch (SQLException ex) {
+                e.addSuppressed(ex);
+            }
             throw new RuntimeException("Failed to create volunteer group", e);
+        } finally {
+            try {
+                connection.setAutoCommit(true); // Reset auto-commit
+            } catch (SQLException e) {
+                System.err.println("Failed to reset auto-commit: " + e.getMessage());
+            }
         }
     }
 
@@ -195,7 +219,32 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         }
         return "g1";
     }
+    public boolean addVolunteerToGroup(String volunteerId, String groupId, String status) throws SQLException {
+        String sql = "INSERT INTO membership (volunteer_id, volunteergrp_id, membership_status) VALUES (?, ?, ?)";
 
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, groupId);
+            ps.setString(3, status);
+
+            int affectedRows = ps.executeUpdate();
+            return affectedRows > 0;
+        } catch (SQLException e) {
+            if (e.getSQLState().equals("23505")) { // Unique constraint violation (already a member)
+                return false;
+            }
+            throw e;
+        }
+    }
+    public boolean removeVolunteerFromGroup(String volunteerId, String groupId) throws SQLException {
+        String sql = "DELETE FROM membership WHERE volunteer_id = ? AND volunteergrp_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, groupId);
+            int affectedRows = ps.executeUpdate();
+            return affectedRows > 0;
+        }
+    }
     public boolean updateVolunteerGroup(VolunteerGroup group) {
         String sql = "{CALL UpdateVolunteerGroup(?, ?, ?, ?, ?)}";
 
