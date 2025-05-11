@@ -48,13 +48,20 @@ public class EditVolunteerGroupServiceItemController {
 
     public void setItemData(Service service) {
         this.service = service;
-        serviceIdTextView.setText(service.getService_id());
+        // sets text views and handles null values
+        serviceIdTextView.setText(service.getService_id() != null ? service.getService_id() : "N/A");
+
         serviceNameTextView.setText(truncateText(service.getServiceName(), 25));
-        startDateTextView.setText(service.getStartDate().toString());
-        endDateTextView.setText(service.getEndDate().toString());
+
+        startDateTextView.setText(service.getStartDate() != null ? service.getStartDate().toString() : "N/A");
+
+        endDateTextView.setText(service.getEndDate() != null ? service.getEndDate().toString() : "N/A");
+
         locationTextView.setText(truncateText(service.getLocation(), 25));
-        statusTextView.setText(service.getService_status());
+
+        statusTextView.setText(service.getService_status() != null ? service.getService_status() : "N/A");
     }
+
 
     private String truncateText(String text, int maxLength) {
         if (text == null) return "";

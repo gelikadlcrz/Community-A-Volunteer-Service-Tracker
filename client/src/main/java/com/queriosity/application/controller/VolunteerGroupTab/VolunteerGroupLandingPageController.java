@@ -31,7 +31,7 @@ public class VolunteerGroupLandingPageController {
         try {
             String url = "jdbc:mysql://127.0.0.1:3306/Queriosity";
             String user = "root";
-            String password = "";
+            String password = "root";
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
