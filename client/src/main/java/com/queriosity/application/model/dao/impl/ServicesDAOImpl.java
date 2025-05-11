@@ -340,28 +340,30 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
     }
     public boolean addVolunteerToService(String volunteerId, String serviceId) throws SQLException {
-        String sql = "INSERT INTO participation_records (volunteer_id, service_id) VALUES (?, ?)";
+        String sql = "{CALL AddVolunteerToService(?, ?)}";
 
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, volunteerId);
-            ps.setString(2, serviceId);
+        try (CallableStatement cs = (CallableStatement) connection.prepareCall(sql)) {
+            cs.setString(1, volunteerId);
+            cs.setString(2, serviceId);
 
-            int affectedRows = ps.executeUpdate();
+            int affectedRows = cs.executeUpdate();
             return affectedRows > 0;
         } catch (SQLException e) {
-            if (e.getSQLState().equals("23505")) { // Unique constraint violation (already participating)
+            if ("23000".equals(e.getSQLState())) { // MySQL unique constraint violation
                 return false;
             }
             throw e;
         }
     }
 
+
     public boolean removeVolunteerFromService(String volunteerId, String serviceId) throws SQLException {
-        String sql = "DELETE FROM participation_records WHERE volunteer_id = ? AND service_id = ?";
-        try (PreparedStatement ps = connection.prepareStatement(sql)) {
-            ps.setString(1, volunteerId);
-            ps.setString(2, serviceId);
-            int affectedRows = ps.executeUpdate();
+        String sql = "{CALL RemoveVolunteerFromService(?, ?)}";
+
+        try (CallableStatement cs = (CallableStatement) connection.prepareCall(sql)) {
+            cs.setString(1, volunteerId);
+            cs.setString(2, serviceId);
+            int affectedRows = cs.executeUpdate();
             return affectedRows > 0;
         }
     }
@@ -388,7 +390,6 @@ public class ServicesDAOImpl implements ServicesDAO {
                 }
             }
         } catch (SQLException e) {
-            // Handle exception (log it or wrap in a custom exception)
             throw new RuntimeException("Error counting participants for service " + serviceId, e);
         }
 
