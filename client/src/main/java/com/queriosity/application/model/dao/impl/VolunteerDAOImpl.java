@@ -23,6 +23,7 @@ public class VolunteerDAOImpl implements VolunteerDAO {
 
     @Override
     public Volunteer getVolunteer(String contact) {
+        Volunteer volunteer = null;
         try {
 
             String query = "SELECT contact_num FROM volunteers WHERE contact_num = ?";
@@ -31,16 +32,16 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             ResultSet rs = stmt.executeQuery();
 
             rs.next();
-            Volunteer volunteer = new Volunteer(rs.getString(1),rs.getString(2),
+            volunteer = new Volunteer(rs.getString(1),rs.getString(2),
                     rs.getString(3),rs.getString(4),rs.getString(5),
                     LocalDate.parse(rs.getString(6)));
             rs.close();
 
-            return volunteer;
-        } catch (SQLException e) {
 
-            throw new RuntimeException();
+        } catch (SQLException e) {
+            // if it caught this exception, that would mean no volunteer was returned.
         }
+        return volunteer;
     }
 
     @Override
@@ -157,9 +158,6 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             /*Check if rs has not returned a result*/
             if (!rs.isBeforeFirst()) {
 
-                Alert alert = new Alert(Alert.AlertType.WARNING);
-                alert.setContentText("Contact number not found. Please sign-up");
-                alert.show();
                 return false;
             }
 

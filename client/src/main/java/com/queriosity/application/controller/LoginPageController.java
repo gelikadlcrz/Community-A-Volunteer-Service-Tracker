@@ -48,10 +48,32 @@ public class LoginPageController {
     public void goToHomepage(MouseEvent event) {
 
         /* Validation goes here */
+        if (cnumTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please type your contact number");
+            alert.show();
+            return;
+        }
+
+        if (pwTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please type your password");
+            alert.show();
+            return;
+        }
+
+        loggedInUser = volDAO.getVolunteer(cnumTextField.getText());
+        if (loggedInUser == null) {
+
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Contact number not found. Please sign-up");
+            alert.show();
+            return;
+        }
+
         if (volDAO.passwordCorrect(cnumTextField.getText(), pwTextField.getText())) {
 
             switchScene("homepage", event);
-            loggedInUser = volDAO.getVolunteer(cnumTextField.getText());
         } else {
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
