@@ -5,8 +5,29 @@ public class VolunteerGroup  {
     private String groupName;
     private Volunteer groupLeader;
     private String groupService;
+    private byte[] grpProfileImg;
+    private byte[] grpHeader;
 
     public VolunteerGroup() {}
+
+
+    public VolunteerGroup(String group_id, String groupName, Volunteer groupLeader, String groupService) {
+        this.group_id = group_id;
+        this.groupName = groupName;
+        this.groupLeader = groupLeader;
+        this.groupService = groupService;
+        this.grpProfileImg = null;
+        this.grpHeader = null;
+    }
+
+    public VolunteerGroup(String group_id, String groupName, Volunteer groupLeader, String groupService, byte[] grpProfileImg, byte[] grpHeader) {
+        this.group_id = group_id;
+        this.groupName = groupName;
+        this.groupLeader = groupLeader;
+        this.groupService = groupService;
+        this.grpProfileImg = grpProfileImg;
+        this.grpHeader = grpHeader;
+    }
 
     public String getGroup_id() {
         return group_id;
@@ -24,8 +45,8 @@ public class VolunteerGroup  {
         this.groupName = groupName;
     }
 
-    public Volunteer getGroupLeader() {
-        return groupLeader;
+    public String getGroupLeader() {
+        return groupLeader.getVolunteer_id();
     }
 
     public void setGroupLeader(Volunteer groupLeader) {
@@ -40,5 +61,20 @@ public class VolunteerGroup  {
         this.groupService = groupService;
     }
 
+    public byte[] getGrpProfileImg() {
+        return grpProfileImg;
+    }
+
+    public void setGrpProfileImg(byte[] grpProfileImg) {
+        this.grpProfileImg = grpProfileImg;
+    }
+
+    public byte[] getGrpHeader() {
+        return grpHeader;
+    }
+
+    public void setGrpHeader(byte[] grpHeader) {
+        this.grpHeader = grpHeader;
+    }
 }
 

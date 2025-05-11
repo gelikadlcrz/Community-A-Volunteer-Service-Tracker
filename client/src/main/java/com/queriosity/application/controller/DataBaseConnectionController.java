@@ -7,7 +7,7 @@ import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
-//import javafx.scene.input.KeyCode;
+import javafx.scene.input.KeyCode;
 import javafx.scene.input.KeyEvent;
 import javafx.stage.Stage;
 
@@ -23,12 +23,12 @@ public class DataBaseConnectionController {
     private final Properties dbProperties = new Properties();
     private static Connection connection;
     @FXML
-  //  public void initialize() {
-  //      loadDatabaseProperties();
-  //      usernameTextField.setOnKeyPressed(this::handleKeyPressed);
-  //      passwordTextField.setOnKeyPressed(this::handleKeyPressed);
-  //      connectButton.setOnAction((actionEvent) -> handleConnectButtonClick());
-  //  }
+    public void initialize() {
+        loadDatabaseProperties();
+        usernameTextField.setOnKeyPressed(this::handleKeyPressed);
+        passwordTextField.setOnKeyPressed(this::handleKeyPressed);
+        connectButton.setOnAction(_ -> handleConnectButtonClick());
+    }
 
     private void loadDatabaseProperties() {
         try (InputStream input = getClass().getClassLoader().getResourceAsStream("db.properties")) {
@@ -72,7 +72,7 @@ public class DataBaseConnectionController {
 
         try{
             connection = DriverManager.getConnection(dbUrl, username, password);
-            toSignUp(connection);
+//            toSignUp(connection); // connection is static no need to pass an instance
 
             // test print statements (keep for now if needed for debugging)
             Statement statement = connection.createStatement();
@@ -92,28 +92,29 @@ public class DataBaseConnectionController {
         }
     }
 
-  //  private void handleKeyPressed(KeyEvent event) {
-  //      if (event.getCode() == KeyCode.ENTER) {
-  //          handleConnectButtonClick();
-  //      }
-  //  }
-
-    private void toSignUp(Connection connection) {
-        System.out.println("TO SIGN UP");
-        try {
-            Stage stage = new Stage();
-            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
-            SignUpPageController signUpController = fxmlLoader.getController();
-            signUpController.setConnection(connection); // pass SQL connection to the next fxml
-            Scene scene = new Scene(fxmlLoader.load());
-            stage.setTitle("Server Connection");
-            stage.setResizable(false);
-            stage.setScene(scene);
-            stage.show();
-        } catch (IOException ioe) {
-            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
+    private void handleKeyPressed(KeyEvent event) {
+        if (event.getCode() == KeyCode.ENTER) {
+            handleConnectButtonClick();
         }
     }
+// connection is static no need to pass an instance
+
+//    private void toSignUp(Connection connection) {
+//        System.out.println("TO SIGN UP");
+//        try {
+//            Stage stage = new Stage();
+//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/signup-page.fxml"));
+//            SignUpPageController signUpController = fxmlLoader.getController();
+//            signUpController.setConnection(connection); // pass SQL connection to the next fxml
+//            Scene scene = new Scene(fxmlLoader.load());
+//            stage.setTitle("Server Connection");
+//            stage.setResizable(false);
+//            stage.setScene(scene);
+//            stage.show();
+//        } catch (IOException ioe) {
+//            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
+//        }
+//    }
 
     protected static void showErrorDialog(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);
@@ -127,15 +128,15 @@ public class DataBaseConnectionController {
         return connection;
     }
 
-    //for testing
-//    public void toCreateVolGroup() throws IOException {
-//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-//        Parent root = loader.load();
-//
-//        Stage stage = new Stage();
-//        stage.setScene(new Scene(root));
-//        stage.setTitle("Create Service Type");
-//        stage.show();
-//
-//    }
+//    for testing
+    public void toCreateVolGroup() throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+        Parent root = loader.load();
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Create Service Type");
+        stage.show();
+
+    }
 }

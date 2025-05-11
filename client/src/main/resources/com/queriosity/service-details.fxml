@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.Separator?>
@@ -8,7 +9,6 @@
 <?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-
 
 <HBox minHeight="-Infinity" minWidth="-Infinity" prefHeight="520.0" prefWidth="720.0" style="-fx-background-radius: 10,10,10,10; -fx-background-color: #FFFFFF;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ServiceDetailsController">
    <children>
@@ -25,7 +25,7 @@
                   <Insets left="20.0" top="20.0" />
                </VBox.margin>
             </Label>
-            <Label text="Service Name" textFill="#8c8c8c">
+            <Label fx:id="servicenameLabel" text="Service Name" textFill="#8c8c8c">
                <font>
                   <Font name="Century Gothic Bold" size="16.0" />
                </font>
@@ -43,7 +43,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="group name" textFill="#c3c3c3">
+                  <Label fx:id="groupNameLabel" text="group name" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
@@ -60,7 +60,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="serv type" textFill="#c3c3c3">
+                  <Label fx:id="serviceTypeLabel" text="serv type" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -86,7 +86,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="location" textFill="#c3c3c3">
+                  <Label fx:id="loactionLabel" text="location" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -106,7 +106,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="recepient" textFill="#c3c3c3">
+                  <Label fx:id="recipientLabel" text="recepient" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -123,7 +123,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="ongoing" textFill="#c3c3c3">
+                  <Label fx:id="statusLabel" text="ongoing" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -146,7 +146,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="Date" textFill="#c3c3c3">
+                  <Label fx:id="dateStartLabel" text="Date" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -166,7 +166,7 @@
                         <Font name="Century Gothic Bold" size="14.0" />
                      </font>
                   </Label>
-                  <Label text="Date" textFill="#c3c3c3">
+                  <Label fx:id="dateEndedLabel" text="Date" textFill="#c3c3c3">
                      <font>
                         <Font name="Century Gothic" size="14.0" />
                      </font>
@@ -179,28 +179,42 @@
          </children>
       </VBox>
       <Separator orientation="VERTICAL" prefHeight="200.0" />
-      <VBox prefHeight="520.0" prefWidth="410.0">
-         <children>
-            <Label text="Participants" textFill="#8c8c8c">
-               <font>
-                  <Font name="Century Gothic Bold" size="18.0" />
-               </font>
-               <VBox.margin>
-                  <Insets left="20.0" top="20.0" />
-               </VBox.margin>
-            </Label>
-            <ScrollPane prefHeight="450.0" prefWidth="398.0" style="-fx-background-color: #ffffff;">
-               <VBox.margin>
-                  <Insets right="1.0" top="10.0" />
-               </VBox.margin>
-               <content>
-                  <TilePane prefHeight="450.0" prefWidth="380.0" style="-fx-background-color: #ffffff;" />
-               </content>
-            </ScrollPane>
-         </children>
+      <HBox>
          <HBox.margin>
             <Insets />
          </HBox.margin>
+      </HBox>
+      <VBox prefHeight="520.0" prefWidth="387.0">
+         <children>
+            <HBox prefHeight="68.0" prefWidth="387.0">
+               <children>
+                  <Label text="Participants" textFill="#8c8c8c">
+                     <font>
+                        <Font name="Century Gothic Bold" size="18.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets top="20.0" />
+                     </HBox.margin>
+                     <padding>
+                        <Insets left="20.0" />
+                     </padding>
+                  </Label>
+                  <Button mnemonicParsing="false" style="-fx-background-color: #87946B;" text="x" textFill="WHITE">
+                     <font>
+                        <Font name="Century Gothic Bold" size="12.0" />
+                     </font>
+                     <HBox.margin>
+                        <Insets left="200.0" top="20.0" />
+                     </HBox.margin>
+                  </Button>
+               </children>
+            </HBox>
+            <ScrollPane fitToWidth="true" prefHeight="431.0" prefWidth="387.0" style="-fx-background-color: transparent;">
+               <content>
+                  <TilePane prefHeight="432.0" prefWidth="385.0" style="-fx-background-color: #ffffff;" />
+               </content>
+            </ScrollPane>
+         </children>
       </VBox>
    </children>
 </HBox>

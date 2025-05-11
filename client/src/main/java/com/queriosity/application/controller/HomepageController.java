@@ -1,15 +1,27 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Service;
+import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ScrollBar;
+import javafx.scene.control.ScrollPane;
+import javafx.scene.layout.Border;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,9 +31,26 @@ public class HomepageController {
     @FXML private Button btnMyHome;
     @FXML private Button btnVolGroups;
     @FXML private Button btnViewProfile;
+    @FXML private TilePane tilePaneMembershipsHome;
+    @FXML private ScrollPane scrollPane;
 
+    private VolunteerGroupDAO volunteerGroupDAO;
+    private Connection connect() {
+        try {
+            String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
+            String user = "root";
+            String password = "queriosity123";
+            return DriverManager.getConnection(url, user, password);
+        } catch (SQLException e) {
+            System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
+            e.printStackTrace();
+            return null;
+        }
+    }
     private List<Node> homeContent;
     @FXML public void initialize() throws IOException {
+        Connection conn = connect();
+        volunteerGroupDAO = new VolunteerGroupDAOImpl(conn);
 
         homeContent = new ArrayList<>(hBoxMainRight.getChildren());
         btnActiveService.setOnAction(actionEvent -> {
@@ -55,6 +84,8 @@ public class HomepageController {
                 throw new RuntimeException(e);
             }
         });
+        scrollPane.setBorder(Border.EMPTY);
+        loadTiles();
     }
 
     public void onbtnActiveServiceClick() throws IOException {
@@ -75,7 +106,7 @@ public class HomepageController {
         hBoxMainRight.getChildren().add(content);
     }
     public void onBtnViewProfile() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("")); // ADD PROFILE FXML HERE
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-details.fxml")); // ADD PROFILE FXML HERE
         Parent content = loader.load();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
@@ -91,4 +122,92 @@ public class HomepageController {
         stage.setTitle("Create Group");
         stage.show();
     }
+
+    // MEMBERSHIPS
+    private void loadTiles() {
+        try {
+            System.out.println("Loading group tiles....");
+
+            if (volunteerGroupDAO == null) {
+                System.err.println("ERROR: volunteerGroupDAO is null. Database connection might have failed.");
+                return;
+            }
+
+            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined("v2"); // TODO method to return current volId
+            System.out.println("Found " + groups.size() + " groups");
+
+            if (groups.isEmpty()) {
+                System.out.println("No groups found in database");
+                return;
+            }
+
+            tilePaneMembershipsHome.getChildren().clear();
+
+            for (VolunteerGroup volunteerGroup : groups) {
+                if (volunteerGroup == null) {
+                    System.err.println("Skipped loading tile: volunteerGroup is null");
+                    continue;
+                }
+
+                try {
+                    String vgTilePath = "/com/queriosity/HomeMembershipsTile.fxml";
+
+
+                    if (getClass().getResource(vgTilePath) == null) {
+                        System.err.println("HomeMembershipsTile.fxml not found at path: " + vgTilePath);
+                        continue;
+                    }
+
+
+                    System.out.println("Loading tile for: " + volunteerGroup.getGroupName());
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource(vgTilePath));
+
+                    loader.setControllerFactory(controllerClass -> {
+                        try {
+                            return controllerClass.getDeclaredConstructor().newInstance();
+                        } catch (Exception e) {
+                            System.err.println("Failed to create controller for " + controllerClass.getName());
+                            e.printStackTrace();
+                            return null;
+                        }
+                    });
+
+                    Parent tile = loader.load();
+
+                    HomeMembershipsTileController controller = loader.getController();
+                    if (controller == null) {
+                        System.err.println("Failed to get controller for tile: " + volunteerGroup.getGroupName());
+                        continue;
+                    }
+
+                    controller.setVolGroup(volunteerGroup);
+                    tilePaneMembershipsHome.getChildren().add(tile);
+                    System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
+
+                } catch (IOException e) {
+                    System.err.println("Failed to load tile for group: " + volunteerGroup.getGroupName());
+                    System.err.println("Error message: " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+
+            if (tilePaneMembershipsHome.getChildren().isEmpty()) {
+                System.err.println("TilePane has no children after loading attempts.");
+            } else {
+                System.out.println("TilePane successfully populated with " +
+                        tilePaneMembershipsHome.getChildren().size() + " tiles");
+            }
+        } catch (Exception e) {
+            System.err.println("ERROR in loadTiles(): " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+
+    public void switchView(String path) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(path)); // ADD PROFILE FXML HERE
+        Parent content = loader.load();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
+    }
+
 }

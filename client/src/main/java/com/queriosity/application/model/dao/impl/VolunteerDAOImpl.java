@@ -7,6 +7,7 @@ import javafx.scene.control.Alert;
 import java.sql.*;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class VolunteerDAOImpl implements VolunteerDAO {
@@ -164,5 +165,39 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             e.printStackTrace();
         }
         return false;
+    }
+
+    @Override
+    public List<Volunteer> getVolunteersOfService() {
+        List<Volunteer> volunteers = new ArrayList<>();
+
+
+        return volunteers;
+    }
+    public String getGroupLeaderId(String groupId) throws SQLException {
+        String sql = "SELECT group_lead FROM volunteer_groups WHERE volunteergrp_id = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, groupId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getString("group_lead");
+            }
+        }
+        return null;
+    }
+
+    public boolean isVolunteerLeader(String volunteerId, String groupId) throws SQLException {
+        String leaderId = getGroupLeaderId(groupId);
+        return leaderId != null && leaderId.equals(volunteerId);
+    }
+    public boolean isVolunteerInGroup(String volunteerId, String groupId) throws SQLException {
+        String sql = "SELECT 1 FROM membership WHERE volunteer_id = ? AND volunteergrp_id = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerId);
+            stmt.setString(2, groupId);
+            try (ResultSet rs = stmt.executeQuery()) {
+                return rs.next(); // Returns true if a record exists
+            }
+        }
     }
 }

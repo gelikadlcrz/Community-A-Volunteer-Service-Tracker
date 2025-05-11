@@ -15,6 +15,19 @@ public class Service {
 
     public Service() {}
 
+    public Service(String service_id, String serviceName, String serviceType,
+                   String location, String group_id, String service_status,
+                   LocalDate startDate, LocalDate endDate) {
+        this.service_id = service_id;
+        this.serviceName = serviceName;
+        this.serviceType = serviceType;
+        this.location = location;
+        this.group_id = group_id;
+        this.service_status = service_status;
+        this.startDate = startDate;
+        this.endDate = endDate;
+    }
+
     public String getService_id() {
         return service_id;
     }

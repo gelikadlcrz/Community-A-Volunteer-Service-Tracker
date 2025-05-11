@@ -2,6 +2,7 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
@@ -9,11 +10,11 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.TilePane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
-
 
 <AnchorPane xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolGrpDetailsPageController">
    <children>
@@ -25,12 +26,12 @@
                      <children>
                         <HBox alignment="CENTER" prefHeight="146.0" prefWidth="720.0" spacing="8.0">
                            <children>
-                              <Button fx:id="leaveLeaderButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
+                              <Button fx:id="leaveLeaderButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleLeaveLeader" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
                                  <font>
                                     <Font size="11.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="editButton" layoutX="10.0" layoutY="10.0" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: grey; -fx-font-size: 10; -fx-padding: 1;" text="Edit">
+                              <Button fx:id="editButton" layoutX="10.0" layoutY="10.0" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#toEditPage" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: grey; -fx-font-size: 10; -fx-padding: 1;" text="Edit">
                                  <font>
                                     <Font size="11.0" />
                                  </font>
@@ -56,17 +57,80 @@
                               <Insets right="570.0" top="105.0" />
                            </StackPane.margin>
                         </ImageView>
-                        <TextField fx:id="groupName" editable="false" prefHeight="26.0" prefWidth="517.0" style="-fx-background-color: transparent;" text="Volunteer Group Name Here">
+                        <TextField fx:id="groupName" editable="false" prefHeight="35.0" prefWidth="307.0" style="-fx-background-color: transparent;" text="Volunteer Group Name Here">
                            <StackPane.margin>
-                              <Insets left="125.0" right="250.0" top="144.0" />
+                              <Insets left="125.0" right="285.0" top="138.0" />
                            </StackPane.margin>
                            <font>
                               <Font size="18.0" />
                            </font>
                         </TextField>
-                        <Button fx:id="addCoverImgButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;">
+                        <HBox alignment="CENTER_LEFT" prefHeight="57.0" prefWidth="749.0">
+                           <children>
+                              <Label fx:id="serviceStatus" text="⚫ " textFill="#4ee646">
+                                 <padding>
+                                    <Insets left="20.0" right="2.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="noOfActiveParticipants" prefHeight="13.0" prefWidth="18.0" text="No." textFill="#5c5c5c">
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="serviceStatus1" prefHeight="13.0" prefWidth="96.0" text="Active Participants" textFill="#5c5c5c">
+                                 <padding>
+                                    <Insets right="10.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <ImageView fitHeight="9.0" fitWidth="10.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@images/participant_icon.png" />
+                                 </image>
+                                 <HBox.margin>
+                                    <Insets left="5.0" />
+                                 </HBox.margin>
+                              </ImageView>
+                              <Label fx:id="noOfParticipants" layoutX="40.0" layoutY="11.0" text="No." textFill="#7e7e7e">
+                                 <padding>
+                                    <Insets left="3.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label text="Participants" textFill="#7e7e7e">
+                                 <padding>
+                                    <Insets left="3.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                           </children>
                            <StackPane.margin>
-                              <Insets right="10.0" top="65.0" />
+                              <Insets left="120.0" right="350.0" top="165.0" />
+                           </StackPane.margin>
+                        </HBox>
+                        <Button fx:id="joinButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleJoin" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: #6B9194; -fx-font-size: 10; -fx-padding: 1;" text="Join">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                           <StackPane.margin>
+                              <Insets right="-528.0" top="149.5" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="leaveButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleLeave" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                           <StackPane.margin>
+                              <Insets right="-528.0" top="149.5" />
                            </StackPane.margin>
                         </Button>
                      </children>
@@ -89,7 +153,10 @@
                               </Text>
                               <ScrollPane prefHeight="309.0" prefWidth="438.0">
                                 <content>
-                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="200.0" prefWidth="200.0" />
+                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="332.0" prefWidth="436.0">
+                                       <children>
+                                          <TilePane layoutX="-1.0" layoutY="-1.0" prefHeight="117.0" prefWidth="437.0" />
+                                       </children></AnchorPane>
                                 </content>
                               </ScrollPane>
                            </children>
@@ -105,7 +172,7 @@
                   <StackPane prefHeight="150.0" prefWidth="200.0">
                      <children>
                         <Rectangle arcHeight="20.0" arcWidth="20.0" fill="#fcfcfc" height="295.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="218.0" />
-                        <VBox prefHeight="224.0" prefWidth="206.0" spacing="20.0">
+                        <VBox prefHeight="224.0" prefWidth="206.0" spacing="10.0">
                            <children>
                               <Text fill="#545454" strokeType="OUTSIDE" strokeWidth="0.0" style="-fx-font-size: 15;" text="Members">
                                  <VBox.margin>
@@ -115,6 +182,15 @@
                                     <Font size="14.0" />
                                  </font>
                               </Text>
+                              <ScrollPane prefHeight="268.0" prefWidth="190.0">
+                                <content>
+                                  <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="274.0" prefWidth="188.0">
+                                       <children>
+                                          <TilePane prefHeight="59.0" prefWidth="189.0" />
+                                       </children>
+                                    </AnchorPane>
+                                </content>
+                              </ScrollPane>
                            </children>
                            <StackPane.margin>
                               <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />

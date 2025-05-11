@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
+
+<AnchorPane fx:id="rootPane" prefHeight="400.0" prefWidth="483.0" style="-fx-border-radius: 20; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolunteerGroupEdit.AddServiceController">
+   <children>
+      <VBox alignment="TOP_CENTER" prefHeight="427.0" prefWidth="483.0" style="-fx-background-color: FCF8F8; -fx-background-radius: 30;">
+         <children>
+            <Text fill="#767373" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Service" wrappingWidth="132.37225341796875">
+               <font>
+                  <Font name="System Bold" size="23.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Text>
+            <VBox maxWidth="-Infinity" minWidth="-Infinity" prefHeight="423.0" prefWidth="430.0">
+               <children>
+                  <Text fx:id="groupTV" fill="#767373" strokeType="OUTSIDE" strokeWidth="0.0" text="Group: " wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#767373" layoutX="10.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Service Name:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="serviceNameFiled" prefHeight="26.0" prefWidth="434.0" promptText="Enter Service Name">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Text fill="#767373" layoutX="10.0" layoutY="69.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Service Type:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="serviceTypeField" layoutX="10.0" layoutY="72.0" prefHeight="26.0" prefWidth="434.0" promptText="Service Type">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Text fill="#767373" layoutX="10.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="locationField" layoutX="10.0" layoutY="124.0" prefHeight="26.0" prefWidth="434.0" promptText="Enter Location">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Text fill="#767373" layoutX="10.0" layoutY="171.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Start Date:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <DatePicker fx:id="datePicker" prefHeight="30.0" prefWidth="442.0" promptText="Set Date" />
+                  <HBox prefHeight="54.0" prefWidth="430.0">
+                     <children>
+                        <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#confirmAdd" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #4fa873;" text="Confrim" textFill="#efecec" />
+                        <Pane prefHeight="97.0" prefWidth="173.0" />
+                        <Button fx:id="cancelButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#cancelAdd" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #a84f5c;" text="Cancel" textFill="#fcfafa" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="30.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>

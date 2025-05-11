@@ -1,49 +1,228 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.ServicesDAO;
+import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
+import java.sql.SQLException;
+import java.sql.Types;
+import java.util.List;
 
 public class VolGrpDetailsPageController {
     @FXML private ImageView groupCoverImg;
     @FXML private ImageView groupProfileImg;
     @FXML private TextField groupName;
-
+    @FXML private Label noOfParticipants;
+    @FXML private Label noOfActiveParticipants;
+    @FXML private Label serviceStatus;
     @FXML private Button leaveLeaderButton;
     @FXML private Button editButton;
     @FXML private Button joinButton;
     @FXML private Button leaveButton;
+
     private Connection connection;
+    private ServicesDAOImpl servicesDAO;
+    private VolunteerGroupDAOImpl volunteerGroupDAO;
+    private VolunteerDAOImpl volunteerDAO;
+
+    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+    private VolunteerGroup currentVolunteerGroup;
 
     public void initialize(){
-
+        connection = DataBaseConnectionController.getConnection();
+        servicesDAO = new ServicesDAOImpl(connection);
+        volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
+        volunteerDAO = new VolunteerDAOImpl(connection);
     }
-    public void loadGroupDetails(){
 
+    public void setCurrentUser(Volunteer currUser){
+        this.currentUser = currUser;
+    }
+    public void setCurrentVolunteerGroup(VolunteerGroup currVolunteerGroup) {
+        this.currentVolunteerGroup = currVolunteerGroup;
+        if (currentVolunteerGroup != null) {
+            loadGroupDetails();
+            updateButtonVisibility();
+        }
+    }
+
+
+    public void loadGroupDetails() {
+        if (currentVolunteerGroup != null) {
+            groupName.setText(currentVolunteerGroup.getGroupName());
+
+//          noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id()))); uncomment once stored proc is added
+            noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
+
+            // Load group profile image if available
+            if (currentVolunteerGroup.getGrpProfileImg() != null) {
+                groupProfileImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpProfileImg()));
+            } else {
+                // Set a default image if no profile image exists
+                groupProfileImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png")));
+            }
+
+            // Load group cover image if available
+            if (currentVolunteerGroup.getGrpHeader() != null) {
+                groupCoverImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader()));
+            } else {
+                // Set a default image if no cover image exists
+                groupCoverImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png")));
+            }
+        }
+    }
+
+    private Image convertByteArrayToImage(byte[] imageData) {
+        try {
+            return new Image(new ByteArrayInputStream(imageData));
+        } catch (Exception e) {
+            System.err.println("Error loading image: " + e.getMessage());
+            // Return default image if there's an error
+            return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png"));
+        }
+    }
+
+    private void updateButtonVisibility() {
+        boolean isMember = isCurrentUserMember();
+        boolean isLeader = isCurrentUserLeader();
+        System.out.println("is leader? " +isLeader);
+        System.out.println("is member? " +isMember);
+
+        // Hide and disable all buttons
+        leaveLeaderButton.setVisible(false);
+        leaveLeaderButton.setDisable(true);
+        leaveLeaderButton.setMouseTransparent(true);
+
+        editButton.setVisible(false);
+        editButton.setDisable(true);
+        editButton.setMouseTransparent(true);
+
+        joinButton.setVisible(false);
+        joinButton.setDisable(true);
+        joinButton.setMouseTransparent(true);
+
+        leaveButton.setVisible(false);
+        leaveButton.setDisable(true);
+        leaveButton.setMouseTransparent(true);
+
+        if (isLeader) {
+            leaveLeaderButton.setVisible(true);
+            leaveLeaderButton.setDisable(false);
+            leaveLeaderButton.setMouseTransparent(false);
+
+            editButton.setVisible(true);
+            editButton.setDisable(false);
+            editButton.setMouseTransparent(false);
+
+        } else if (isMember) {
+            leaveButton.setVisible(true);
+            leaveButton.setDisable(false);
+            leaveButton.setMouseTransparent(false);
+        } else {
+            joinButton.setVisible(true);
+            joinButton.setDisable(false);
+            joinButton.setMouseTransparent(false);
+        }
     }
 
     @FXML
-    public void toEditPage(ActionEvent event){
+    public void toEditPage(ActionEvent event) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
+        Parent root = loader.load();
 
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Edit Volunteer Group");
+        stage.show();
+    }
+
+
+    private boolean isCurrentUserLeader() {
+        try {
+            return volunteerDAO.isVolunteerLeader(
+                    currentUser.getVolunteer_id(),
+                    currentVolunteerGroup.getGroup_id()
+            );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private boolean isCurrentUserMember() {
+        try {
+            return volunteerDAO.isVolunteerInGroup(
+                    currentUser.getVolunteer_id(),
+                    currentVolunteerGroup.getGroup_id()
+            );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
     }
 
     @FXML
-    public void handleLeaveLeader(ActionEvent event){
-
+    public void handleLeaveLeader(ActionEvent event) {
+        if (isCurrentUserLeader()) {
+            showAlert("Cannot Leave Group",
+                    "You cannot leave the group as you are the leader. " +
+                            "Please assign a new leader before leaving.");
+        }
     }
 
     @FXML
     public void handleJoin(ActionEvent event){
+        try {
+            if (volunteerGroupDAO.addVolunteerToGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id(), "active")) {
+                showAlert("Success", "Successfully joined the group!");
+            } else {
+                showAlert("Error", "You are already a member of this group");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to join group: " + e.getMessage());
+        }
 
     }
 
     @FXML
     public void handleLeave(ActionEvent event){
+        try {
+            if (volunteerGroupDAO.removeVolunteerFromGroup(currentUser.getVolunteer_id(), currentVolunteerGroup.getGroup_id())) {
+                showAlert("Success", "Successfully left the group");
+            } else {
+                showAlert("Error", "You weren't a member of this group");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to leave group: " + e.getMessage());
+        }
+    }
 
+    public void showAlert(String title, String message){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }
