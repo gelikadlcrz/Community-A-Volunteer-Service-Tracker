@@ -93,23 +93,24 @@ public class DataBaseConnectionController {
     }
 
     private void toSignUp() {
-//        try {
-//            Stage stage = new Stage();
-//            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/signup-page.fxml"));
-//            Scene scene = new Scene(fxmlLoader.load());
-//            stage.setTitle("Volunteer Sign Up");
-//            stage.setResizable(false);
-//            stage.setScene(scene);
-//            stage.show();
-//        } catch (IOException ioe) {
-//            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
-//        }
         try {
-//            toCreateVolGroup();
-            toVolGrpDetailsPage();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
+            Stage stage = new Stage();
+            FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/signup-page.fxml"));
+            Scene scene = new Scene(fxmlLoader.load());
+            stage.setTitle("Volunteer Sign Up");
+            stage.setResizable(false);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException ioe) {
+            showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
+        //for testing
+//        try {
+//            toCreateVolGroup();
+//            toVolGrpDetailsPage();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     protected static void showErrorDialog(String title, String message) {
@@ -124,27 +125,27 @@ public class DataBaseConnectionController {
         return connection;
     }
     //    for testing
-    public void toCreateVolGroup() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
-        Parent root = loader.load();
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Create Service Type");
-        stage.show();
-
-    }
-    public void toVolGrpDetailsPage() throws IOException{
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
-        Parent root = loader.load();
-
-        VolGrpDetailsPageController controller = loader.getController();
-        controller.setCurrentUser(currentUser);
-        controller.setCurrentVolunteerGroup(createdGroup);
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Volunteer Group Details Page");
-        stage.show();
-    }
+//    public void toCreateVolGroup() throws IOException {
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
+//        Parent root = loader.load();
+//
+//        Stage stage = new Stage();
+//        stage.setScene(new Scene(root));
+//        stage.setTitle("Create Service Type");
+//        stage.show();
+//
+//    }
+//    public void toVolGrpDetailsPage() throws IOException{
+//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+//        Parent root = loader.load();
+//
+//        VolGrpDetailsPageController controller = loader.getController();
+//        controller.setCurrentUser(currentUser);
+//        controller.setCurrentVolunteerGroup(createdGroup);
+//
+//        Stage stage = new Stage();
+//        stage.setScene(new Scene(root));
+//        stage.setTitle("Volunteer Group Details Page");
+//        stage.show();
+//    }
 }
