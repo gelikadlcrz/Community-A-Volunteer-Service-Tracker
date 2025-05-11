@@ -26,12 +26,12 @@
                      <children>
                         <HBox alignment="CENTER" prefHeight="146.0" prefWidth="720.0" spacing="8.0">
                            <children>
-                              <Button fx:id="leaveLeaderButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
+                              <Button fx:id="leaveLeaderButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleLeaveLeader" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
                                  <font>
                                     <Font size="11.0" />
                                  </font>
                               </Button>
-                              <Button fx:id="editButton" layoutX="10.0" layoutY="10.0" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: grey; -fx-font-size: 10; -fx-padding: 1;" text="Edit">
+                              <Button fx:id="editButton" layoutX="10.0" layoutY="10.0" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#toEditPage" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: grey; -fx-font-size: 10; -fx-padding: 1;" text="Edit">
                                  <font>
                                     <Font size="11.0" />
                                  </font>
@@ -67,9 +67,22 @@
                         </TextField>
                         <HBox alignment="CENTER_LEFT">
                            <children>
-                              <Label fx:id="serviceStatus" text="⚫ Status" textFill="#5c5c5c">
+                              <Label fx:id="serviceStatus" text="⚫ " textFill="#4ee646">
                                  <padding>
-                                    <Insets left="20.0" right="10.0" />
+                                    <Insets left="20.0" right="2.0" />
+                                 </padding>
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="noOfActiveParticipants" prefHeight="13.0" prefWidth="18.0" text="No." textFill="#5c5c5c">
+                                 <font>
+                                    <Font name="Century Gothic" size="10.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="serviceStatus1" prefHeight="13.0" prefWidth="96.0" text="Active Participants" textFill="#5c5c5c">
+                                 <padding>
+                                    <Insets right="10.0" />
                                  </padding>
                                  <font>
                                     <Font name="Century Gothic" size="10.0" />
@@ -104,9 +117,20 @@
                               <Insets left="120.0" top="165.0" />
                            </padding>
                         </HBox>
-                        <Button fx:id="addCoverImgButton" mnemonicParsing="false" prefHeight="42.0" prefWidth="49.0" style="-fx-background-color: transparent;">
+                        <Button fx:id="joinButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleJoin" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: #6B9194; -fx-font-size: 10; -fx-padding: 1;" text="Join">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
                            <StackPane.margin>
-                              <Insets right="10.0" top="65.0" />
+                              <Insets right="-528.0" top="149.5" />
+                           </StackPane.margin>
+                        </Button>
+                        <Button fx:id="leaveButton" minHeight="16.0" minWidth="44.0" mnemonicParsing="false" onAction="#handleLeave" prefHeight="22.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: BB8485; -fx-font-size: 10; -fx-padding: 1;" text="Leave">
+                           <font>
+                              <Font size="11.0" />
+                           </font>
+                           <StackPane.margin>
+                              <Insets right="-528.0" top="149.5" />
                            </StackPane.margin>
                         </Button>
                      </children>

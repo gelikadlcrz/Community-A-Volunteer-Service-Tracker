@@ -13,7 +13,7 @@ import java.util.List;
 
 public class ServicesDAOImpl implements ServicesDAO {
 
-    private Connection connection = DataBaseConnectionController.getConnection();
+    private Connection connection;
 
     public ServicesDAOImpl() {}
 

@@ -5,21 +5,26 @@ import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.stage.Stage;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.Connection;
+import java.sql.SQLException;
 import java.sql.Types;
 import java.util.List;
 
@@ -28,6 +33,7 @@ public class VolGrpDetailsPageController {
     @FXML private ImageView groupProfileImg;
     @FXML private TextField groupName;
     @FXML private Label noOfParticipants;
+    @FXML private Label noOfActiveParticipants;
     @FXML private Label serviceStatus;
     @FXML private Button leaveLeaderButton;
     @FXML private Button editButton;
@@ -35,8 +41,9 @@ public class VolGrpDetailsPageController {
     @FXML private Button leaveButton;
 
     private Connection connection;
-    private ServicesDAO servicesDAO;
-    private VolunteerGroupDAO volunteerGroupDAO;
+    private ServicesDAOImpl servicesDAO;
+    private VolunteerGroupDAOImpl volunteerGroupDAO;
+    private VolunteerDAOImpl volunteerDAO;
 
     private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
     private VolunteerGroup currentVolunteerGroup;
@@ -45,91 +52,98 @@ public class VolGrpDetailsPageController {
         connection = DataBaseConnectionController.getConnection();
         servicesDAO = new ServicesDAOImpl(connection);
         volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
-        loadGroupDetails();
+        volunteerDAO = new VolunteerDAOImpl(connection);
     }
 
     public void setCurrentUser(Volunteer currUser){
         this.currentUser = currUser;
     }
-    public void setCurrentVolunteerGroup(VolunteerGroup currVolunteerGroup){
+    public void setCurrentVolunteerGroup(VolunteerGroup currVolunteerGroup) {
         this.currentVolunteerGroup = currVolunteerGroup;
+        if (currentVolunteerGroup != null) {
+            loadGroupDetails();
+            updateButtonVisibility();
+        }
     }
-
 
 
     public void loadGroupDetails() {
         if (currentVolunteerGroup != null) {
-            // Load basic group information
             groupName.setText(currentVolunteerGroup.getGroupName());
-            //temp only
-            //set to default
-//            InputStream profileImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png");
-//            if (profileImgStream != null) {
-//                ps.setBlob(5, profileImgStream);
-//            } else {
-//                ps.setNull(5, Types.BLOB);
-//                System.err.println("Default profile image not found");
-//            }
-//            // temp only
-//            // set to default
-//            InputStream headerImgStream = getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png");
-//            if (headerImgStream != null) {
-//                ps.setBlob(6, headerImgStream);
-//            } else {
-//                ps.setNull(6, Types.BLOB);
-//                System.err.println("Default header image not found");
-//            }
 
-//            // Load group profile image if available
-//            if (currentVolunteerGroup.getGrpProfileImg() != null) {
-//                groupProfileImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpProfileImg()));
-//            } else {
-//                // Set a default image if no profile image exists
-//                groupProfileImg.setImage(new Image("/com/queriosity/images/default_group_profile.png"));
-//            }
+//          noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id()))); uncomment once stored proc is added
+            noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
 
-//            // Load group cover image if available
-//            if (currentVolunteerGroup.getGrpHeader() != null) {
-//                groupCoverImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader()));
-//            } else {
-//                // Set a default image if no cover image exists
-//                groupCoverImg.setImage(new Image("/com/queriosity/images/default_group_cover.png"));
-//            }
+            // Load group profile image if available
+            if (currentVolunteerGroup.getGrpProfileImg() != null) {
+                groupProfileImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpProfileImg()));
+            } else {
+                // Set a default image if no profile image exists
+                groupProfileImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png")));
+            }
 
-            // Set button visibility based on user's relationship with the group
-//            updateButtonVisibility();
+            // Load group cover image if available
+            if (currentVolunteerGroup.getGrpHeader() != null) {
+                groupCoverImg.setImage(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader()));
+            } else {
+                // Set a default image if no cover image exists
+                groupCoverImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png")));
+            }
         }
     }
 
-//    private Image convertByteArrayToImage(byte[] imageData) {
-//        try {
-//            return new Image(new ByteArrayInputStream(imageData));
-//        } catch (Exception e) {
-//            System.err.println("Error loading image: " + e.getMessage());
-//            return null;
-//        }
-//    }
+    private Image convertByteArrayToImage(byte[] imageData) {
+        try {
+            return new Image(new ByteArrayInputStream(imageData));
+        } catch (Exception e) {
+            System.err.println("Error loading image: " + e.getMessage());
+            // Return default image if there's an error
+            return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png"));
+        }
+    }
 
-//    private void updateButtonVisibility() {
-//        boolean isMember = volunteerGroupDAO.isVolunteerInGroup(currentUser.getVolunteer_id(),
-//                currentVolunteerGroup.getGroup_id());
-//        boolean isLeader = currentVolunteerGroup.getGroupLeader().equals(currentUser.getVolunteer_id());
-//
-//        // Default hide all buttons first
-//        leaveLeaderButton.setVisible(false);
-//        editButton.setVisible(false);
-//        joinButton.setVisible(false);
-//        leaveButton.setVisible(false);
-//
-//        if (isLeader) {
-//            leaveLeaderButton.setVisible(true);
-//            editButton.setVisible(true);
-//        } else if (isMember) {
-//            leaveButton.setVisible(true);
-//        } else {
-//            joinButton.setVisible(true);
-//        }
-//    }
+    private void updateButtonVisibility() {
+        boolean isMember = isCurrentUserMember();
+        boolean isLeader = isCurrentUserLeader();
+        System.out.println("is leader? " +isLeader);
+        System.out.println("is member? " +isMember);
+
+        // Hide and disable all buttons
+        leaveLeaderButton.setVisible(false);
+        leaveLeaderButton.setDisable(true);
+        leaveLeaderButton.setMouseTransparent(true);
+
+        editButton.setVisible(false);
+        editButton.setDisable(true);
+        editButton.setMouseTransparent(true);
+
+        joinButton.setVisible(false);
+        joinButton.setDisable(true);
+        joinButton.setMouseTransparent(true);
+
+        leaveButton.setVisible(false);
+        leaveButton.setDisable(true);
+        leaveButton.setMouseTransparent(true);
+
+        if (isLeader) {
+            leaveLeaderButton.setVisible(true);
+            leaveLeaderButton.setDisable(false);
+            leaveLeaderButton.setMouseTransparent(false);
+
+            editButton.setVisible(true);
+            editButton.setDisable(false);
+            editButton.setMouseTransparent(false);
+
+        } else if (isMember) {
+            leaveButton.setVisible(true);
+            leaveButton.setDisable(false);
+            leaveButton.setMouseTransparent(false);
+        } else {
+            joinButton.setVisible(true);
+            joinButton.setDisable(false);
+            joinButton.setMouseTransparent(false);
+        }
+    }
 
     @FXML
     public void toEditPage(ActionEvent event) throws IOException {
@@ -142,9 +156,38 @@ public class VolGrpDetailsPageController {
         stage.show();
     }
 
-    @FXML
-    public void handleLeaveLeader(ActionEvent event){
 
+    private boolean isCurrentUserLeader() {
+        try {
+            return volunteerDAO.isVolunteerLeader(
+                    currentUser.getVolunteer_id(),
+                    currentVolunteerGroup.getGroup_id()
+            );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    private boolean isCurrentUserMember() {
+        try {
+            return volunteerDAO.isVolunteerInGroup(
+                    currentUser.getVolunteer_id(),
+                    currentVolunteerGroup.getGroup_id()
+            );
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    @FXML
+    public void handleLeaveLeader(ActionEvent event) {
+        if (isCurrentUserLeader()) {
+            showAlert("Cannot Leave Group",
+                    "You cannot leave the group as you are the leader. " +
+                            "Please assign a new leader before leaving.");
+        }
     }
 
     @FXML
@@ -155,6 +198,13 @@ public class VolGrpDetailsPageController {
     @FXML
     public void handleLeave(ActionEvent event){
 
+    }
+    public void showAlert(String title, String message){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 
 }

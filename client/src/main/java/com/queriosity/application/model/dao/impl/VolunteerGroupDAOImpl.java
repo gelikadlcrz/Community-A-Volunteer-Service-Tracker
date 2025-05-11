@@ -75,6 +75,34 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         return totalMembers;
     }
 
+    public int getTotalActiveMembers(String group_id) {
+        int count = 0;
+        try {
+            // SQL query to count active members in the specified group
+            String query = "SELECT COUNT(*) FROM membership WHERE volunteergrp_id = ? AND membership_status = 'active'";
+
+            // Prepare the statement
+            PreparedStatement pstmt = connection.prepareStatement(query);
+            pstmt.setString(1, group_id);
+
+            // Execute the query
+            ResultSet rs = pstmt.executeQuery();
+
+            // Get the count
+            if (rs.next()) {
+                count = rs.getInt(1);
+            }
+
+            // Close resources
+            rs.close();
+            pstmt.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return count;
+    }
+
+
     @Override
     public List<VolunteerGroup> searchVolunteerGroups() {
         return List.of();
@@ -126,18 +154,14 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
             if (profileImageBytes != null) {
                 ps.setBytes(5, profileImageBytes);
             } else {
-                // Use default if no image provided
-                InputStream defaultProfile = getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png");
-                ps.setBlob(5, defaultProfile);
+                ps.setBlob(5, (Blob) null);
             }
 
             // Set cover image
             if (coverImageBytes != null) {
                 ps.setBytes(6, coverImageBytes);
             } else {
-                // Use default if no image provided
-                InputStream defaultCover = getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png");
-                ps.setBlob(6, defaultCover);
+                ps.setBlob(6, (Blob) null);
             }
 
             int affectedrows = ps.executeUpdate();
