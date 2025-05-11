@@ -1,10 +1,12 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.model.Volunteer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.input.MouseEvent;
@@ -12,15 +14,20 @@ import javafx.scene.layout.HBox;
 import javafx.stage.Stage;
 import javafx.event.Event;
 
-import java.awt.event.ActionEvent;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
+
 import java.io.IOException;
+import java.sql.DriverManager;
+import java.sql.SQLException;
 
 public class LoginPageController {
 
-    @FXML public TextField fNameTextField;
-    @FXML public TextField lNameTextField;
+    @FXML public TextField cnumTextField;
     @FXML public PasswordField pwTextField;
     @FXML public HBox logSignContainer;
+
+    private Volunteer loggedInUser;
+    private VolunteerDAOImpl volDAO;
 
     /**
      * Goes to sign-up page
@@ -41,17 +48,51 @@ public class LoginPageController {
     public void goToHomepage(MouseEvent event) {
 
         /* Validation goes here */
+        if (cnumTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please type your contact number");
+            alert.show();
+            return;
+        }
 
+        if (pwTextField.getText().isEmpty()) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please type your password");
+            alert.show();
+            return;
+        }
 
-        /*----------------------*/
+        loggedInUser = volDAO.getVolunteer(cnumTextField.getText());
+        if (loggedInUser == null) {
 
-        switchScene("homepage", event);
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Contact number not found. Please sign-up");
+            alert.show();
+            return;
+        }
+
+        if (volDAO.passwordCorrect(cnumTextField.getText(), pwTextField.getText())) {
+
+            switchScene("homepage", event);
+        } else {
+
+            Alert alert = new Alert(Alert.AlertType.ERROR);
+            alert.setContentText("Incorrect password");
+            alert.show();
+        }
     }
 
     @FXML
-    public void initialize() {
+    public void initialize() throws SQLException {
+        volDAO = new VolunteerDAOImpl(DriverManager.getConnection("jdbc:mysql://localhost:3306/queriosity", "root", "password"));
+    }
 
-        //logSignContainer.setStyle("-fx-border-radius: 0 0 0 0;");
+    /**
+     * Export this controller from FXMLLoader to access this method.
+     * @return user that was logged in
+     */
+    public Volunteer getLoggedInUser() {
+        return loggedInUser;
     }
 
     /**
