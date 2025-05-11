@@ -1,9 +1,12 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.application.Platform;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
@@ -15,6 +18,7 @@ import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.util.List;
 import java.util.Optional;
 
 public class AddServiceController {
@@ -38,18 +42,47 @@ public class AddServiceController {
     private TextField serviceNameFiled;
 
     @FXML
-    private TextField serviceTypeField;
+    private ChoiceBox<ServiceType> serviceTypeField;
 
     @FXML
     private AnchorPane rootPane;
+
+    ServicesDAOImpl servicesDAO;
 
 
     VolunteerGroup volunteerGroup;
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
-//        groupTV.setText("Group: " + volunteerGroup.getGroupName());
+        groupTV.setText("Group: " + volunteerGroup.getGroupName());
+
     }
+
+    @FXML
+    public void loadServiceTypes() {
+        //testing
+        String URL = "jdbc:mysql://localhost:3306/queriosity";
+        String USER = "root";
+        String PASSWORD = "root";
+        Connection connection;
+        try {
+            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+        servicesDAO = new ServicesDAOImpl(connection);
+
+        List<ServiceType> serviceTypes = servicesDAO.getAllServiceTypes();
+
+        if (serviceTypes != null && !serviceTypes.isEmpty()) {
+            ObservableList<ServiceType> serviceTypesObservableList = FXCollections.observableArrayList(serviceTypes);
+            serviceTypeField.setItems(serviceTypesObservableList);
+        } else {
+            System.out.println("No services found or error occurred.");
+        }
+    }
+
+
 
     @FXML
     void cancelAdd(ActionEvent event) {
@@ -85,7 +118,6 @@ public class AddServiceController {
         LocalDate date = datePicker.getValue();
         String location = locationField.getText();
         String serName = serviceNameFiled.getText();
-        String serTypeInput = serviceTypeField.getText(); // currently not used
 
         if (serName == null || serName.isBlank() ||
                 location == null || location.isBlank() ||
@@ -111,37 +143,40 @@ public class AddServiceController {
 
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == acceptButton) {
-                // Setup DB connection (ideally should be injected, but for now ok)
-                try (Connection connection = DriverManager.getConnection(
-                        "jdbc:mysql://localhost:3306/queriosity", "root", "root")) {
-
-                    ServicesDAOImpl servicesDAO = new ServicesDAOImpl(connection);
-
-                    String serType = "t1"; // TODO: change or fetch dynamically
-                    String serID = servicesDAO.generateNewServiceId();
-                    String groupID = "g1"; // TODO: replace with actual group
-                    String serStat = "Pending";
-
-                    Service newService = new Service(
-                            serID, serName, serType, location,
-                            groupID, serStat, date, null
-                    );
-
-                    servicesDAO.createService(newService);
-
-                    Stage stage = (Stage) rootPane.getScene().getWindow();
-                    stage.close();
-
-                } catch (SQLException e) {
-                    e.printStackTrace();
-                    Alert error = new Alert(Alert.AlertType.ERROR);
-                    error.setHeaderText("Database Error");
-                    error.setContentText("Could not save the service.");
-                    error.showAndWait();
+                ServiceType selectedServiceType = serviceTypeField.getValue();
+                if (selectedServiceType == null) {
+                    Alert errorAlert = new Alert(Alert.AlertType.ERROR);
+                    errorAlert.setTitle("Missing Input");
+                    errorAlert.setHeaderText("Service type is not selected.");
+                    errorAlert.setContentText("Please choose a service type.");
+                    errorAlert.showAndWait();
+                    return;
                 }
+                String serType = selectedServiceType.getServiceTypeId();
+
+                String serID = servicesDAO.generateNewServiceId();
+                String groupID = volunteerGroup.getGroup_id();
+                String serStat = "Pending";
+
+                Service newService = new Service(
+                        serID, serName, serType, location,
+                        groupID, serStat, date, null
+                );
+
+                try {
+                    servicesDAO.createService(newService);
+                } catch (SQLException e) {
+                    throw new RuntimeException(e);
+                }
+
+                Stage stage = (Stage) rootPane.getScene().getWindow();
+                stage.close();
+
             }
+
+
+
         });
     }
-
-
 }
+
