@@ -3,6 +3,7 @@ package com.queriosity.application.controller.VolunteerGroupEdit;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -13,6 +14,8 @@ import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
+
+import java.io.ByteArrayInputStream;
 import java.io.File;
 import java.io.IOException;
 import java.sql.Connection;
@@ -63,6 +66,10 @@ public class EditVolunteerGroupController {
     @FXML
     private AnchorPane switchAnchorPane;
 
+    private File selectedProfileImageFile;
+    private File selectedBannerImageFile;
+
+
     Service service;
 
     Connection connection;
@@ -72,6 +79,35 @@ public class EditVolunteerGroupController {
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
+
+        // Set group name
+        volunteerGroupTextView.setText(volunteerGroup.getGroupName());
+
+        // Set profile image
+        byte[] profileImgBytes = volunteerGroup.getGrpProfileImg();
+        if (profileImgBytes != null && profileImgBytes.length > 0) {
+            try {
+                Image profileImage = new Image(new ByteArrayInputStream(profileImgBytes));
+                if (!profileImage.isError()) {
+                    groupBannerProfileImage.setFill(new ImagePattern(profileImage));
+                }
+            } catch (Exception e) {
+                System.out.println("Failed to load profile image: " + e.getMessage());
+            }
+        }
+
+        // Set banner image
+        byte[] bannerImgBytes = volunteerGroup.getGrpHeader();
+        if (bannerImgBytes != null && bannerImgBytes.length > 0) {
+            try {
+                Image bannerImage = new Image(new ByteArrayInputStream(bannerImgBytes));
+                if (!bannerImage.isError()) {
+                    groupBannerImage.setFill(new ImagePattern(bannerImage));
+                }
+            } catch (Exception e) {
+                System.out.println("Failed to load banner image: " + e.getMessage());
+            }
+        }
     }
 
     @FXML
@@ -86,13 +122,12 @@ public class EditVolunteerGroupController {
 
         if (selectedFile != null) {
             Image image = new Image(selectedFile.toURI().toString());
-
-            if (image.isError()) {
-                System.out.println("Image failed to load: " + image.getException());
-                return;
+            if (!image.isError()) {
+                groupBannerImage.setFill(new ImagePattern(image));
+                selectedBannerImageFile = selectedFile; // store for saving
             }
-            groupBannerImage.setFill(new ImagePattern(image));
         }
+
     }
 
 
@@ -123,13 +158,12 @@ public class EditVolunteerGroupController {
 
         if (selectedFile != null) {
             Image image = new Image(selectedFile.toURI().toString());
-
-            if (image.isError()) {
-                System.out.println("Image failed to load: " + image.getException());
-                return;
+            if (!image.isError()) {
+                groupBannerProfileImage.setFill(new ImagePattern(image));
+                selectedProfileImageFile = selectedFile; // store for saving
             }
-            groupBannerProfileImage.setFill(new ImagePattern(image));
         }
+
 
     }
 
@@ -147,14 +181,43 @@ public class EditVolunteerGroupController {
             ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
             alert.getButtonTypes().setAll(acceptButton, cancelButton);
 
-            // Handle button click
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == acceptButton) {
                //save changes and load to prev page
+                updateVolunteerGroupFromUI();
+
+                VolunteerGroupDAOImpl volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
+                volunteerGroupDAO.updateVolunteerGroup(volunteerGroup);
             }
         });
 
     }
+
+    private void updateVolunteerGroupFromUI() {
+        // Set updated group name
+        String updatedName = volunteerGroupTextView.getText();
+        volunteerGroup.setGroupName(updatedName);
+
+        if (selectedProfileImageFile != null) {
+            try {
+                byte[] bytes = java.nio.file.Files.readAllBytes(selectedProfileImageFile.toPath());
+                volunteerGroup.setGrpProfileImg(bytes);
+            } catch (IOException e) {
+                System.out.println("Failed to read profile image bytes: " + e.getMessage());
+            }
+        }
+
+        if (selectedBannerImageFile != null) {
+            try {
+                byte[] bytes = java.nio.file.Files.readAllBytes(selectedBannerImageFile.toPath());
+                volunteerGroup.setGrpHeader(bytes);
+            } catch (IOException e) {
+                System.out.println("Failed to read banner image bytes: " + e.getMessage());
+            }
+        }
+
+    }
+
 
     @FXML
     void cancelGroupEdit(ActionEvent event) {
@@ -237,7 +300,7 @@ public class EditVolunteerGroupController {
 
         ServicesDAOImpl servicesDAO = new ServicesDAOImpl(connection);
         try {
-            services = (ArrayList<Service>) servicesDAO.getAllServicesByGroup("g1");
+            services = (ArrayList<Service>) servicesDAO.getAllServicesByGroup(volunteerGroup.getGroup_id());
             System.out.println(services);
 
             for (Service service : services){
