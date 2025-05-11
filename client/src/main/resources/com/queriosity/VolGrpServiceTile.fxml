@@ -132,9 +132,17 @@
             </HBox>
          </children>
       </VBox>
-      <VBox alignment="TOP_RIGHT" maxHeight="100.0" prefHeight="100.0" prefWidth="129.0">
+      <VBox alignment="TOP_RIGHT" fillWidth="false" maxHeight="100.0" prefHeight="100.0" prefWidth="129.0">
          <children>
-            <Button fx:id="joinServiceButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleJoin" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #5F886E;" text="Join" textFill="WHITE">
+            <Button fx:id="leaveServiceButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleLeaveService" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #BB8485;" text="Leave" textFill="WHITE">
+               <font>
+                  <Font name="Century Gothic Bold" size="8.0" />
+               </font>
+               <VBox.margin>
+                  <Insets bottom="-62.0" right="5.0" top="47.0" />
+               </VBox.margin>
+            </Button>
+            <Button fx:id="joinServiceButton" alignment="CENTER" mnemonicParsing="false" onAction="#handleJoinService" prefHeight="16.0" prefWidth="98.0" style="-fx-background-color: #5F886E;" text="Join" textFill="WHITE">
                <font>
                   <Font name="Century Gothic Bold" size="8.0" />
                </font>

@@ -49,7 +49,7 @@ public class VolGrpDetailsPageController {
     private VolunteerGroupDAOImpl volunteerGroupDAO;
     private VolunteerDAOImpl volunteerDAO;
 
-    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+    private Volunteer currentUser; //for testing only, will update once login is implemented
     private VolunteerGroup currentVolunteerGroup;
 
     public void initialize(){
@@ -120,6 +120,7 @@ public class VolGrpDetailsPageController {
                 FlowPane serviceTile = loader.load();
 
                 VolGrpServiceTileController controller = loader.getController();
+                controller.setCurrentUser(currentUser);
                 controller.setService(service);
 
                 // Add to grid
@@ -145,8 +146,6 @@ public class VolGrpDetailsPageController {
     private void updateButtonVisibility() {
         boolean isMember = isCurrentUserMember();
         boolean isLeader = isCurrentUserLeader();
-        System.out.println("is leader? " +isLeader);
-        System.out.println("is member? " +isMember);
 
         // Hide and disable all buttons
         leaveLeaderButton.setVisible(false);

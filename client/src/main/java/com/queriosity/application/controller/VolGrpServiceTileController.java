@@ -2,17 +2,24 @@ package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.Connection;
+import java.sql.SQLException;
 
 public class VolGrpServiceTileController {
     @FXML Label labelServiceName;
@@ -22,42 +29,38 @@ public class VolGrpServiceTileController {
     @FXML Label labelNoOfParticipants;
 
     @FXML Button joinServiceButton;
+    @FXML Button leaveServiceButton;
     @FXML Button viewRecipientsButton;
     @FXML Button viewParticipantsButton;
-    private Service service;
+    private Service currentService;
     private Volunteer currentUser;
-    @FXML
-    public void initialize() {
-        // This method is automatically called after FXML fields are injected
-        System.out.println("VolGrpServiceTileController initialized");
 
-        // Verify FXML components are properly injected
-        if (labelServiceName == null) {
-            System.err.println("Warning: labelServiceName is null after FXML initialization");
-        }
-        if (labelServiceStatus == null) {
-            System.err.println("Warning: labelServiceStatus is null after FXML initialization");
-        }
-        // Add similar checks for other controls
+    private Connection connection;
+    private ServicesDAOImpl servicesDAO;
+    private VolunteerDAOImpl volunteerDAO;
+
+    public void initialize(){
+        connection = DataBaseConnectionController.getConnection();
+        servicesDAO = new ServicesDAOImpl(connection);
+        volunteerDAO = new VolunteerDAOImpl(connection);
     }
     public void setCurrentUser(Volunteer currUser){
         this.currentUser = currUser;
     }
 
-    public void setService(Service service) {
-        this.service = service;
-        System.out.println("Loaded service: " + service.getServiceName());
+    public void setService(Service service){
+        this.currentService = service;
+        loadServiceDetails();
+        updateButtonStates();
+    }
+    public void loadServiceDetails() {
+        System.out.println("Loaded service: " + currentService.getServiceName());
 
-        // Check if labels are null before trying to set text
-        if (labelServiceName == null) {
-            System.err.println("labelServiceName is null. FXML field injection failed.");
-            return;
-        }
 
         String serviceStatus;
-        String serviceDate = service.getStartDate().toString();
-        String serviceName = service.getServiceName();
-        String serviceLocation = service.getLocation();
+        String serviceDate = currentService.getStartDate().toString();
+        String serviceName = currentService.getServiceName();
+        String serviceLocation = currentService.getLocation();
 
         labelServiceName.setText(serviceName);
 
@@ -70,15 +73,15 @@ public class VolGrpServiceTileController {
         }
 
         if (labelServiceStatus != null) {
-            if (service.getService_status().equalsIgnoreCase("active")) {
+            if (currentService.getService_status().equalsIgnoreCase("active")) {
                 serviceStatus = "⚫ Active";
                 labelServiceStatus.setTextFill(Color.FORESTGREEN);
                 labelServiceStatus.setText(serviceStatus);
-            } else if (service.getService_status().equalsIgnoreCase("pending")) {
+            } else if (currentService.getService_status().equalsIgnoreCase("pending")) {
                 serviceStatus = "⚫ Pending";
                 labelServiceStatus.setTextFill(Color.ORANGE);
                 labelServiceStatus.setText(serviceStatus);
-            } else if (service.getService_status().equalsIgnoreCase("cancelled")) {
+            } else if (currentService.getService_status().equalsIgnoreCase("cancelled")) {
                 serviceStatus = "⚫ Cancelled";
                 labelServiceStatus.setTextFill(Color.RED);
                 labelServiceStatus.setText(serviceStatus);
@@ -89,36 +92,96 @@ public class VolGrpServiceTileController {
             }
         }
     }
+    public void updateButtonStates(){
+        if (currentUser == null || currentService == null) {
+            return;
+        }
 
+        try {
+            boolean isInGroup = volunteerDAO.isVolunteerInGroup(
+                    currentUser.getVolunteer_id(),
+                    currentService.getGroup_id()
+            );
+
+            boolean isInService = servicesDAO.isVolunteerInService(
+                    currentUser.getVolunteer_id(),
+                    currentService.getService_id()
+            );
+
+            // Reset all buttons first
+            joinServiceButton.setVisible(false);
+            joinServiceButton.setDisable(true);
+            joinServiceButton.setMouseTransparent(true);
+
+            leaveServiceButton.setVisible(false);
+            leaveServiceButton.setDisable(true);
+            leaveServiceButton.setMouseTransparent(true);
+
+            viewRecipientsButton.setDisable(true);
+            viewParticipantsButton.setDisable(true);
+
+            // Set button states based on conditions
+            if (isInGroup) {
+                if (isInService) {
+                    leaveServiceButton.setVisible(true);
+                    leaveServiceButton.setDisable(false);
+                    leaveServiceButton.setMouseTransparent(false);
+
+                    viewRecipientsButton.setDisable(false);
+                    viewParticipantsButton.setDisable(false);
+
+                } else {
+                    joinServiceButton.setVisible(true);
+                    joinServiceButton.setDisable(false);
+                    joinServiceButton.setMouseTransparent(false);
+                }
+            }else{
+                joinServiceButton.setVisible(true);
+                joinServiceButton.setMouseTransparent(false);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            showAlert("Error", "Failed to check participation status");
+        }
+    }
+
+    @FXML
     public void handleJoinService(ActionEvent event) {
-//        String volunteerId = currentUser.getVolunteer_id();
-//        String serviceId = selectedService.getServiceId(); // You'll need to get this from your UI
-//
-//        try {
-//            if (volunteerGroupDAO.addVolunteerToService(volunteerId, serviceId)) {
-//                showAlert("Success", "Successfully joined the service!");
-//            } else {
-//                showAlert("Info", "You're already participating in this service");
-//            }
-//        } catch (SQLException e) {
-//            showAlert("Error", "Failed to join service: " + e.getMessage());
-//        }
+        String volunteerId = currentUser.getVolunteer_id();
+        String serviceId = currentService.getService_id();
+
+        try {
+            if (servicesDAO.addVolunteerToService(volunteerId, serviceId)) {
+                loadServiceDetails();
+                updateButtonStates();
+                showAlert("Success", "Successfully joined the service!");
+            } else {
+                showAlert("Info", "You're already participating in this service");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to join service: " + e.getMessage());
+        }
     }
 
+    @FXML
     public void handleLeaveService(ActionEvent event) {
-//        String volunteerId = currentUser.getVolunteer_id();
-//        String serviceId = selectedService.getServiceId();
-//
-//        try {
-//            if (volunteerGroupDAO.removeVolunteerFromService(volunteerId, serviceId)) {
-//                showAlert("Success", "Successfully left the service");
-//            } else {
-//                showAlert("Info", "You weren't participating in this service");
-//            }
-//        } catch (SQLException e) {
-//            showAlert("Error", "Failed to leave service: " + e.getMessage());
-//        }
+        String volunteerId = currentUser.getVolunteer_id();
+        String serviceId = currentService.getService_id();
+
+        try {
+            if (servicesDAO.removeVolunteerFromService(volunteerId, serviceId)) {
+                loadServiceDetails();
+                updateButtonStates();
+                showAlert("Success", "Successfully left the service");
+            } else {
+                showAlert("Info", "You weren't participating in this service");
+            }
+        } catch (SQLException e) {
+            showAlert("Error", "Failed to leave service: " + e.getMessage());
+        }
     }
+
     @FXML
     public void toRecipientsView() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource(""));
@@ -141,6 +204,12 @@ public class VolGrpServiceTileController {
         stage.show();
     }
 
-    public void handleJoin(ActionEvent event) {
+
+    public void showAlert(String title, String message){
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
     }
 }

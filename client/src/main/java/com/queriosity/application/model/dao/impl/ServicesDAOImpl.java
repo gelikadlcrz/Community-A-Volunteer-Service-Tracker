@@ -356,4 +356,25 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
     }
 
+    public boolean removeVolunteerFromService(String volunteerId, String serviceId) throws SQLException {
+        String sql = "DELETE FROM participation_records WHERE volunteer_id = ? AND service_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, serviceId);
+            int affectedRows = ps.executeUpdate();
+            return affectedRows > 0;
+        }
+    }
+
+    public boolean isVolunteerInService(String volunteerId, String serviceId) throws SQLException {
+        String sql = "SELECT 1 FROM participation_records WHERE volunteer_id = ? AND service_id = ?";
+        try (PreparedStatement ps = connection.prepareStatement(sql)) {
+            ps.setString(1, volunteerId);
+            ps.setString(2, serviceId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        }
+    }
+
 }

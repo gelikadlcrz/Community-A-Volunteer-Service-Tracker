@@ -26,8 +26,8 @@ public class DataBaseConnectionController {
     private static Connection connection;
 
     //for testing
-    private Volunteer currentUser = new Volunteer("v20"); //for testing only, will update once login is implemented
-    private VolunteerGroup createdGroup = new VolunteerGroup("g1");
+    private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
+    private VolunteerGroup createdGroup = new VolunteerGroup("g2");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -106,7 +106,7 @@ public class DataBaseConnectionController {
         } catch (IOException ioe) {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
-        //for testing
+//        for testing
 //        try {
 //            toCreateVolGroup();
 //            toVolGrpDetailsPage();
@@ -126,7 +126,7 @@ public class DataBaseConnectionController {
     public static Connection getConnection(){
         return connection;
     }
-    //    for testing
+//        for testing
 //    public void toCreateVolGroup() throws IOException {
 //        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
 //        Parent root = loader.load();
