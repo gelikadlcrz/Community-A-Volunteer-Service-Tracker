@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import javafx.event.ActionEvent;
@@ -37,6 +38,16 @@ public class EditVolunteerGroupServices {
 
    private VolunteerGroup volunteerGroup;
 
+   private HomepageController homepageController;
+
+    public HomepageController getHomepageController() {
+        return homepageController;
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
+
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
     }
@@ -56,6 +67,8 @@ public class EditVolunteerGroupServices {
                 AnchorPane anchorPane = fxmlLoader.load();
 
                 EditVolunteerGroupServiceItemController itemController = fxmlLoader.getController();
+                itemController.setHomepageController(homepageController);
+                itemController.setVolunteerGroup(volunteerGroup);
                 itemController.setItemData(service);
 
                 grid.add(anchorPane, column, row++);
@@ -110,15 +123,15 @@ public class EditVolunteerGroupServices {
 
         try {
             for (Service service : serviceArrayList) {
-                // Filter condition: match service name or group name (customize as needed)
                 if (service.getServiceName().toLowerCase().contains(keyword)) {
 
-                    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com.queriosity/volunteergrp/editVolunteerGroup-services-item.fxml"));
+                    FXMLLoader fxmlLoader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup-services-item.fxml"));
                     AnchorPane anchorPane = fxmlLoader.load();
 
                     EditVolunteerGroupServiceItemController itemController = fxmlLoader.getController();
                     itemController.setItemData(service);
-
+                    itemController.setHomepageController(homepageController);
+                    itemController.setVolunteerGroup(volunteerGroup);
                     grid.add(anchorPane, column, row++);
                 }
             }
