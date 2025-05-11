@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupTab;
 
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
@@ -30,6 +31,8 @@ public class VolunteerGroupTileController {
     @FXML ImageView groupImageViewD;
     @FXML Button VolunteerGroupDetailsButton;
 
+
+
     VolunteerGroupDAOImpl volunteerGroupService = new VolunteerGroupDAOImpl();
 
     public void initialize(){
@@ -52,17 +55,9 @@ public class VolunteerGroupTileController {
     }
 
     private Connection connect() {
-        try {
-            String url = "jdbc:mysql://127.0.0.1:3306/Queriosity";
-            String user = "root";
-            String password = "";
-            return DriverManager.getConnection(url, user, password);
-        } catch (SQLException e) {
-            System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
-            e.printStackTrace();
-            return null;
-        }
+        return DataBaseConnectionController.getConnection();
     }
+
 
     public void setGroup(VolunteerGroup volunteerGroup) throws SQLException {
         System.out.println("Loaded vol group: " + volunteerGroup.getGroupName());
@@ -82,13 +77,7 @@ public class VolunteerGroupTileController {
 
         //TODO Create a stored procedure that counts active members of this group
 
-        try {
-            if (conn != null && !conn.isClosed()) {
-                conn.close();
-            }
-        } catch (SQLException e) {
-            System.err.println("Error closing connection: " + e.getMessage());
-        }
+
     }
 
 }
