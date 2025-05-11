@@ -39,7 +39,7 @@ public class HomepageController {
         try {
             String url = "jdbc:mysql://127.0.0.1:3306/queriosity";
             String user = "root";
-            String password = "root";
+            String password = "password"; // change this according to host machine
             return DriverManager.getConnection(url, user, password);
         } catch (SQLException e) {
             System.err.println("ERROR: Failed to connect to database: " + e.getMessage());
