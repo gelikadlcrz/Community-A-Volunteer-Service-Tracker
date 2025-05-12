@@ -199,4 +199,24 @@ public class MembershipDAOImpl implements MembershipDAO {
             return volunteerIds;
         }
     }
+
+
+    public void removeMembership(String volunteerId, String volunteerGroupId) {
+        String sql = "DELETE FROM membership WHERE volunteer_id = ? AND volunteergrp_id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, volunteerId);
+            stmt.setString(2, volunteerGroupId);
+
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows > 0) {
+                System.out.println("Membership removed successfully.");
+            } else {
+                System.out.println("No membership found with the given IDs.");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
 }
