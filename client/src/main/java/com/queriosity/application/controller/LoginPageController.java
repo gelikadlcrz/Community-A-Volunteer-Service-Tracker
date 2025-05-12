@@ -75,27 +75,13 @@ public class LoginPageController {
         }
 
         if (volDAO.passwordCorrect(cnum, pw)) {
-
-            // avoiding null user
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
-            Parent root = null;
             try {
-                root = loader.load();
+                loadHomepage(event);
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
-            HomepageController homepageController = loader.getController();
-            try {
-                homepageController.setCurrentUser(loggedInUser);
-            } catch (IOException e) {
-                throw new RuntimeException(e);
-            }
-            homepageController.loadTiles();
+            System.out.println(loggedInUser.getFirstName() + " logged in");
 
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            Scene scene = new Scene(root);
-            stage.setScene(scene);
-            stage.show();
 
             //switchScene("homepage", event);
 
@@ -108,6 +94,31 @@ public class LoginPageController {
         System.out.println(loggedInUser.getFirstName() + "is logged in");
     }
 
+    public void loadHomepage(MouseEvent event) throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
+        Parent root = loader.load();
+        HomepageController homepageController = loader.getController();
+        homepageController.setCurrentUser(loggedInUser);
+        System.out.println("Loading homepage for user: " + loggedInUser.getFirstName());
+        try {
+            homepageController.loadTiles();
+            System.out.println("Membership tiles loaded successfully");
+        } catch (Exception e) {
+            System.err.println("Error loading membership tiles: " + e.getMessage());
+            e.printStackTrace();
+        }
+        try {
+            homepageController.loadYourGroupTiles();
+            System.out.println("Your group tiles loaded successfully");
+        } catch (Exception e) {
+            System.err.println("Error loading your group tiles: " + e.getMessage());
+            e.printStackTrace();
+        }
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        Scene scene = new Scene(root);
+        stage.setScene(scene);
+        stage.show();
+    }
     @FXML
     public void initialize() throws SQLException {
         volDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());

@@ -17,28 +17,16 @@ public class HomeMembershipsTileController {
     @FXML private Label groupNameLabel;
     @FXML private Label serviceTypeLabel;
     @FXML private Label memberTypeLabel;
-    @FXML private Button ViewDetailsButton;
+    @FXML private Button viewDetailsButton;
 
     private VolunteerGroup currentGroup;
     private Volunteer currentUser;
 
-    public HomeMembershipsTileController() {
-        System.out.println("HomeMembershipsTileController constructor called");
-    }
-
     @FXML
     public void initialize() {
-        try {
-            System.out.println("HomeMembershipsTileController.initialize() called");
-
-        } catch (Exception e) {
-            System.err.println("EXCEPTION in HomeMembershipsTileController.initialize(): " + e);
-            e.printStackTrace();
-        }
-    }
-    //implement this
-    public void setCurrentUser(Volunteer currentUser){
-        this.currentUser = currentUser;
+        viewDetailsButton.setOnAction(actionEvent -> {
+            onbtnViewDetailsClick();
+        });
     }
 
     public void setVolGroup(VolunteerGroup volunteerGroup) {

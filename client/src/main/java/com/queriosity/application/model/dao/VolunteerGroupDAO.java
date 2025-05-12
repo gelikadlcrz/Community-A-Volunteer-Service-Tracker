@@ -18,6 +18,8 @@ public interface VolunteerGroupDAO extends Remote {
 
     List<VolunteerGroup> getVolunteerGroupJoined(String volId);
 
+    List<VolunteerGroup> getAllGroupsLedBy(String volId);
+
     String createVolGroup(String groupName, String serviceTypeId, String creatorVolunteerId, byte[] profileImageStream, byte[] coverImageStream);
 
 

@@ -34,6 +34,7 @@ public class HomepageController {
     @FXML private Button btnViewProfile;
     @FXML private TilePane tilePaneMembershipsHome;
     @FXML private ScrollPane scrollPane;
+    @FXML private TilePane yourGroupsTilePane;
 
     private VolunteerGroupDAO volunteerGroupDAO;
     private Connection connect() {
@@ -140,7 +141,7 @@ public class HomepageController {
                 return;
             }
 
-            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id()); // TODO method to return current volId
+            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id());
             System.out.println("Found " + groups.size() + " groups");
 
             if (groups.isEmpty()) {
@@ -210,6 +211,85 @@ public class HomepageController {
         }
     }
 
+    // tile pane groups
+    public void loadYourGroupTiles() {
+        try {
+            System.out.println("Loading group tiles....");
+
+            if (volunteerGroupDAO == null) {
+                System.err.println("ERROR: volunteerGroupDAO is null. Database connection might have failed.");
+                return;
+            }
+
+            List<VolunteerGroup> groups = volunteerGroupDAO.getAllGroupsLedBy(currentUser.getVolunteer_id());
+            System.out.println("Found " + groups.size() + " groups led");
+
+            if (groups.isEmpty()) {
+                System.out.println("No groups found in database");
+                return;
+            }
+
+            yourGroupsTilePane.getChildren().clear();
+
+            for (VolunteerGroup volunteerGroup : groups) {
+                if (volunteerGroup == null) {
+                    System.err.println("Skipped loading tile: volunteerGroup is null");
+                    continue;
+                }
+
+                try {
+                    String vgTilePath = "/com/queriosity/your-groups-tile.fxml";
+
+
+                    if (getClass().getResource(vgTilePath) == null) {
+                        System.err.println("your-groups-tile.fxml not found at path: " + vgTilePath);
+                        continue;
+                    }
+
+
+                    System.out.println("Loading tile for: " + volunteerGroup.getGroupName());
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource(vgTilePath));
+
+                    loader.setControllerFactory(controllerClass -> {
+                        try {
+                            return controllerClass.getDeclaredConstructor().newInstance();
+                        } catch (Exception e) {
+                            System.err.println("Failed to create controller for " + controllerClass.getName());
+                            e.printStackTrace();
+                            return null;
+                        }
+                    });
+
+                    Parent tile = loader.load();
+
+                    YourGroupsTileController controller = loader.getController();
+                    if (controller == null) {
+                        System.err.println("Failed to get controller for tile: " + volunteerGroup.getGroupName());
+                        continue;
+                    }
+
+                    controller.setVolGroup(volunteerGroup);
+                    yourGroupsTilePane.getChildren().add(tile);
+                    System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
+
+                } catch (IOException e) {
+                    System.err.println("Failed to load tile for group: " + volunteerGroup.getGroupName());
+                    System.err.println("Error message: " + e.getMessage());
+                    e.printStackTrace();
+                }
+            }
+
+            if (yourGroupsTilePane.getChildren().isEmpty()) {
+                System.err.println("TilePane has no children after loading attempts.");
+            } else {
+                System.out.println("TilePane successfully populated with " +
+                        yourGroupsTilePane.getChildren().size() + " tiles");
+            }
+        } catch (Exception e) {
+            System.err.println("ERROR in loadTiles(): " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
     public HBox gethBoxMainRight() {
         return hBoxMainRight;
     }
