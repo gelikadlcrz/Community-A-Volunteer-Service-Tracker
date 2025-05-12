@@ -279,4 +279,46 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             }
         }
     }
+
+    public List<Volunteer> getVolunteersByGroupId(String groupId) {
+        List<Volunteer> volunteers = new ArrayList<>();
+
+        String sql = "SELECT * FROM volunteers v " +
+                "JOIN membership m ON v.volunteer_id = m.volunteer_id " +
+                "WHERE m.volunteergrp_id = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, groupId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Volunteer volunteer = new Volunteer();
+                    volunteer.setVolunteer_id(rs.getString("volunteer_id"));
+                    volunteer.setFirstName(rs.getString("firstname"));
+                    volunteer.setLastName(rs.getString("lastname"));
+                    volunteer.setContactNum(rs.getString("contact_num"));
+                    volunteer.setHomeAddress(rs.getString("home_address"));
+
+                    Date birthdate = rs.getDate("birthdate");
+                    if (birthdate != null) {
+                        volunteer.setBirthDate(birthdate.toLocalDate());
+                    }
+
+                    Blob imgBlob = rs.getBlob("profileimg");
+                    if (imgBlob != null) {
+                        volunteer.setVolProfileimg(imgBlob.getBytes(1, (int) imgBlob.length()));
+                    }
+
+                    volunteer.setPassword(rs.getString("password"));
+
+                    volunteers.add(volunteer);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // You can log this properly in production
+        }
+
+        return volunteers;
+    }
+
 }
