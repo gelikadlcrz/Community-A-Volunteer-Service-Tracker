@@ -3,6 +3,7 @@ package com.queriosity.application.model.dao.impl;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.dao.VolunteerDAO;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
 
@@ -14,6 +15,11 @@ import java.util.List;
 
 public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     private Connection connection = DataBaseConnectionController.getConnection();
+    private Volunteer volunteer;
+
+
+    private VolunteerDAOImpl volunteerDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());
+
 
     public VolunteerGroupDAOImpl() {}
 
@@ -27,18 +33,23 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
     }
 
     @Override
-    public List<VolunteerGroup> getAllVolunteerGroups() { // FOR TESTING, this should be its own method, maybe getDiscoverVolunteerGroups
+    public List<VolunteerGroup> getAllVolunteerGroups() {
         List<VolunteerGroup> groups = new ArrayList<>();
         String query = "SELECT * FROM volunteer_groups";
         try {
              PreparedStatement stmt = connection.prepareStatement(query);
              ResultSet rs = stmt.executeQuery();
                 while (rs.next()) {
-                VolunteerGroup group = new VolunteerGroup();
-                group.setGroup_id(rs.getString("volunteergrp_id"));
-                group.setGroupName(rs.getString("volunteergrp_name"));
-                groups.add(group);
-                System.out.println("Fetched + " + group.getGroupName());
+                    String groupId = rs.getString("volunteergrp_id");
+                    String groupName = rs.getString("volunteergrp_name");
+                    String groupService = rs.getString("servicetype_id");
+                    byte[] grpProfileImg = rs.getBytes("grpprofileimg");
+                    byte[] grpHeader = rs.getBytes("grpheader");
+                    Volunteer groupLeader = volunteerDAO.getVolunteerById(rs.getString("group_lead"));
+                    VolunteerGroup group = new VolunteerGroup(groupId, groupName, groupLeader, groupService, grpProfileImg, grpHeader);
+                    groups.add(group);
+
+                System.out.println("Fetched " + group.getGroupName());
                 }
         }catch (SQLException e) {
             e.printStackTrace();
@@ -303,26 +314,8 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         return null;
     }
 
-    public List<VolunteerGroup> getAllGroupsLedBy(String volId) {
-        List<VolunteerGroup> groups = new ArrayList<>();
-        String sql = "SELECT * FROM volunteer_groups WHERE group_lead = ?";
 
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, volId);
-            ResultSet rs = stmt.executeQuery();
 
-            while (rs.next()) {
-                VolunteerGroup group = new VolunteerGroup();
-                group.setGroupName(rs.getString("volunteergrp_name"));
-                groups.add(group);
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return groups;
-    }
 
 
 

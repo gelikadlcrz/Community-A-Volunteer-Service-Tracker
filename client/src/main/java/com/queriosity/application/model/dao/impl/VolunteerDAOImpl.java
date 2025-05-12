@@ -1,6 +1,7 @@
 package com.queriosity.application.model.dao.impl;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
+import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.VolunteerDAO;
 import com.queriosity.application.model.Volunteer;
 import javafx.scene.control.Alert;
@@ -95,6 +96,34 @@ public class VolunteerDAOImpl implements VolunteerDAO {
         }
 
         return volunteers;
+    }
+    public List<VolunteerGroup> getAllGroupsLedBy(String volId) {
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String sql = "SELECT * FROM volunteer_groups WHERE group_lead = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String groupId = rs.getString("volunteergrp_id");
+                String groupName = rs.getString("volunteergrp_name");
+                String groupService = rs.getString("servicetype_id");
+                byte[] grpProfileImg = rs.getBytes("grpprofileimg");
+                byte[] grpHeader = rs.getBytes("grpheader");
+
+                // Fetch the full Volunteer object for the group leader
+                Volunteer groupLeader = getVolunteerById(volId);
+
+                VolunteerGroup group = new VolunteerGroup(groupId, groupName, groupLeader, groupService, grpProfileImg, grpHeader);
+                groups.add(group);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return groups;
     }
     @Override
     public List<Volunteer> getAllVolunteers() {

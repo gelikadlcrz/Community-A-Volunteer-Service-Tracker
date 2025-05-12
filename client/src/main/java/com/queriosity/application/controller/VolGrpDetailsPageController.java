@@ -67,14 +67,34 @@ public class VolGrpDetailsPageController {
         groupCoverRectangle.setVisible(false);
         groupProfileRectangle.setVisible(false);
 
+        leaveLeaderButton.setVisible(false);
+        leaveLeaderButton.setDisable(true);
+        leaveLeaderButton.setMouseTransparent(true);
+
+        editButton.setVisible(false);
+        editButton.setDisable(true);
+        editButton.setMouseTransparent(true);
+
+        joinButton.setVisible(false);
+        joinButton.setDisable(true);
+        joinButton.setMouseTransparent(true);
+
+        leaveButton.setVisible(false);
+        leaveButton.setDisable(true);
+        leaveButton.setMouseTransparent(true);
     }
 
     public void setCurrentUser(Volunteer currUser){
         this.currentUser = currUser;
+        if(currentUser != null && currentVolunteerGroup != null){
+            loadGroupDetails();
+            updateButtonVisibility();
+            loadMembersOfGroup();
+        }
     }
     public void setCurrentVolunteerGroup(VolunteerGroup currVolunteerGroup) {
         this.currentVolunteerGroup = currVolunteerGroup;
-        if (currentVolunteerGroup != null) {
+        if (currentVolunteerGroup != null && currentUser !=null) {
             loadGroupDetails();
             updateButtonVisibility();
             loadMembersOfGroup();

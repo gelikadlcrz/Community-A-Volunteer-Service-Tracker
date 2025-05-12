@@ -29,6 +29,9 @@ public class HomeMembershipsTileController {
         });
     }
 
+    public void setCurrentUser(Volunteer currUser){
+        this.currentUser = currUser;
+    }
     public void setVolGroup(VolunteerGroup volunteerGroup) {
         try {
             if (volunteerGroup == null) {

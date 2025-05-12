@@ -5,6 +5,7 @@ import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -37,6 +38,7 @@ public class HomepageController {
     @FXML private TilePane yourGroupsTilePane;
 
     private VolunteerGroupDAO volunteerGroupDAO;
+    private VolunteerDAOImpl volunteerDAO;
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
@@ -52,6 +54,7 @@ public class HomepageController {
     @FXML public void initialize() throws IOException {
         Connection conn = connect();
         volunteerGroupDAO = new VolunteerGroupDAOImpl(conn);
+        volunteerDAO = new VolunteerDAOImpl(conn);
 
         homeContent = new ArrayList<>(hBoxMainRight.getChildren());
         btnActiveService.setOnAction(actionEvent -> {
@@ -189,6 +192,7 @@ public class HomepageController {
                     }
 
                     controller.setVolGroup(volunteerGroup);
+                    controller.setCurrentUser(currentUser);
                     tilePaneMembershipsHome.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 
@@ -221,7 +225,7 @@ public class HomepageController {
                 return;
             }
 
-            List<VolunteerGroup> groups = volunteerGroupDAO.getAllGroupsLedBy(currentUser.getVolunteer_id());
+            List<VolunteerGroup> groups = volunteerDAO.getAllGroupsLedBy(currentUser.getVolunteer_id());
             System.out.println("Found " + groups.size() + " groups led");
 
             if (groups.isEmpty()) {
@@ -269,6 +273,7 @@ public class HomepageController {
                     }
 
                     controller.setVolGroup(volunteerGroup);
+                    controller.setCurrentUser(currentUser);
                     yourGroupsTilePane.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 
