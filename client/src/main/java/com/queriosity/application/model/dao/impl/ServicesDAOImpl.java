@@ -285,7 +285,7 @@ public class ServicesDAOImpl implements ServicesDAO {
 
     public List<Volunteer> getAllServiceParticipants(String service_id) {
         List<Volunteer> serviceVolunteers = new ArrayList<>();
-        String sql = "SELECT v.volunteer_id v.firstname, v.lastname, v.profileimg FROM volunteers v " +
+        String sql = "SELECT v.volunteer_id, v.firstname, v.lastname, v.profileimg FROM volunteers v " +
                 "JOIN participation_records pr ON v.volunteer_id = pr.volunteer_id " +
                 "JOIN services s ON pr.service_id = s.service_id WHERE s.service_id = ?";
 
