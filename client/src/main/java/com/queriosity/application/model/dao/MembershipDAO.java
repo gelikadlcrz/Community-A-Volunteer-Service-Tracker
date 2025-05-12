@@ -10,4 +10,13 @@ public interface MembershipDAO {
     List<String> getVolunteerNamesByGroup(String groupId) throws SQLException;
 
     Map<String, byte[]> getVolunteerProfileImagesByGroup(String groupId) throws SQLException;
+
+    List<String> getMembershipStatusesByGroup(String groupId) throws SQLException;
+
+    void deleteVolunteerMembership(String volunteerId, String groupId) throws SQLException;
+
+    void setNewLeader(String groupId, String newVolunteerId) throws SQLException;
+
+    List<String> getVolunteerIds(String groupId) throws SQLException;
 }
+
