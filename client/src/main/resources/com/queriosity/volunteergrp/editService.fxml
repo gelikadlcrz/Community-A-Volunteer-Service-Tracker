@@ -150,19 +150,25 @@
                <padding>
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
-               <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Recipients">
-                  <VBox.margin>
-                     <Insets bottom="6.0" />
-                  </VBox.margin>
-               </Text>
+               <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Recipients" />
                <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0">
                   <TilePane fx:id="recipientsTilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="254.0" />
                </ScrollPane>
-               <Button fx:id="viewAllRecipientsButton" mnemonicParsing="false" style="-fx-background-color: transparent;" text="View All" textFill="#5f886e">
-                  <font>
-                     <Font name="System Bold" size="13.0" />
-                  </font>
-               </Button>
+               <HBox prefHeight="100.0" prefWidth="200.0">
+                  <children>
+                     <Button fx:id="viewAllRecipientsButton" mnemonicParsing="false" style="-fx-background-color: transparent;" text="View All" textFill="#5f886e">
+                        <font>
+                           <Font name="System Bold" size="13.0" />
+                        </font>
+                     </Button>
+                     <Region maxHeight="-Infinity" maxWidth="-Infinity" minWidth="-Infinity" prefWidth="100.0" />
+                     <Button fx:id="addRecipientButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" style="-fx-background-color: transparent;" text="Add a Recipient" textFill="#5f886e">
+                        <font>
+                           <Font name="System Bold" size="13.0" />
+                        </font>
+                     </Button>
+                  </children>
+               </HBox>
             </VBox>
          </VBox>
       </HBox>

@@ -2,6 +2,7 @@ package com.queriosity.application.model.dao;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.ServiceType;
+import com.queriosity.application.model.Volunteer;
 
 import java.rmi.Remote;
 import java.sql.SQLException;
@@ -24,9 +25,11 @@ public interface ServicesDAO extends Remote {
 
     List<String> getAllServiceStatuses();
 
-    List<String> getAllServiceParticipants(String service_id);
+    List<Volunteer> getAllServiceParticipants(String service_id);
 
     List<String> getAllServiceRecipients(String service_id);
+
+    String getMembershipTitle(String participant_id, String volunteer_id);
 
     void createService(Service service) throws SQLException;
 

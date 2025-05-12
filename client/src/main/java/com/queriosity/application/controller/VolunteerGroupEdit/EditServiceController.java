@@ -2,7 +2,9 @@ package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.controller.HomepageController;
+import com.queriosity.application.controller.ParticipantTileController;
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -11,10 +13,13 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.image.Image;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Text;
 
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.sql.*;
 import java.time.LocalDate;
@@ -35,6 +40,7 @@ public class EditServiceController {
     @FXML private MenuButton statusField;
     @FXML private Button viewAllParticipantsButton;
     @FXML private Button viewAllRecipientsButton;
+    @FXML private Button addRecipientButton;
 
     private HBox parentHBox;
     private Connection connection;
@@ -67,6 +73,7 @@ public class EditServiceController {
         saveButton.setOnAction(this::saveChanges);
         viewAllParticipantsButton.setOnAction(this::toParticipantsView);
         viewAllRecipientsButton.setOnAction(this::toRecipientsView);
+        addRecipientButton.setOnAction(this::toAddRecipient);
 
         connection = DataBaseConnectionController.getConnection();
         servicesDAO = new ServicesDAOImpl(connection);
@@ -112,13 +119,36 @@ public class EditServiceController {
     }
 
     private void populateParticipantsTilePane() {
-        if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
+        if (connection != null && service != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             participantsTilePane.getChildren().clear();
-            List<String> participantNames = servicesDAO.getAllServiceParticipants(service.getService_id());
+            List<Volunteer> participants = servicesDAO.getAllServiceParticipants(service.getService_id());
 
-            for (String participantName : participantNames) {
-                Label participantLabel = new Label(participantName);
-                participantsTilePane.getChildren().add(participantLabel);
+            for (Volunteer participant : participants) {
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/participant-tile.fxml"));
+                    AnchorPane participantTile = loader.load();
+                    ParticipantTileController controller = loader.getController();
+
+                    controller.setParticipantName(participant.getFirstName() + " " + participant.getLastName());
+
+                    String participantTitle = servicesDAO.getMembershipTitle(participant.getVolunteer_id(), service.getService_id());
+                    controller.setParticipantTitle(participantTitle);
+
+                    byte[] imageData = participant.getVolProfileimg();
+                    if (imageData != null && imageData.length > 0) {
+                        Image image = new Image(new ByteArrayInputStream(imageData));
+                        controller.setParticipantImage(image);
+                    } else {
+                        Image defaultImage = new Image(getClass().getResourceAsStream("/images/member_icon.png"));
+                        controller.setParticipantImage(defaultImage);
+                    }
+                    participantsTilePane.getChildren().add(participantTile);
+
+                } catch (IOException e) {
+                    e.printStackTrace();
+                    Label errorLabel = new Label("Error loading participant tile");
+                    participantsTilePane.getChildren().add(errorLabel);
+                }
             }
         }
     }
@@ -199,11 +229,15 @@ public class EditServiceController {
     }
 
     private void toParticipantsView(ActionEvent event) {
-        //TODO: Implement participants view; pass connection and serviceID here
+        //TODO: Implement participants view; pass serviceID here
     }
 
     private void toRecipientsView(ActionEvent event) {
-        //TODO: Implement recipients view; pass connection and serviceID here
+        //TODO: Implement recipients view; pass serviceID here
+    }
+
+    private void toAddRecipient(ActionEvent event) {
+        //TODO: Implement add recipient view; pass  serviceID here
     }
 
     private boolean isServiceEdited() {

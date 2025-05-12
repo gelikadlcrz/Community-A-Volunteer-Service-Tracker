@@ -1,8 +1,5 @@
 package com.queriosity.application.model;
 
-
-
-
 public class Membership {
     private String volunteerId;
     private String volunteerGroupId;

@@ -2,6 +2,7 @@ package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
 import com.queriosity.application.model.ServiceType;
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.Service;
 
@@ -276,23 +277,28 @@ public class ServicesDAOImpl implements ServicesDAO {
         return serviceTypes;
     }
 
-    public List<String> getAllServiceParticipants(String service_id) {
-        List<String> serviceParticipants = new ArrayList<>();
-        String sql = "SELECT CONCAT(firstname, ' ', lastname) AS full_name FROM volunteers JOIN participation_records USING (volunteer_id) JOIN services USING (service_id) WHERE service_id = ?";
+    public List<Volunteer> getAllServiceParticipants(String service_id) {
+        List<Volunteer> serviceVolunteers = new ArrayList<>();
+        String sql = "SELECT v.volunteer_id v.firstname, v.lastname, v.profileimg FROM volunteers v " +
+                "JOIN participation_records pr ON v.volunteer_id = pr.volunteer_id " +
+                "JOIN services s ON pr.service_id = s.service_id WHERE s.service_id = ?";
 
         try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1, service_id);
             ResultSet rs = pstmt.executeQuery();
 
             while (rs.next()) {
-                String serviceparticipant = rs.getString("full_name");
-                serviceParticipants.add(serviceparticipant);
+                Volunteer volunteer = new Volunteer();
+                volunteer.setVolunteer_id(rs.getString("volunteer_id"));
+                volunteer.setFirstName(rs.getString("firstname"));
+                volunteer.setLastName(rs.getString("lastname"));
+                volunteer.setVolProfileimg(rs.getBytes("profileimg"));
+                serviceVolunteers.add(volunteer);
             }
         } catch (SQLException sqle) {
             sqle.printStackTrace();
         }
-
-        return serviceParticipants;
+        return serviceVolunteers;
     }
 
     public List<String> getAllServiceRecipients(String service_id) {
@@ -312,6 +318,32 @@ public class ServicesDAOImpl implements ServicesDAO {
         }
 
         return serviceRecipients;
+    }
+
+    public String getMembershipTitle(String participant_id, String service_id) {
+        String membershipTitle = null;
+        String sql = "SELECT " +
+                "CASE " +
+                "   WHEN v.volunteer_id = (" +
+                "       SELECT vg.group_lead FROM services s " +
+                "       JOIN volunteer_groups vg ON s.volunteergrp_id = vg.volunteergrp_id WHERE s.service_id = ?" +
+                "   ) THEN 'Leader' " +
+                "   ELSE 'Member' " +
+                "END AS volunteer_title " +
+                "FROM volunteers v WHERE v.volunteer_id = ?";
+
+        try (PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setString(1, service_id);
+            pstmt.setString(2, participant_id);
+            ResultSet rs = pstmt.executeQuery();
+
+            if (rs.next()) {
+                membershipTitle = rs.getString("volunteer_title");
+            }
+        } catch (SQLException sqle) {
+            sqle.printStackTrace();
+        }
+        return membershipTitle;
     }
 
     public String generateNewServiceId() {

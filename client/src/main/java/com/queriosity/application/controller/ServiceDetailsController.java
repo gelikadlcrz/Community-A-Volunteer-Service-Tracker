@@ -1,6 +1,7 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import javafx.fxml.FXML;
@@ -50,13 +51,13 @@ public class ServiceDetailsController {
         }
 
         try {
-            List<String> participants = servicesDAO.getAllServiceParticipants(serviceID);
+            List<Volunteer> participants = servicesDAO.getAllServiceParticipants(serviceID);
 
-            for (String name : participants) {
+            for (Volunteer participant : participants) {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/participant-tile.fxml"));
                 Parent tile = loader.load();
                 ParticipantTileController controller = loader.getController();
-                controller.setParticipantName(name);
+                controller.setParticipantName(participant.getFirstName() + " " + participant.getLastName());
                 participantTilePane.getChildren().add(tile);
             }
 
