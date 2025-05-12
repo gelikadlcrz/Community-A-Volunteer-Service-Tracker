@@ -1,6 +1,7 @@
 package com.queriosity.application.model.dao.impl;
 
 import com.mysql.cj.jdbc.CallableStatement;
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.ServicesDAO;
@@ -13,7 +14,7 @@ import java.util.List;
 
 public class ServicesDAOImpl implements ServicesDAO {
 
-    private Connection connection;
+    private Connection connection = DataBaseConnectionController.getConnection();
 
     public ServicesDAOImpl() {}
 
@@ -180,8 +181,13 @@ public class ServicesDAOImpl implements ServicesDAO {
             statement.setString(1,service.getService_id());
             statement.setString(2,service.getServiceName());
             statement.setDate(3, java.sql.Date.valueOf(service.getStartDate()));
-            statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
-            statement.setString(5, service.getLocation());
+
+            if (service.getEndDate() == null) {
+                statement.setNull(4, java.sql.Types.DATE); // for handling null value
+            } else {
+                statement.setDate(4, java.sql.Date.valueOf(service.getEndDate()));
+            }            statement.setString(5, service.getLocation());
+
             statement.setString(6, service.getGroup_id());
             statement.setString(7, service.getServiceType());
             statement.setString(8, service.getService_status());

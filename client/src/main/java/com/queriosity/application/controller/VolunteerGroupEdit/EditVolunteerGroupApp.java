@@ -26,19 +26,7 @@ public class EditVolunteerGroupApp extends Application {
     @Override
     public void start(Stage stage) throws Exception {
 
-        //testing
-        String URL = "jdbc:mysql://localhost:3306/queriosity";
-        String USER = "root";
-        String PASSWORD = "root";
-
-        Connection connection;
-        try {
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        VolunteerGroupDAOImpl volunteerGrp = new VolunteerGroupDAOImpl(connection);
+        VolunteerGroupDAOImpl volunteerGrp = new VolunteerGroupDAOImpl();
 
         VolunteerGroup volgrp = volunteerGrp.getVolunteerGroupById("g1");
 

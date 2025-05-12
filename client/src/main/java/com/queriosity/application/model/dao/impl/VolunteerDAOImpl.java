@@ -1,5 +1,6 @@
 package com.queriosity.application.model.dao.impl;
 
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.dao.VolunteerDAO;
 import com.queriosity.application.model.Volunteer;
 import javafx.scene.control.Alert;
@@ -12,7 +13,7 @@ import java.util.List;
 
 public class VolunteerDAOImpl implements VolunteerDAO {
 
-    private Connection con;
+    private Connection con = DataBaseConnectionController.getConnection();
     public VolunteerDAOImpl() {
 
     }

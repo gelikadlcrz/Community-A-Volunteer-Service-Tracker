@@ -1,6 +1,7 @@
 package com.queriosity.application.model.dao.impl;
 
 
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.VolunteerGroup;
@@ -12,7 +13,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
-    private Connection connection;
+    private Connection connection = DataBaseConnectionController.getConnection();
 
     public VolunteerGroupDAOImpl() {}
 

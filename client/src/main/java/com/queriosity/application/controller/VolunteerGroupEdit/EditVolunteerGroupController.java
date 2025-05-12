@@ -72,6 +72,11 @@ public class EditVolunteerGroupController {
 
     private HomepageController homepageController;
 
+    ServicesDAOImpl servicesDAO = new ServicesDAOImpl();
+    VolunteerGroupDAOImpl volunteerGroupDAO = new VolunteerGroupDAOImpl();
+
+
+
 
     Service service;
 
@@ -197,8 +202,6 @@ public class EditVolunteerGroupController {
             if (result.isPresent() && result.get() == acceptButton) {
                //save changes and load to prev page
                 updateVolunteerGroupFromUI();
-
-                VolunteerGroupDAOImpl volunteerGroupDAO = new VolunteerGroupDAOImpl(connection);
                 volunteerGroupDAO.updateVolunteerGroup(volunteerGroup);
             }
         });
@@ -302,17 +305,15 @@ public class EditVolunteerGroupController {
     public void loadData(){
 
         //testing
-        String URL = "jdbc:mysql://localhost:3306/queriosity";
-        String USER = "root";
-        String PASSWORD = "root";
-
-        try {
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-
-        ServicesDAOImpl servicesDAO = new ServicesDAOImpl(connection);
+//        String URL = "jdbc:mysql://localhost:3306/queriosity";
+//        String USER = "root";
+//        String PASSWORD = "root";
+//
+//        try {
+//            connection = DriverManager.getConnection(URL, USER, PASSWORD);
+//        } catch (SQLException e) {
+//            throw new RuntimeException(e);
+//        }
         try {
             services = (ArrayList<Service>) servicesDAO.getAllServicesByGroup(volunteerGroup.getGroup_id());
             System.out.println(services);

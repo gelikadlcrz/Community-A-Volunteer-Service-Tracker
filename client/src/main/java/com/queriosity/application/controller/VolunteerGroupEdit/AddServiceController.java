@@ -47,7 +47,7 @@ public class AddServiceController {
     @FXML
     private AnchorPane rootPane;
 
-    ServicesDAOImpl servicesDAO;
+    ServicesDAOImpl servicesDAO = new ServicesDAOImpl();
 
 
     VolunteerGroup volunteerGroup;
@@ -60,18 +60,6 @@ public class AddServiceController {
 
     @FXML
     public void loadServiceTypes() {
-        //testing
-        String URL = "jdbc:mysql://localhost:3306/queriosity";
-        String USER = "root";
-        String PASSWORD = "root";
-        Connection connection;
-        try {
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
-        servicesDAO = new ServicesDAOImpl(connection);
-
         List<ServiceType> serviceTypes = servicesDAO.getAllServiceTypes();
 
         if (serviceTypes != null && !serviceTypes.isEmpty()) {
