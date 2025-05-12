@@ -33,6 +33,10 @@ public class YourGroupsTileController {
             groupNameLabel.setText(volunteerGroup.getGroupName());
         }
     }
+    public void setCurrentUser(Volunteer currUser){
+        this.currentUser = currUser;
+    }
+
     public void onbtnViewDetailsClick() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));

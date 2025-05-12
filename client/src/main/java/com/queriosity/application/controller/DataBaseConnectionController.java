@@ -27,7 +27,7 @@ public class DataBaseConnectionController {
 
     //for testing
     private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
-    private VolunteerGroup createdGroup = new VolunteerGroup("g4");
+    private VolunteerGroup createdGroup = new VolunteerGroup("g1");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -106,13 +106,13 @@ public class DataBaseConnectionController {
         } catch (IOException ioe) {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
-////        for testing
-//        try {
+//        for testing
+        try {
 //            toCreateVolGroup();
-////            toVolGrpDetailsPage();
-//        } catch (IOException e) {
-//            throw new RuntimeException(e);
-//        }
+            toVolGrpDetailsPage();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     protected static void showErrorDialog(String title, String message) {
@@ -137,17 +137,17 @@ public class DataBaseConnectionController {
 //        stage.show();
 //
 //    }
-//    public void toVolGrpDetailsPage() throws IOException{
-//        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
-//        Parent root = loader.load();
-//
-//        VolGrpDetailsPageController controller = loader.getController();
-//        controller.setCurrentUser(currentUser);
-//        controller.setCurrentVolunteerGroup(createdGroup);
-//
-//        Stage stage = new Stage();
-//        stage.setScene(new Scene(root));
-//        stage.setTitle("Volunteer Group Details Page");
-//        stage.show();
-//    }
+    public void toVolGrpDetailsPage() throws IOException{
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent root = loader.load();
+
+        VolGrpDetailsPageController controller = loader.getController();
+        controller.setCurrentUser(currentUser);
+        controller.setCurrentVolunteerGroup(createdGroup);
+
+        Stage stage = new Stage();
+        stage.setScene(new Scene(root));
+        stage.setTitle("Volunteer Group Details Page");
+        stage.show();
+    }
 }

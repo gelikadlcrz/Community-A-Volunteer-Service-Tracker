@@ -189,6 +189,7 @@ public class HomepageController {
                     }
 
                     controller.setVolGroup(volunteerGroup);
+                    controller.setCurrentUser(currentUser);
                     tilePaneMembershipsHome.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 
@@ -269,6 +270,7 @@ public class HomepageController {
                     }
 
                     controller.setVolGroup(volunteerGroup);
+                    controller.setCurrentUser(currentUser);
                     yourGroupsTilePane.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 
