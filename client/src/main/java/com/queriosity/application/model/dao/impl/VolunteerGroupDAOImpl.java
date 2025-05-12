@@ -303,26 +303,8 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         return null;
     }
 
-    public List<VolunteerGroup> getAllGroupsLedBy(String volId) {
-        List<VolunteerGroup> groups = new ArrayList<>();
-        String sql = "SELECT * FROM volunteer_groups WHERE group_lead = ?";
 
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-            stmt.setString(1, volId);
-            ResultSet rs = stmt.executeQuery();
 
-            while (rs.next()) {
-                VolunteerGroup group = new VolunteerGroup();
-                group.setGroupName(rs.getString("volunteergrp_name"));
-                groups.add(group);
-            }
-
-        } catch (SQLException e) {
-            e.printStackTrace();
-        }
-
-        return groups;
-    }
 
 
 
