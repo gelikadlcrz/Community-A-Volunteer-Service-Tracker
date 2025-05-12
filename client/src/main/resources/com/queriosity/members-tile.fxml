@@ -1,7 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.Pane?>
@@ -20,17 +22,29 @@
                         <ImageView fx:id="profileImageView" fitHeight="52.0" fitWidth="60.0" layoutX="-4.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
                      </children>
                   </Pane>
-                  <Label fx:id="nameLabel" layoutX="76.0" layoutY="15.0" style="-fx-text-fill: #57633C;" text="Name">
+                  <Label fx:id="nameLabel" layoutX="76.0" layoutY="15.0" style="-fx-text-fill: #000000;" text="Name">
                      <font>
                         <Font name="Century Gothic Bold" size="20.0" />
                      </font>
                   </Label>
-                  <Circle fx:id="statusCircle" fill="#4cc94c" layoutX="80.0" layoutY="43.0" radius="4.0" stroke="BLACK" strokeType="INSIDE" />
+                  <Circle fx:id="statusCircle" fill="#909e90" layoutX="80.0" layoutY="43.0" radius="4.0" stroke="BLACK" strokeType="INSIDE" />
                   <Label fx:id="statusLabel" layoutX="90.0" layoutY="36.0" style="-fx-text-fill: #57633C;" text="Status" wrapText="true">
                      <font>
                         <Font name="Century Gothic Bold" size="11.0" />
                      </font>
                   </Label>
+                  <Button fx:id="editButton" layoutX="535.0" layoutY="14.0"
+                          mnemonicParsing="false" prefHeight="44.0" prefWidth="31.0"
+                          style="-fx-background-color: transparent;"
+                          onAction="#handleEditButtonClick">
+                     <graphic>
+                        <ImageView fitHeight="32.0" fitWidth="22.0" pickOnBounds="true" preserveRatio="true">
+                           <image>
+                              <Image url="@images/create_edit_pencil_write_icon.png" />
+                           </image>
+                        </ImageView>
+                     </graphic>
+                  </Button>
                </children>
                <VBox.margin>
                   <Insets />
