@@ -1,6 +1,7 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -38,6 +39,13 @@ public class HomepageController {
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
+    private Volunteer currentUser;
+
+
+    public void setCurrentUser(Volunteer currentUser) throws IOException {
+        this.currentUser = currentUser;
+    }
+
 
     private List<Node> homeContent;
     @FXML public void initialize() throws IOException {
@@ -77,12 +85,19 @@ public class HomepageController {
             }
         });
         scrollPane.setBorder(Border.EMPTY);
-        loadTiles();
     }
 
     public void onbtnActiveServiceClick() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/activeservices-page.fxml"));
-        Parent content = loader.load();
+        Parent content = null;
+        try {
+            content = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        ActiveServicesController activeServicesController = loader.getController();
+        activeServicesController.setCurrentUser(currentUser);
+        activeServicesController.loadTiles();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
@@ -116,7 +131,7 @@ public class HomepageController {
     }
 
     // MEMBERSHIPS
-    private void loadTiles() {
+    public void loadTiles() {
         try {
             System.out.println("Loading group tiles....");
 
@@ -125,7 +140,7 @@ public class HomepageController {
                 return;
             }
 
-            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined("v2"); // TODO method to return current volId
+            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id()); // TODO method to return current volId
             System.out.println("Found " + groups.size() + " groups");
 
             if (groups.isEmpty()) {

@@ -76,13 +76,36 @@ public class LoginPageController {
 
         if (volDAO.passwordCorrect(cnum, pw)) {
 
-            switchScene("homepage", event);
+            // avoiding null user
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/homepage.fxml"));
+            Parent root = null;
+            try {
+                root = loader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            HomepageController homepageController = loader.getController();
+            try {
+                homepageController.setCurrentUser(loggedInUser);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            homepageController.loadTiles();
+
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            Scene scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+
+            //switchScene("homepage", event);
+
         } else {
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText("Incorrect password");
             alert.show();
         }
+        System.out.println(loggedInUser.getFirstName() + "is logged in");
     }
 
     @FXML

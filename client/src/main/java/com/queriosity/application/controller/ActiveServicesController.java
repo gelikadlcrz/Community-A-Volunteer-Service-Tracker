@@ -1,8 +1,10 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -39,7 +41,11 @@ public class ActiveServicesController {
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
+    private Volunteer currentUser;
 
+    public void setCurrentUser(Volunteer user){
+        this.currentUser = user;
+    }
 
     public void initialize() {
         Connection conn = connect();
@@ -56,11 +62,11 @@ public class ActiveServicesController {
         goButton.setOnAction(actionEvent -> filterServices());
     }
 
-    private void loadTiles() {
+    public void loadTiles() {
         try {
             System.out.println("Loading service tiles....");
-            allServices = servicesDAO.getServicePerVolunteer("v2"); // for search
-            List<Service> services = servicesDAO.getServicePerVolunteer("v2"); // TODO method to return current volId
+            allServices = servicesDAO.getServicePerVolunteer(currentUser.getVolunteer_id()); // for search
+            List<Service> services = servicesDAO.getServicePerVolunteer(currentUser.getVolunteer_id()); // TODO method to return current volId
             System.out.println("Found " + services.size() + " services");
 
             if (services.isEmpty()) {
