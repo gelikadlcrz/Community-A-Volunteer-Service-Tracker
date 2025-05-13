@@ -62,17 +62,15 @@ public class ServiceDetailsController {
             for (Volunteer participant : participants) {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/participant-tile.fxml"));
                 Parent tile = loader.load();
-                ParticipantTileController controller = loader.getController();
+                ServiceParticipantTileController controller = loader.getController();
                 controller.setParticipantName(participant.getFirstName() + " " + participant.getLastName());
                 participantTilePane.getChildren().add(tile);
             }
 
         } catch (IOException e) {
             System.err.println("Error loading participant tiles: " + e.getMessage());
-            e.printStackTrace();
         } catch (Exception e) {
             System.err.println("Failed to retrieve participants: " + e.getMessage());
-            e.printStackTrace();
         }
     }
 }

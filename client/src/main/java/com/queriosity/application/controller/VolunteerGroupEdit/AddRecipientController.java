@@ -2,7 +2,6 @@ package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Recipient;
-import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.RecipientDAOImpl;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -10,14 +9,11 @@ import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
-import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -37,8 +33,13 @@ public class AddRecipientController {
 
     private RecipientDAOImpl recipDAO;
     private ServicesDAO servicesDAO;
+    private EditServiceController editServiceController;
 
     private String serviceID;
+
+    public void setEditServiceController(EditServiceController editServiceController) {
+        this.editServiceController = editServiceController;
+    }
 
     public AddRecipientController() {}
 
@@ -69,6 +70,7 @@ public class AddRecipientController {
             alert.show();
             return;
         }
+        editServiceController.populateRecipientsTilePane();
 
         // Close the window
         Stage stage = (Stage) confirmButton.getScene().getWindow();
