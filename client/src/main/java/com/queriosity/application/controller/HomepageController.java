@@ -17,12 +17,17 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
+import javafx.scene.image.Image;
+import javafx.scene.image.ImageView;
 import javafx.scene.layout.Border;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.stage.Stage;
 
+
+import java.io.ByteArrayInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -39,6 +44,7 @@ public class HomepageController {
     @FXML private ScrollPane scrollPane;
     @FXML private TilePane yourGroupsTilePane;
     @FXML private Label memberTypeLabel;
+    @FXML private ImageView userHomeImageView;
     @FXML private Label volNameLabel;
 
     private VolunteerGroupDAO volunteerGroupDAO;
@@ -98,11 +104,20 @@ public class HomepageController {
         scrollPane.setBorder(Border.EMPTY);
     }
 
-    public void setLabels(){
+    public void setLabels() throws SQLException {
         volNameLabel.setText(currentUser.getFirstName() + " " + currentUser.getLastName());
         if(!volunteerDAO.getAllGroupsLedBy(currentUser.getVolunteer_id()).isEmpty()){
             memberTypeLabel.setText("Leader");
         }
+        byte[] imageBytes = volunteerDAO.getProfileImage(currentUser.getVolunteer_id());
+        if (imageBytes != null) {
+            InputStream imageStream = new ByteArrayInputStream(imageBytes);
+            Image image = new Image(imageStream);
+            userHomeImageView.setImage(image);
+        } else {
+            System.out.println("No profile image.");
+        }
+
 
     }
 
