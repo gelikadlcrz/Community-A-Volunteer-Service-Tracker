@@ -44,9 +44,6 @@ public class MembersTileController {
     private VolunteerDAOImpl volunteerDAO;
     private MembershipDAOImpl membershipDAO;
     Connection connection = DataBaseConnectionController.getConnection();
-    private final String URL = "jdbc:mysql://localhost:3306/queriosity";//FOR TESTING
-    private final String USER = "root";
-    private final String PASSWORD = "Hakdog123";
     private Popup popup = new Popup();
     private String volunteerId;
     private String groupId = "g2";
@@ -64,9 +61,8 @@ public class MembersTileController {
 
     public void initialize() {
         try {
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            volunteerDAO = new VolunteerDAOImpl(connection);
-            membershipDAO = new MembershipDAOImpl(connection);
+            volunteerDAO = new VolunteerDAOImpl();
+            membershipDAO = new MembershipDAOImpl();
         } catch (Exception e) {
             System.err.println("Error initializing DAOs: " + e.getMessage());
             showErrorState();

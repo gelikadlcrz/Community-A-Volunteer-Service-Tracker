@@ -43,7 +43,9 @@ public class UserProfilePageController implements Initializable {
     @FXML private ImageView profileImageView;
 
     private HomepageController homepageController;
+    private Connection con = DataBaseConnectionController.getConnection();
     private VolunteerDAOImpl volunteerDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());
+
     public void setVolunteerId(String volunteerId) {
         this.volunteerId = volunteerId;
         if (volunteerDAO != null) {
@@ -59,16 +61,11 @@ public class UserProfilePageController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        volunteerDAO = new VolunteerDAOImpl(connect());
+        volunteerDAO = new VolunteerDAOImpl(con);
     }
-
-    private Connection connect() {
-        return DataBaseConnectionController.getConnection();
-    }
-    private Connection con = DataBaseConnectionController.getConnection();
 
     private void loadProfileImage() {
-        try (Connection con = connect()) {
+        try {
             byte[] imageData = volunteerDAO.getProfileImage(volunteerId);
             if (imageData != null && imageData.length > 0) {
                 Image image = new Image(new ByteArrayInputStream(imageData));
@@ -178,8 +175,7 @@ public class UserProfilePageController implements Initializable {
             WHERE volunteer_id = ?
         """;
 
-        try (Connection con = connect();
-             PreparedStatement stmt = con.prepareStatement(sql)) {
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
 
             stmt.setString(1, this.volunteerId);
             ResultSet rs = stmt.executeQuery();
@@ -252,8 +248,7 @@ public class UserProfilePageController implements Initializable {
 
         updateSql.append(" WHERE volunteer_id = ?");
 
-        try (Connection conn = connect();
-             PreparedStatement ps = conn.prepareStatement(updateSql.toString())) {
+        try (PreparedStatement ps = con.prepareStatement(updateSql.toString())) {
 
             int paramIndex = 1;
             if (!newFirst.isEmpty()) ps.setString(paramIndex++, newFirst);

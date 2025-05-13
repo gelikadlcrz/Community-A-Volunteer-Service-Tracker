@@ -1,12 +1,15 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.MembershipDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
@@ -25,21 +28,30 @@ public class MembersPageController {
     private MembershipDAOImpl membershipDAO;
     private String currentGroupId = "g2"; // FOR TESTING
     private List<String> allMembers = new ArrayList<>();
-    Connection connection = DataBaseConnectionController.getConnection();
-    private final String URL = "jdbc:mysql://localhost:3306/queriosity";
-    private final String USER = "root";
-    private final String PASSWORD = "Hakdog123";
     private Volunteer currentUser;
+    private HomepageController homepageController;
 
+    private VolunteerGroup volunteerGroup;
+
+    public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
+        this.volunteerGroup = volunteerGroup;
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
 
     public void setCurrentUser(Volunteer user){
         this.currentUser = user;
+    }
+
+    public void setCurrentGroupId(String currentGroupId){
+        this.currentGroupId = currentGroupId;
     }
     @FXML
     public void initialize() {
         try {
             System.out.println("[DEBUG] Starting initialization...");
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
             // 1. First verify FXML injections
             if (scrollPane == null || membersInnerContainer == null) {
                 throw new IllegalStateException("FXML elements not properly injected!");
@@ -50,7 +62,7 @@ public class MembersPageController {
             }
 
             // 4. Initialize DAO
-            membershipDAO = new MembershipDAOImpl(connection);
+            membershipDAO = new MembershipDAOImpl();
 
             // 5. Load initial members
             loadMembers(currentGroupId);
@@ -286,7 +298,30 @@ public class MembersPageController {
             showError("Error displaying members: " + e.getMessage());
         }
     }
-    private void handleBack(){}
+    @FXML
+    private void handleBack(){toGroupDetails();}
+
+    public void toGroupDetails(){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent content = null;
+        try {
+            content = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        VolGrpDetailsPageController detailsPageController = loader.getController();
+        HBox hBoxMainRight = homepageController.gethBoxMainRight();
+
+        detailsPageController.setCurrentVolunteerGroup(volunteerGroup);
+        detailsPageController.setCurrentUser(homepageController.getCurrentUser());
+        detailsPageController.setHomepageController(homepageController);
+        detailsPageController.loadGroupDetails();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
+    }
+
 
 
 }

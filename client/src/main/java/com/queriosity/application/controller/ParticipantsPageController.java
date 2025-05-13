@@ -16,56 +16,39 @@ import java.sql.SQLException;
 import java.util.*;
 
 public class ParticipantsPageController {
-    @FXML private Button backButton;
     @FXML private TextField searchField;
     @FXML private ScrollPane scrollPane;
     @FXML private VBox participantsInnerContainer;
     @FXML private Button searchButton;
 
     private ParticipantsDAOImpl participantsDAO;
-    private final String currentServiceId = "s1"; // Replace this with dynamic ID as needed
+    private String currentServiceId;
     private List<String> allParticipantNames = new ArrayList<>();
 
     // Database connection parameters
-    private final String URL = "jdbc:mysql://localhost:3306/queriosity";
-    private final String USER = "root";
-    private final String PASSWORD = "Hakdog123";
-    private Connection connection;
+
+    private Connection connection = DataBaseConnectionController.getConnection();
 
     @FXML
     public void initialize() {
         try {
             System.out.println("[DEBUG] Starting ParticipantsPage initialization...");
-
-            // 1. Establish database connection
-            connection = DriverManager.getConnection(URL, USER, PASSWORD);
-
-            // 2. Initialize DAO with connection
             participantsDAO = new ParticipantsDAOImpl(connection);
 
-            // 3. Verify FXML injections
             if (scrollPane == null || participantsInnerContainer == null) {
                 throw new IllegalStateException("FXML elements not injected correctly!");
             }
 
-            // 4. Verify tile FXML exists
             if (getClass().getResource("/com/queriosity/ParticipantsTile.fxml") == null) {
                 throw new IOException("ParticipantsTile.fxml not found in resources");
             }
 
-            // 5. Load initial participants
-            loadParticipants(currentServiceId);
+            loadParticipants();
 
-            // 6. Set up search handler
             searchButton.setOnAction(event -> handleSearch());
 
             System.out.println("[DEBUG] ParticipantsPage initialization completed successfully");
 
-        } catch (SQLException e) {
-            String errorMsg = "Database error: " + e.getMessage();
-            System.err.println("[ERROR] " + errorMsg);
-            showError(errorMsg);
-            e.printStackTrace();
         } catch (IOException e) {
             String errorMsg = "FXML loading error: " + e.getMessage();
             System.err.println("[ERROR] " + errorMsg);
@@ -79,13 +62,21 @@ public class ParticipantsPageController {
         }
     }
 
-    private void loadParticipants(String serviceId) {
+    public void setCurrentServiceId(String currentServiceId) {
+        this.currentServiceId = currentServiceId;
+        if(currentServiceId != null){
+            loadParticipants();
+
+        }
+    }
+
+    private void loadParticipants() {
         try {
             participantsInnerContainer.getChildren().clear();
 
-            List<String> names = participantsDAO.getParticipantNamesForService(serviceId);
-            List<String> ids = participantsDAO.getParticipantIdsForService(serviceId);
-            Map<String, byte[]> images = participantsDAO.getParticipantImagesForService(serviceId);
+            List<String> names = participantsDAO.getParticipantNamesForService(currentServiceId);
+            List<String> ids = participantsDAO.getParticipantIdsForService(currentServiceId);
+            Map<String, byte[]> images = participantsDAO.getParticipantImagesForService(currentServiceId);
 
             allParticipantNames = names;
 
@@ -126,7 +117,7 @@ public class ParticipantsPageController {
     private void handleSearch() {
         String query = searchField.getText().trim().toLowerCase();
         if (query.isEmpty()) {
-            loadParticipants(currentServiceId);
+            loadParticipants();
             return;
         }
 

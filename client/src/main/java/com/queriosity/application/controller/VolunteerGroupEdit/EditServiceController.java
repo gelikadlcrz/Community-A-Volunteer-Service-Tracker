@@ -3,6 +3,7 @@ package com.queriosity.application.controller.VolunteerGroupEdit;
 import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.controller.ParticipantTileController;
+import com.queriosity.application.controller.ParticipantsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
@@ -224,12 +225,41 @@ public class EditServiceController {
     }
 
     private void toParticipantsView(ActionEvent event) {
-        //TODO: Implement participants view; pass serviceID here
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/ParticipantsPage.fxml"));
+            Parent participantsPage = loader.load();
+            ParticipantsPageController participantsPageController = loader.getController();
+            participantsPageController.setCurrentServiceId(service.getService_id());
+
+            if (parentHBox != null) {
+                parentHBox.getChildren().clear();
+                parentHBox.getChildren().setAll(participantsPage);
+            } else {
+                showMessageDialog("Navigation Error", "Parent container not set.", "Unable to go back.");
+            }
+        } catch (IOException ioe) {
+            showMessageDialog("Load Error", "Error loading participants view.",
+                    "Please try again later. Error: " + ioe.getMessage());
+        }
     }
 
     private void toRecipientsView(ActionEvent event) {
-        //TODO: Implement recipients view; pass serviceID here
-    }
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/RecipientsPage.fxml"));
+            Parent participantsPage = loader.load();
+            ParticipantsPageController participantsPageController = loader.getController();
+            participantsPageController.setCurrentServiceId(service.getService_id());
+
+            if (parentHBox != null) {
+                parentHBox.getChildren().clear();
+                parentHBox.getChildren().setAll(participantsPage);
+            } else {
+                showMessageDialog("Navigation Error", "Parent container not set.", "Unable to go back.");
+            }
+        } catch (IOException ioe) {
+            showMessageDialog("Load Error", "Error loading participants view.",
+                    "Please try again later. Error: " + ioe.getMessage());
+        }    }
 
     @FXML
     public void toAddRecipient(ActionEvent event) {

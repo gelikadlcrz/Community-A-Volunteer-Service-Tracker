@@ -4,8 +4,6 @@ import com.queriosity.application.controller.VolunteerGroupEdit.EditVolunteerGro
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
-import com.queriosity.application.model.dao.ServicesDAO;
-import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
@@ -13,7 +11,6 @@ import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -25,17 +22,15 @@ import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.paint.ImagePattern;
-import javafx.stage.Stage;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.SQLException;
-import java.sql.Types;
 import java.util.List;
 import javafx.scene.shape.Rectangle;
 
+import static javax.swing.JOptionPane.showMessageDialog;
 
 public class VolGrpDetailsPageController {
     @FXML private ImageView groupCoverImg;
@@ -61,8 +56,6 @@ public class VolGrpDetailsPageController {
     private Volunteer currentUser;
     private VolunteerGroup currentVolunteerGroup;
     private HomepageController homepageController;
-
-
 
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
@@ -304,9 +297,34 @@ public class VolGrpDetailsPageController {
             }
     }
     @FXML
-    public void toViewAllMembersView(){
-        //TODO add code for navigating to all members view
+    public void toViewAllMembersView() {
+        try {
+            // Load the ParticipantsPage.fxml
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/members-page.fxml"));
+            Parent membersPage = loader.load();
+
+            // Get the controller and set necessary data
+            MembersPageController membersPageController = loader.getController();
+            membersPageController.setCurrentGroupId(this.currentVolunteerGroup.getGroup_id());
+            membersPageController.setCurrentUser(this.currentUser);
+            membersPageController.setHomepageController(homepageController);
+            membersPageController.setVolunteerGroup(currentVolunteerGroup);
+
+            HBox parentHBox = homepageController.gethBoxMainRight();
+            // Inject the loaded page into the parent HBox
+            if (parentHBox != null) {
+                parentHBox.getChildren().clear();
+                parentHBox.getChildren().add(membersPage);
+            } else {
+                showAlert("Navigation Error", "Parent container not set.");
+            }
+        } catch (IOException ioe) {
+            ioe.printStackTrace(); // Optional for debugging
+            showAlert("Error loading participants view.", ioe.getMessage());
+            ioe.printStackTrace();
+        }
     }
+
 
 
 
