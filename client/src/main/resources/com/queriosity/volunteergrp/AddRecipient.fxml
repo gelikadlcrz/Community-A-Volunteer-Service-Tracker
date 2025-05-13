@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane fx:id="rootPane" prefHeight="470.0" prefWidth="483.0" style="-fx-border-radius: 20; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolunteerGroupEdit.AddRecipientController">
+   <children>
+      <VBox alignment="TOP_CENTER" prefHeight="471.0" prefWidth="483.0" style="-fx-background-color: FCF8F8; -fx-background-radius: 30;">
+         <children>
+            <Text fill="#767373" strokeType="OUTSIDE" strokeWidth="0.0" text="Add Recipient" wrappingWidth="159.37225341796875">
+               <font>
+                  <Font name="System Bold" size="23.0" />
+               </font>
+               <VBox.margin>
+                  <Insets top="20.0" />
+               </VBox.margin>
+            </Text>
+            <VBox maxWidth="-Infinity" minWidth="-Infinity" prefHeight="384.0" prefWidth="430.0">
+               <children>
+                  <Text fx:id="serviceTitleLabel" fill="#767373" strokeType="OUTSIDE" strokeWidth="0.0" text="Service: " wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="20.0" />
+                     </font>
+                  </Text>
+                  <Text fill="#767373" layoutX="10.0" layoutY="32.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Recipient Name:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="15.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="nameTextField" prefHeight="26.0" prefWidth="434.0" promptText="Enter Recipient Name">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Text fill="#767373" layoutX="10.0" layoutY="69.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Recipient Type:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <ChoiceBox fx:id="typeChoiceBox" onMouseClicked="#loadTypes" prefHeight="32.0" prefWidth="432.0" />
+                  <Text fill="#767373" layoutX="10.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="locationField" layoutX="10.0" layoutY="124.0" prefHeight="26.0" prefWidth="434.0" promptText="Enter Location">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Text fill="#767373" layoutX="10.0" layoutY="171.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Contact Number:" wrappingWidth="456.24378967285156">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Text>
+                  <TextField fx:id="cnumTextField" promptText="xxx-xxx-xxxx">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <Label text="Email Address" textFill="#000000a2">
+                     <font>
+                        <Font name="System Bold" size="15.0" />
+                     </font>
+                     <VBox.margin>
+                        <Insets top="10.0" />
+                     </VBox.margin>
+                  </Label>
+                  <TextField fx:id="emailTextField" promptText="ex: john@queriosity.org">
+                     <font>
+                        <Font size="15.0" />
+                     </font>
+                  </TextField>
+                  <HBox prefHeight="54.0" prefWidth="430.0">
+                     <children>
+                        <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#confirm" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #4fa873;" text="Confrim" textFill="#efecec" />
+                        <Pane prefHeight="97.0" prefWidth="173.0" />
+                        <Button fx:id="cancelButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#cancel" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #a84f5c;" text="Cancel" textFill="#fcfafa" />
+                     </children>
+                     <VBox.margin>
+                        <Insets top="30.0" />
+                     </VBox.margin>
+                  </HBox>
+               </children>
+            </VBox>
+         </children>
+      </VBox>
+   </children>
+</AnchorPane>
