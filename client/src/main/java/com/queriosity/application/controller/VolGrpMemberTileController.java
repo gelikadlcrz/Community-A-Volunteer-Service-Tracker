@@ -51,7 +51,7 @@ public class VolGrpMemberTileController {
                 } else {
                     memberRole.setText("Member");
                 }
-            } catch (SQLException e) {
+            } catch (SQLException e) { 
                 memberRole.setText("Member");
                 e.printStackTrace();
             }
