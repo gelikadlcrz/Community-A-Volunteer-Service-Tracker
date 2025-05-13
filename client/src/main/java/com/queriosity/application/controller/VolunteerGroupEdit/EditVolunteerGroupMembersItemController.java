@@ -144,7 +144,7 @@ public class EditVolunteerGroupMembersItemController {
 
         detailsPageController.setCurrentVolunteerGroup(volunteerGroup);
         detailsPageController.setCurrentUser(homepageController.getCurrentUser());
-//        detailsPageController.setHomePageController(homepageController);
+        detailsPageController.setHomePageController(homepageController);
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
