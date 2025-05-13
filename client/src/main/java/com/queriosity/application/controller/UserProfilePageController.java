@@ -1,6 +1,7 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -10,18 +11,24 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.layout.HBox;
+import javafx.scene.shape.Circle;
 import javafx.stage.Stage;
 
 import java.awt.event.MouseEvent;
+import java.io.ByteArrayInputStream;
+import java.io.File;
 import java.io.IOException;
 
 import javafx.scene.control.Label;
 
+import javafx.scene.image.ImageView;
 import java.net.URL;
 import java.sql.*;
 import java.util.ResourceBundle;
-
+import javafx.stage.FileChooser;
+import java.nio.file.Files;
 public class UserProfilePageController implements Initializable {
 
     @FXML
@@ -45,23 +52,96 @@ public class UserProfilePageController implements Initializable {
     String PASSWORD = "Hakdog123";
 
     private HomepageController homepageController;
+    private VolunteerDAOImpl volunteerDAO;
 
     // Method to set the reference
-    public void setHomepageController(HomepageController controller) {
-        this.homepageController = controller;
+    @FXML private ImageView profileImageView;
+
+    public void setVolunteerId(String volunteerId) {
+        this.volunteerId = volunteerId;
+        if (volunteerDAO != null) {
+            Volunteer v = loadVolunteer();
+            if (v != null) {
+                nameLabel.setText(v.getFirstName() + " " + v.getLastName());
+                locationLabel.setText(v.getHomeAddress());
+                positionLabel.setText(positionLabel.getText()); // If this is dynamic, fix it
+
+                loadProfileImage();
+            }
+        }
     }
 
-    @Override
+    // Modify your initialize method:
     public void initialize(URL url, ResourceBundle rb) {
-        Volunteer v = loadVolunteer();
-        if (v != null) {
-            nameLabel.setText(v.getFirstName() + " " + v.getLastName());
-            locationLabel.setText(v.getHomeAddress());
-            positionLabel.setText(positionLabel.getText());
+        try {
+            this.volunteerDAO = new VolunteerDAOImpl(DriverManager.getConnection(URL, USER, PASSWORD));
+        } catch (SQLException e) {
+            e.printStackTrace();
+            showAlert("Error", "Database Error", "Could not initialize database connection");
+        }
+    }
+
+
+    // Add this new method:
+    private void loadProfileImage() {
+        try {
+            byte[] imageData = volunteerDAO.getProfileImage(volunteerId);
+            if (imageData != null && imageData.length > 0) {
+                Image image = new Image(new ByteArrayInputStream(imageData));
+                if (profileImageView != null) {
+                    profileImageView.setImage(image);
+
+                    // Wait for layout pass before applying the circular clip
+                    javafx.application.Platform.runLater(() -> {
+                        double radius = Math.min(profileImageView.getFitWidth(), profileImageView.getFitHeight()) / 2;
+                        Circle clip = new Circle(
+                                profileImageView.getFitWidth() / 2,
+                                profileImageView.getFitHeight() / 2,
+                                radius
+                        );
+                        profileImageView.setClip(clip);
+                    });
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    private void handleEditImage(ActionEvent event) {
+        if (volunteerId == null) {
+            showAlert("Error", "No Volunteer Selected", "Please load a volunteer profile first.");
+            return;
         }
 
+        FileChooser fileChooser = new FileChooser();
+        fileChooser.setTitle("Choose Profile Image");
+        fileChooser.getExtensionFilters().addAll(
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+        );
 
+        File file = fileChooser.showOpenDialog(((Node) event.getSource()).getScene().getWindow());
+
+        if (file != null) {
+            try {
+                byte[] imageBytes = Files.readAllBytes(file.toPath());
+                boolean updated = volunteerDAO.updateProfileImage(volunteerId, imageBytes);
+
+                if (updated) {
+                    showAlert("Success", "Image Updated", "Profile image updated successfully.");
+                    loadProfileImage(); // Refresh image
+                } else {
+                    showAlert("Error", "Update Failed", "Could not update profile image.");
+                }
+            } catch (IOException | SQLException e) {
+                e.printStackTrace();
+                showAlert("Error", "File Error", "Unable to load image: " + e.getMessage());
+            }
+        }
     }
+
+
 
     @FXML
     private void toEditProfile(ActionEvent event) {
@@ -112,31 +192,34 @@ public class UserProfilePageController implements Initializable {
             alert.showAndWait();
         }
     }
+
+
     private Volunteer loadVolunteer() {
         String sql = """
-                SELECT
-                  volunteer_id,
-                  firstname,
-                  lastname,
-                  home_address,
-                  CASE
-                    WHEN EXISTS (
-                      SELECT 1
-                        FROM volunteer_groups vg
-                       WHERE vg.group_lead = volunteers.volunteer_id
-                    )
-                    THEN 'Leader'
-                    ELSE 'Member'
-                  END AS position
-                FROM volunteers
-                ORDER BY volunteer_id
-                LIMIT 1
-                """;
+    SELECT
+      volunteer_id,
+      firstname,
+      lastname,
+      home_address,
+      CASE
+        WHEN EXISTS (
+          SELECT 1
+            FROM volunteer_groups vg
+           WHERE vg.group_lead = volunteers.volunteer_id
+        )
+        THEN 'Leader'
+        ELSE 'Member'
+      END AS position
+    FROM volunteers
+    WHERE volunteer_id = ?
+""";
+
 
         try (Connection conn = DriverManager.getConnection(URL, USER, PASSWORD);
-             Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery(sql)) {
+             PreparedStatement stmt = conn.prepareStatement(sql)) {
 
+            stmt.setString(1, this.volunteerId);
+            ResultSet rs = stmt.executeQuery();
             if (rs.next()) {
                 // Store the volunteer_id in the controller's field
                 this.volunteerId = rs.getString("volunteer_id");

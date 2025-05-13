@@ -3,6 +3,7 @@ package com.queriosity.application.model.dao;
 import com.queriosity.application.model.Volunteer;
 
 import java.rmi.Remote;
+import java.sql.SQLException;
 import java.util.List;
 
 public interface VolunteerDAO extends Remote  {
@@ -21,4 +22,8 @@ public interface VolunteerDAO extends Remote  {
     boolean passwordCorrect(String contact, String password);
 
     List<Volunteer> getVolunteersOfService();
+
+    byte[] getProfileImage(String volunteerId) throws SQLException;
+
+    boolean updateProfileImage(String volunteerId, byte[] imageBytes) throws SQLException;
 }

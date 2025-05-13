@@ -83,7 +83,7 @@ public class HomepageController {
 
         btnViewProfile.setOnAction(actionEvent -> { // VIEW PROFILE
             try {
-                onBtnViewProfile();
+                onBtnViewProfile(currentUser.getVolunteer_id());
             } catch (IOException e) {
                 throw new RuntimeException(e);
             }
@@ -116,9 +116,14 @@ public class HomepageController {
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
-    public void onBtnViewProfile() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-details.fxml")); // ADD PROFILE FXML HERE
+    public void onBtnViewProfile(String volunteerId) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/userprofile-details.fxml"));
         Parent content = loader.load();
+
+
+        UserProfilePageController controller = loader.getController();
+        controller.setVolunteerId(volunteerId);
+
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
