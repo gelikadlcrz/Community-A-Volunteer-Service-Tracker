@@ -11,6 +11,8 @@ import java.util.List;
 public interface ServicesDAO extends Remote {
     Service getService(String serviceID);
 
+    String getServiceName(String serviceID);
+
     List<Service> getAllServices();
 
     List<Service> getAllServicesByType(String serviceType);
