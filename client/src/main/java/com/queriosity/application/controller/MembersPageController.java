@@ -7,12 +7,9 @@ import javafx.fxml.FXMLLoader;
 import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.control.*;
-import javafx.scene.image.Image;
-import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.text.Font;
 
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -20,34 +17,33 @@ import java.sql.SQLException;
 import java.util.*;
 
 public class MembersPageController {
-    private final String URL = "jdbc:mysql://localhost:3306/queriosity";
-    private final String USER = "root";
-    private final String PASSWORD = "Hakdog123";
-
     @FXML private Button backButton;
     @FXML private TextField searchField;
     @FXML private ScrollPane scrollPane;
     @FXML private VBox membersInnerContainer;
     @FXML private Button searchButton;
     private MembershipDAOImpl membershipDAO;
-    private String currentGroupId = "g2"; // Default group ID
+    private String currentGroupId = "g2"; // FOR TESTING
     private List<String> allMembers = new ArrayList<>();
+    Connection connection = DataBaseConnectionController.getConnection();
+    private final String URL = "jdbc:mysql://localhost:3306/queriosity";
+    private final String USER = "root";
+    private final String PASSWORD = "Hakdog123";
+    private Volunteer currentUser;
 
+
+    public void setCurrentUser(Volunteer user){
+        this.currentUser = user;
+    }
     @FXML
     public void initialize() {
         try {
             System.out.println("[DEBUG] Starting initialization...");
-
+            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
             // 1. First verify FXML injections
             if (scrollPane == null || membersInnerContainer == null) {
                 throw new IllegalStateException("FXML elements not properly injected!");
             }
-
-            // 2. Initialize database connection
-            System.out.println("[DEBUG] Connecting to database...");
-            Connection connection = DriverManager.getConnection(URL, USER, PASSWORD);
-            System.out.println("[DEBUG] Database connected successfully");
-
             // 3. Verify member-tile FXML exists
             if (getClass().getResource("/com/queriosity/members-tile.fxml") == null) {
                 throw new IOException("members-tile.fxml not found in resources");
@@ -55,14 +51,13 @@ public class MembersPageController {
 
             // 4. Initialize DAO
             membershipDAO = new MembershipDAOImpl(connection);
-            searchButton.setOnAction(event -> {
-                handleSearch();
-            });
+
             // 5. Load initial members
             loadMembers(currentGroupId);
 
             System.out.println("[DEBUG] Initialization completed successfully");
-
+            reloadAllMembers();
+            searchButton.setOnAction(event -> handleSearch());
         } catch (SQLException e) {
             String errorMsg = "Database error: " + e.getMessage();
             System.err.println("[ERROR] " + errorMsg);
@@ -84,24 +79,41 @@ public class MembersPageController {
         try {
             membersInnerContainer.getChildren().clear();
 
-            // Get both names and images
+            // Get all data at once
             List<String> volunteerNames = membershipDAO.getVolunteerNamesByGroup(groupId);
             Map<String, byte[]> volunteerImages = membershipDAO.getVolunteerProfileImagesByGroup(groupId);
+            List<String> volunteerStatuses = membershipDAO.getMembershipStatusesByGroup(groupId);
+            List<String> volunteerIds = membershipDAO.getVolunteerIds(groupId);
 
             if (volunteerNames.isEmpty()) {
                 showMessage("No members found in this group");
                 return;
             }
 
-            // Track names we've already added to prevent duplicates
-            Set<String> addedNames = new HashSet<>();
+            // Create a map of names to their indices (for handling duplicates)
+            Map<String, Integer> nameToIndex = new HashMap<>();
+            for (int i = 0; i < volunteerNames.size(); i++) {
+                nameToIndex.putIfAbsent(volunteerNames.get(i), i);
+            }
 
-            for (String name : volunteerNames) {
-                if (!addedNames.contains(name)) {
-                    byte[] image = volunteerImages.get(name);
-                    addMemberTile(name, image);
-                    addedNames.add(name);
-                }
+            // Process each unique name
+            for (Map.Entry<String, Integer> entry : nameToIndex.entrySet()) {
+                String name = entry.getKey();
+                int index = entry.getValue();
+
+                // Get corresponding data by index
+                String volunteerId = index < volunteerIds.size() ? volunteerIds.get(index) : "UNKNOWN_ID";
+                byte[] image = volunteerImages.get(name);
+                String status = index < volunteerStatuses.size() ? volunteerStatuses.get(index) : "Unknown";
+
+                // Debug output with ID
+                System.out.println("[DEBUG] Adding member - ID: " + volunteerId +
+                        " | Name: " + name +
+                        " | Image: " + (image != null ? "Yes" : "No") +
+                        " | Status: " + status);
+
+                // Create member tile with all data including ID
+                addMemberTile(volunteerId, name, image, status);
             }
 
             scrollPane.setContent(membersInnerContainer);
@@ -111,23 +123,22 @@ public class MembersPageController {
             e.printStackTrace();
         }
     }
-
-    private void addMemberTile(String volunteerName,  byte[] profileImage) throws IOException {
+    private void addMemberTile(String id, String volunteerName, byte[] profileImage, String status) throws IOException {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/members-tile.fxml"));
             Node memberTile = loader.load();
 
             MembersTileController controller = loader.getController();
-            controller.setMemberData(volunteerName, profileImage); // Update this method in MembersTileController
-
-            // Add styling and spacing
+            controller.setMemberData(volunteerName, profileImage, status);
+            controller.setVolunteerId(id);
+            // Styling and spacing
             memberTile.setStyle("-fx-padding: 5; -fx-background-color: #f5f5f5; -fx-background-radius: 5;");
-            VBox.setMargin(memberTile, new Insets(5, 0, 0, 10));
+            VBox.setMargin(memberTile, new Insets(5, 0, 0, 20));
             membersInnerContainer.getChildren().add(memberTile);
 
         } catch (IOException e) {
             System.err.println("Error loading tile for: " + volunteerName);
-            Label fallback = new Label(volunteerName);
+            Label fallback = new Label(volunteerName + (status != null ? " (" + status + ")" : ""));
             fallback.setStyle("-fx-padding: 10; -fx-font-size: 14px;");
             membersInnerContainer.getChildren().add(fallback);
             throw e;
@@ -148,10 +159,6 @@ public class MembersPageController {
         membersInnerContainer.getChildren().add(label);
     }
 
-    public void setGroupId(String groupId) {
-        this.currentGroupId = groupId;
-        loadMembers(groupId);
-    }
     private void reloadAllMembers() throws SQLException, IOException {
         allMembers = membershipDAO.getVolunteerNamesByGroup(currentGroupId);
         displayMembers(allMembers);
@@ -159,58 +166,118 @@ public class MembersPageController {
     private void handleSearch() {
         String searchText = searchField.getText().trim().toLowerCase();
 
-        // Debug output
-        System.out.println("Searching for: " + searchText);
-        System.out.println("Total members: " + allMembers.size());
-
         if (searchText.isEmpty()) {
-            // Show all members if search is empty
             displayMembers(allMembers);
             return;
         }
 
+        try {
+            // Get all current data fresh from database
+            List<String> currentNames = membershipDAO.getVolunteerNamesByGroup(currentGroupId);
+            List<String> currentStatuses = membershipDAO.getMembershipStatusesByGroup(currentGroupId);
+            List<String> currentIds = membershipDAO.getVolunteerIds(currentGroupId);
+            Map<String, byte[]> currentImages = membershipDAO.getVolunteerProfileImagesByGroup(currentGroupId);
+
+            // Create filtered lists that maintain the indices
+            List<String> filteredNames = new ArrayList<>();
+            List<String> filteredStatuses = new ArrayList<>();
+            List<String> filteredIds = new ArrayList<>();
+            Map<String, byte[]> filteredImages = new HashMap<>();
+
+            for (int i = 0; i < currentNames.size(); i++) {
+                String name = currentNames.get(i);
+                if (name.toLowerCase().contains(searchText)) {
+                    filteredNames.add(name);
+                    if (i < currentStatuses.size()) {
+                        filteredStatuses.add(currentStatuses.get(i));
+                    } else {
+                        filteredStatuses.add("Unknown");
+                    }
+                    if (i < currentIds.size()) {
+                        filteredIds.add(currentIds.get(i));
+                    } else {
+                        filteredIds.add("UNKNOWN_ID");
+                    }
+                    filteredImages.put(name, currentImages.get(name));
+                }
+            }
+
+            if (filteredNames.isEmpty()) {
+                showMessage("No members match: " + searchText);
+            } else {
+                // Clear and rebuild the display with properly paired data
+                membersInnerContainer.getChildren().clear();
+                for (int i = 0; i < filteredNames.size(); i++) {
+                    addMemberTile(
+                            filteredIds.get(i),
+                            filteredNames.get(i),
+                            filteredImages.get(filteredNames.get(i)),
+                            filteredStatuses.get(i)
+                    );
+                }
+            }
+
+        } catch (SQLException | IOException e) {
+            showError("Error during search: " + e.getMessage());
+            e.printStackTrace();
+        }
+    }
+    private void simpleSearchFallback(String searchText) {
         List<String> filteredMembers = new ArrayList<>();
         for (String name : allMembers) {
             if (name.toLowerCase().contains(searchText)) {
                 filteredMembers.add(name);
             }
         }
-
-        if (filteredMembers.isEmpty()) {
-            showMessage("No members match: " + searchText);
-        } else {
-            displayMembers(filteredMembers);
-        }
+        displayMembers(filteredMembers);
     }
 
-    private void displayMembers(List<String> members) {
+    private void displayMembers(List<String> memberNames) {
+        Set<String> addedNames = new HashSet<>(); // Moved to top of method
+
         try {
             membersInnerContainer.getChildren().clear();
-            Set<String> addedNames = new HashSet<>();
 
-            // Load all images once at the start
+            // Get all necessary data
             Map<String, byte[]> volunteerImages = membershipDAO.getVolunteerProfileImagesByGroup(currentGroupId);
+            List<String> volunteerStatuses = membershipDAO.getMembershipStatusesByGroup(currentGroupId);
+            List<String> volunteerIds = membershipDAO.getVolunteerIds(currentGroupId);
 
-            for (String name : members) {
-                if (!addedNames.contains(name)) {
-                    // Get the image for this volunteer (or null if not found)
+            // Create name-to-index mapping for proper data association
+            Map<String, Integer> nameToIndex = new HashMap<>();
+            for (int i = 0; i < memberNames.size(); i++) {
+                nameToIndex.putIfAbsent(memberNames.get(i), i);
+            }
+
+            // Process each unique member
+            for (String name : nameToIndex.keySet()) {
+                if (!addedNames.contains(name)) {  // Check for duplicates
+                    int index = nameToIndex.get(name);
+
+                    // Get associated data
                     byte[] imageBytes = volunteerImages.get(name);
-                    addMemberTile(name, imageBytes);
+                    String status = index < volunteerStatuses.size() ? volunteerStatuses.get(index) : "Unknown";
+                    String volunteerId = index < volunteerIds.size() ? volunteerIds.get(index) : null;
+
+                    // Create member tile (ID is passed but not displayed)
+                    addMemberTile(volunteerId, name, imageBytes, status);
                     addedNames.add(name);
                 }
             }
 
-            // If no members found (after filtering), show message
             if (membersInnerContainer.getChildren().isEmpty()) {
                 showMessage("No members to display");
             }
 
         } catch (SQLException e) {
-            showError("Error loading profile images: " + e.getMessage());
-            // Fallback: display names without images
+            showError("Error loading member data: " + e.getMessage());
+            // Fallback: display names without additional data
             try {
-                for (String name : members) {
-                    addMemberTile(name, null);
+                for (String name : memberNames) {
+                    if (!addedNames.contains(name)) {
+                        addMemberTile(null, name, null, "N/A");
+                        addedNames.add(name);  // Important to add here too
+                    }
                 }
             } catch (IOException ioException) {
                 showError("Error displaying fallback members: " + ioException.getMessage());

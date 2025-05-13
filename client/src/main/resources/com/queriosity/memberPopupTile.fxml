@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: transparent;"
+            xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.queriosity.application.controller.MembersTileController">
+
+    <AnchorPane prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: white; -fx-background-radius: 5; -fx-border-radius: 5; -fx-border-color: #D8D8D8;">
+        <children>
+            <VBox layoutX="0.0" layoutY="0.0" prefHeight="100.0" prefWidth="200.0" spacing="5.0" style="-fx-padding: 10;">
+                <children>
+                    <Button fx:id="deleteMemberButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0"
+                            style="-fx-background-color: transparent; -fx-border-color: #D8D8D8; -fx-border-radius: 3; -fx-text-fill: #333333;"
+                            text="Delete Member" onAction="#handleDeleteMember"/>
+
+                    <Button fx:id="setNewLeaderButton" mnemonicParsing="false" prefHeight="40.0" prefWidth="180.0"
+                            style="-fx-background-color: transparent; -fx-border-color: #D8D8D8; -fx-border-radius: 3; -fx-text-fill: #333333;"
+                            text="Set as New Leader" onAction="#handleSetNewLeader"/>
+                </children>
+            </VBox>
+        </children>
+    </AnchorPane>
+</AnchorPane>

@@ -39,7 +39,7 @@
                               <Font size="11.0" />
                            </font>
                         </Button>
-                        <Rectangle fx:id="groupBannerImage" arcHeight="20.0" arcWidth="20.0" fill="#949494" height="124.0" stroke="BLACK" strokeType="INSIDE" width="686.0">
+                        <Rectangle fx:id="groupBannerImage" arcHeight="20.0" arcWidth="20.0" fill="#d9d9d9" height="124.0" stroke="#d9d9d9" strokeType="INSIDE" width="686.0">
                            <StackPane.margin>
                               <Insets top="20.0" />
                            </StackPane.margin>
@@ -60,7 +60,7 @@
                               </ImageView>
                            </graphic>
                         </Button>
-                        <Rectangle fx:id="groupBannerProfileImage" arcHeight="20.0" arcWidth="20.0" fill="#b4b8bc" height="72.0" stroke="BLACK" strokeType="INSIDE" width="80.0">
+                        <Rectangle fx:id="groupBannerProfileImage" arcHeight="20.0" arcWidth="20.0" fill="#c5c5c5" height="72.0" stroke="#c5c5c5" strokeType="INSIDE" width="80.0">
                            <StackPane.margin>
                               <Insets right="570.0" top="105.0" />
                            </StackPane.margin>

@@ -13,8 +13,8 @@ public class ParticipantTileController {
     @FXML private Label participantTitle;
 
     @FXML public void initialize() {
-        participantImage.setFitWidth(64);
-        participantImage.setFitHeight(64);
+        participantImage.setFitWidth(50);
+        participantImage.setFitHeight(50);
     }
 
     public void setParticipantImage(Image image) {
