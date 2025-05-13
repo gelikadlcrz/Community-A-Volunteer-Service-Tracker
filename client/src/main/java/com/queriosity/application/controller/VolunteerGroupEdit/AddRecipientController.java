@@ -54,7 +54,7 @@ public class AddRecipientController {
         cnum = cnumTextField.getText(),
         email = emailTextField.getText(),
         type = typeChoiceBox.getValue(),
-        id = "r" + recipDAO.countRecipients();
+        id = "r" + (recipDAO.countRecipients()+1);
         Recipient recipient = new Recipient(id, recName, location, cnum, type, email);
 
         if (!hasEmptyFields()) {

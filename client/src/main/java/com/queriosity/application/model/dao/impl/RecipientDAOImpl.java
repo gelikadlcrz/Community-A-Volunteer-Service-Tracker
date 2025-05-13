@@ -72,7 +72,7 @@ public class RecipientDAOImpl implements RecipientDAO {
         } catch (SQLException e) {
 
             Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setContentText("Could not add recipient to the database");
+            alert.setContentText("Could not add recipient to the database, contact number already in the database");
             alert.show();
             return;
         }
