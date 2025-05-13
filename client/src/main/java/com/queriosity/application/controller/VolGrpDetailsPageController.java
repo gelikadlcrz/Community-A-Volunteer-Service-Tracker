@@ -113,7 +113,7 @@ public class VolGrpDetailsPageController {
         if (currentVolunteerGroup != null) {
             groupName.setText(currentVolunteerGroup.getGroupName());
             try {
-//                noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id())));
+                noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id())));
                 noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
 
                 // Load services for this group
@@ -302,7 +302,11 @@ public class VolGrpDetailsPageController {
             } else {
                 System.out.println();
             }
-        }
+    }
+    @FXML
+    public void toViewAllMembersView(){
+        //TODO add code for navigating to all members view
+    }
 
 
 

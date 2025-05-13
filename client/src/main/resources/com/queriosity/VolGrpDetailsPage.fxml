@@ -198,7 +198,7 @@
                                     <Font size="14.0" />
                                  </font>
                               </Text>
-                              <ScrollPane hbarPolicy="NEVER" prefHeight="268.0" prefWidth="190.0" style="-fx-background-insets: 0; bac: transparent;">
+                              <ScrollPane hbarPolicy="NEVER" prefHeight="209.0" prefWidth="190.0" style="-fx-background-insets: 0; bac: transparent;">
                                  <content>
                                     <GridPane fx:id="gridForMember" alignment="TOP_RIGHT" prefHeight="60.0" prefWidth="186.0" vgap="4.0">
                                        <columnConstraints>
@@ -210,6 +210,11 @@
                                     </GridPane>
                                  </content>
                               </ScrollPane>
+                              <Button mnemonicParsing="false" onAction="#toViewAllMembersView" style="-fx-background-color: transparent;" text="View All">
+                                 <padding>
+                                    <Insets top="-2.0" />
+                                 </padding>
+                              </Button>
                            </children>
                            <StackPane.margin>
                               <Insets bottom="14.0" left="14.0" right="14.0" top="14.0" />
