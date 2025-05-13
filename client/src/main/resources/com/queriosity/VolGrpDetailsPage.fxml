@@ -43,6 +43,16 @@
                               <Insets bottom="6.0" right="-410.0" top="149.0" />
                            </padding>
                         </HBox>
+                        <Rectangle fx:id="groupCoverRectangle" arcHeight="20.0" arcWidth="20.0" fill="#d9d9d9" height="124.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="686.0">
+                           <StackPane.margin>
+                              <Insets top="20.0" />
+                           </StackPane.margin>
+                        </Rectangle>
+                        <Rectangle fx:id="groupProfileRectangle" arcHeight="20.0" arcWidth="20.0" fill="#c5c5c5" height="72.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="80.0">
+                           <StackPane.margin>
+                              <Insets right="570.0" top="105.0" />
+                           </StackPane.margin>
+                        </Rectangle>
                         <ImageView fx:id="groupCoverImg" fitHeight="256.0" fitWidth="686.0" pickOnBounds="true" preserveRatio="true" style="-fx-fit-height: 256; -fx-fit-width: 686;">
                            <image>
                               <Image url="@images/default_groupcover.png" />
@@ -135,16 +145,6 @@
                               <Insets right="-528.0" top="149.5" />
                            </StackPane.margin>
                         </Button>
-                        <Rectangle fx:id="groupCoverRectangle" arcHeight="20.0" arcWidth="20.0" fill="#d9d9d9" height="124.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="686.0">
-                           <StackPane.margin>
-                              <Insets top="20.0" />
-                           </StackPane.margin>
-                        </Rectangle>
-                        <Rectangle fx:id="groupProfileRectangle" arcHeight="20.0" arcWidth="20.0" fill="#c5c5c5" height="72.0" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="80.0">
-                           <StackPane.margin>
-                              <Insets right="570.0" top="105.0" />
-                           </StackPane.margin>
-                        </Rectangle>
                      </children>
                   </StackPane>
                </children>

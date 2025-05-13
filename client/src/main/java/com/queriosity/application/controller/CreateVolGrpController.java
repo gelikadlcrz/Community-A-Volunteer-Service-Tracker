@@ -206,17 +206,13 @@ public class CreateVolGrpController {
 
     }
     public void toVolGrpDetailsPage() throws IOException{
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
-        Parent root = loader.load();
-
-        VolGrpDetailsPageController controller = loader.getController();
-        controller.setCurrentUser(currentUser);
-        controller.setCurrentVolunteerGroup(createdGroup);
-
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Volunteer Group Details Page");
-        stage.show();
+        try {
+            // Instead of opening a new window, use the HomepageController to switch the view
+            homepageController.toVolGrpDetailsPage(createdGroup);
+        } catch (Exception e) {
+            System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
+            e.printStackTrace();
+        }
     }
     public void showAlert(String title, String message){
         Alert alert = new Alert(Alert.AlertType.INFORMATION);

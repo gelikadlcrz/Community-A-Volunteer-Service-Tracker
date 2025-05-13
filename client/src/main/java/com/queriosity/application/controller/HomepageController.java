@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.controller.VolunteerGroupTab.VolunteerGroupLandingPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
@@ -127,6 +128,8 @@ public class HomepageController {
     public void onbtnVolGroupClick() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/landingpage/VolunteerGroupLandingPage.fxml"));
         Parent content = loader.load();
+        VolunteerGroupLandingPageController controller = loader.getController();
+        controller.setHomepageController(this);
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
