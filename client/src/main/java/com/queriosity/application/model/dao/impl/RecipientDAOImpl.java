@@ -4,6 +4,8 @@ import com.queriosity.application.model.dao.RecipientDAO;
 import javafx.scene.control.Alert;
 
 import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class RecipientDAOImpl implements RecipientDAO {
 
@@ -104,5 +106,20 @@ public class RecipientDAOImpl implements RecipientDAO {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+    }
+
+    public List<String> getRecipientNames(String serviceId) throws SQLException {
+        List<String> recipientNames = new ArrayList<>();
+        String query = "SELECT recipient_name FROM recipients NATURAL JOIN service_details WHERE service_id = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(query)) {
+            stmt.setString(1, serviceId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                recipientNames.add(rs.getString("recipient_name"));
+            }
+        }
+        return recipientNames;
     }
 }

@@ -7,23 +7,21 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="tileRoot" prefHeight="63.0" prefWidth="587.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ParticipantsViewTileController">
-    <children>
-        <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="67.0" prefWidth="587.0" style="-fx-background-color: transparent;">
-            <children>
-                <Pane prefHeight="103.0" prefWidth="587.0" style="-fx-background-color: D8D8D8; -fx-background-radius: 8;">
-                    <children>
-                        <Label fx:id="nameLabel" layoutX="21.0" layoutY="14.0" style="-fx-text-fill: #000000;" text="RecipientName">
-                            <font>
-                                <Font name="Century Gothic Bold" size="20.0" />
-                            </font>
-                        </Label>
-                    </children>
-                    <VBox.margin>
-                        <Insets />
-                    </VBox.margin>
-                </Pane>
-            </children>
-        </VBox>
-    </children>
+<AnchorPane fx:id="tileRoot" prefHeight="63.0" prefWidth="587.0" xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.queriosity.application.controller.RecipientsTileController">
+    <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="67.0"
+          prefWidth="587.0" style="-fx-background-color: transparent;">
+        <Pane prefHeight="103.0" prefWidth="587.0" style="-fx-background-color: D8D8D8; -fx-background-radius: 8;">
+            <VBox.margin>
+                <Insets/>
+            </VBox.margin>
+            <Label fx:id="nameLabel" layoutX="21.0" layoutY="14.0" style="-fx-text-fill: #000000;"
+                   text="RecipientName">
+                <font>
+                    <Font name="Century Gothic Bold" size="20.0"/>
+                </font>
+            </Label>
+        </Pane>
+    </VBox>
 </AnchorPane>

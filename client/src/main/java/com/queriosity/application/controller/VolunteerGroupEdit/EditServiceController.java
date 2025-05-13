@@ -1,9 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
-import com.queriosity.application.controller.DataBaseConnectionController;
-import com.queriosity.application.controller.HomepageController;
-import com.queriosity.application.controller.ParticipantTileController;
-import com.queriosity.application.controller.ParticipantsPageController;
+import com.queriosity.application.controller.*;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
@@ -246,18 +243,18 @@ public class EditServiceController {
     private void toRecipientsView(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/RecipientsPage.fxml"));
-            Parent participantsPage = loader.load();
-            ParticipantsPageController participantsPageController = loader.getController();
-            participantsPageController.setCurrentServiceId(service.getService_id());
+            Parent recipientsPage = loader.load();
+            RecipientsViewController recipientsViewController = loader.getController();
+            recipientsViewController.setCurrentServiceId(service.getService_id());
 
             if (parentHBox != null) {
                 parentHBox.getChildren().clear();
-                parentHBox.getChildren().setAll(participantsPage);
+                parentHBox.getChildren().setAll(recipientsPage);
             } else {
                 showMessageDialog("Navigation Error", "Parent container not set.", "Unable to go back.");
             }
         } catch (IOException ioe) {
-            showMessageDialog("Load Error", "Error loading participants view.",
+            showMessageDialog("Load Error", "Error loading recipients view.",
                     "Please try again later. Error: " + ioe.getMessage());
         }    }
 

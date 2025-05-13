@@ -10,4 +10,5 @@ public interface RecipientsDAO {
     List<String> getVolunteerIdsForService(String serviceId) throws SQLException;
     List<String> getVolunteerNamesForService(String serviceId) throws SQLException;
     Map<String, byte[]> getVolunteerProfileImagesForService(String serviceId) throws SQLException;
+    List<String> getRecipientNames(String serviceId);
 }
