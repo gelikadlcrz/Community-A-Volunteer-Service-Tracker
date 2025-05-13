@@ -16,27 +16,44 @@ public class RecipientDAOImpl implements RecipientDAO {
     @Override
     public Recipient getRecipient(String contact) {
 
+        Recipient recipient = null;
         String query = """
                 SELECT * FROM recipients
-                WHERE contact num = ?
+                WHERE contact_num = ?
                 """;
 
+        try {
+            PreparedStatement ps = con.prepareStatement(query);
+            ps.setString(1, contact);
+            ResultSet rs = ps.executeQuery();
 
+            rs.next();
+            recipient = new Recipient(rs.getString(1), rs.getString(3),
+                    rs.getString(4),rs.getString(5),rs.getString(2),
+                    rs.getString(6));
 
-        return null;
+            rs.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+            // recipient will return null
+        }
+
+        return recipient;
     }
 
     @Override
     public Recipient addRecipient(Recipient recipient) {
 
+        String updateRecipients, updateServiceDetails;
         /*UPDATE recipients table*/
+
 
         /*UPDATE service_details table*/
 
         return null;
     }
 
-    private int countRecipients() {
+    public int countRecipients() {
 
         return 0;
     }

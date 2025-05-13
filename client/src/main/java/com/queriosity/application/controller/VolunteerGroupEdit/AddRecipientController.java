@@ -1,11 +1,13 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
+import com.queriosity.application.model.Recipient;
 import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.dao.impl.RecipientDAOImpl;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
@@ -25,6 +27,7 @@ public class AddRecipientController {
     @FXML public TextField emailTextField;
     @FXML public ChoiceBox<String> typeChoiceBox;
     @FXML public Button cancelButton;
+    @FXML public Button confirmButton;
 
     private RecipientDAOImpl recipDAO;
 
@@ -36,9 +39,25 @@ public class AddRecipientController {
         location = locationField.getText(),
         cnum = cnumTextField.getText(),
         email = emailTextField.getText(),
-        type = typeChoiceBox.getValue();
+        type = typeChoiceBox.getValue(),
+        id = "r" + recipDAO.countRecipients();
+        Recipient recipient = new Recipient(id, recName, location, cnum, type, email);
 
-        /*Add recipient to the database*/
+        if (hasEmptyFields()) {
+
+            /*Add recipient to the database*/
+            recipDAO.addRecipient(recipient);
+            System.out.println(recipient.getRecipientName() + " added");
+        } else {
+
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setContentText("Please fill up all the text fields");
+            alert.show();
+        }
+
+        // Close the window
+        Stage stage = (Stage) confirmButton.getScene().getWindow();
+        stage.close();
 
     }
 
@@ -63,5 +82,18 @@ public class AddRecipientController {
         /*--------------------------------*/
 
         //get serviceHeader from EditService
+    }
+
+    private boolean hasEmptyFields() {
+        return nameTextField.getText() == null ||
+                nameTextField.getText().isEmpty()||
+                locationField.getText() == null ||
+                locationField.getText().isEmpty() ||
+                cnumTextField.getText()==null||
+                cnumTextField.getText().isEmpty()||
+                emailTextField.getText().isEmpty()||
+                emailTextField.getText() == null||
+                typeChoiceBox.getValue().isEmpty()||
+                typeChoiceBox.getValue() == null;
     }
 }

@@ -10,6 +10,15 @@ public class Recipient {
 
     public Recipient() {}
 
+    public Recipient(String recipient_id, String recipientName, String location, String contactNum, String type, String email) {
+        this.recipient_id = recipient_id;
+        this.recipientName = recipientName;
+        this.location = location;
+        this.contactNum = contactNum;
+        this.type = type;
+        this.email = email;
+    }
+
     public String getRecipient_id() {
         return recipient_id;
     }
