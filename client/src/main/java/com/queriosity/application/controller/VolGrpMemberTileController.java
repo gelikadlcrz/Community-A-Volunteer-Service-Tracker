@@ -7,6 +7,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
+import javafx.scene.shape.Circle;
 
 import java.io.ByteArrayInputStream;
 import java.sql.Connection;
@@ -26,6 +27,8 @@ public class VolGrpMemberTileController {
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
         volunteerDAO = new VolunteerDAOImpl(connection);
+        memberImg.setFitWidth(50);
+        memberImg.setFitHeight(50);
     }
 
     public void setCurrentUser(Volunteer currUser){
@@ -54,11 +57,7 @@ public class VolGrpMemberTileController {
             }
 
             byte[] profileImg = member.getVolProfileimg();
-            if (profileImg != null && profileImg.length > 0) {
-                memberImg.setImage(convertByteArrayToImage(profileImg));
-            } else {
-                memberImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/member_icon.png")));
-            }
+            setMemberImage(convertByteArrayToImage(profileImg));
         }
     }
 
@@ -72,5 +71,12 @@ public class VolGrpMemberTileController {
         }
     }
 
-
+    public void setMemberImage(Image image) {
+        memberImg.setImage(image);
+        Circle clip = new Circle(memberImg.getFitWidth() / 2,
+                memberImg.getFitHeight() / 2,
+                Math.min(memberImg.getFitWidth(), memberImg.getFitHeight()) / 2);
+        memberImg.setClip(clip);
+        memberImg.setPreserveRatio(true);
+    }
 }

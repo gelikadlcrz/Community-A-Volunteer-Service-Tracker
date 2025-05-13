@@ -9,9 +9,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="44.0" prefWidth="183.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolGrpMemberTileController">
+<AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="60.0" prefWidth="185.0" style="-fx-border-radius: 8,8,8,8; -fx-border-color: #e1e1e1; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolGrpMemberTileController">
    <children>
-      <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="183.0">
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" prefWidth="160.0">
          <children>
             <ImageView fx:id="memberImg" fitHeight="51.0" fitWidth="52.0" pickOnBounds="true" preserveRatio="true">
                <HBox.margin>
