@@ -19,6 +19,7 @@ public class YourGroupsTileController {
 
     private VolunteerGroup currentGroup;
     private Volunteer currentUser;
+    private HomepageController homepageController;
 
 
     public void initialize(){
@@ -36,20 +37,19 @@ public class YourGroupsTileController {
     public void setCurrentUser(Volunteer currUser){
         this.currentUser = currUser;
     }
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
 
     public void onbtnViewDetailsClick() {
         try {
-            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
-            Parent root = loader.load();
-
-            VolGrpDetailsPageController controller = loader.getController();
-            controller.setCurrentUser(currentUser);
-            controller.setCurrentVolunteerGroup(currentGroup);
-
-            Stage stage = new Stage();
-            stage.setScene(new Scene(root));
-            stage.setTitle("Volunteer Group Details Page");
-            stage.show();
+            try {
+                // Instead of opening a new window, use the HomepageController to switch the view
+                homepageController.toVolGrpDetailsPage(currentGroup);
+            } catch (Exception e) {
+                System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
+                e.printStackTrace();
+            }
         } catch (Exception e) {
             System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
             e.printStackTrace();

@@ -54,6 +54,7 @@ public class CreateVolGrpController {
     private List<Service> availableServices;
     private Image selectedProfileImage;
     private Image selectedCoverImage;
+    private HomepageController homepageController;
 
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
@@ -72,6 +73,10 @@ public class CreateVolGrpController {
     public Volunteer getCurrentUser(){
         return currentUser;
     }
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
+
     public VolunteerGroup getCreatedGroup(){
         return createdGroup;
     }

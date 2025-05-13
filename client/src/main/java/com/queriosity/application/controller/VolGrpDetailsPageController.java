@@ -58,6 +58,7 @@ public class VolGrpDetailsPageController {
 
     private Volunteer currentUser;
     private VolunteerGroup currentVolunteerGroup;
+    private HomepageController homepageController;
 
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
@@ -100,7 +101,9 @@ public class VolGrpDetailsPageController {
             loadMembersOfGroup();
         }
     }
-
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
 
     public void loadGroupDetails() {
         if (currentVolunteerGroup != null) {

@@ -47,8 +47,6 @@ public class CreateServiceTypeController {
 
         if (success) {
             showAlert("Success", "Service type created successfully!");
-            //TODO somehow refresh to load into choicebox
-
             // Close the window after successful creation
             Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
             stage.close();
