@@ -113,7 +113,7 @@ public class VolGrpDetailsPageController {
         if (currentVolunteerGroup != null) {
             groupName.setText(currentVolunteerGroup.getGroupName());
             try {
-//                noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id())));
+                noOfParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalMembers(currentVolunteerGroup.getGroup_id())));
                 noOfActiveParticipants.setText(String.valueOf(volunteerGroupDAO.getTotalActiveMembers(currentVolunteerGroup.getGroup_id())));
 
                 // Load services for this group
