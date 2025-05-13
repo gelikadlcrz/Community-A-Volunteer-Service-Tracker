@@ -1,7 +1,11 @@
 package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
+import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
+import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -24,8 +28,12 @@ public class ServiceTileController {
     @FXML Label labelServiceName;
 
     private Service service;
+    private VolunteerGroupDAO volunteerGroupDAO = new VolunteerGroupDAOImpl();
+    private VolunteerGroup volunteerGroup;
     public void setService(Service service){
         this.service = service;
+        System.out.println("Group ID: " + service.getGroup_id());
+
         System.out.println("Loaded service: " + service.getServiceName());
         if (service == null) {
             System.err.println("Service passed to setService() is null");
@@ -65,6 +73,8 @@ public class ServiceTileController {
         }
         System.out.println(service.getService_status() + service.getServiceName());
         btnViewServiceDetails.setOnAction(e -> openServiceDetailsWindow());
+        volunteerGroup = volunteerGroupDAO.getVolunteerGroup(service.getGroup_id());
+        labelGroupName.setText(volunteerGroup.getGroupName());
     }
 
     private void openServiceDetailsWindow() {

@@ -13,6 +13,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Border;
@@ -36,6 +37,8 @@ public class HomepageController {
     @FXML private TilePane tilePaneMembershipsHome;
     @FXML private ScrollPane scrollPane;
     @FXML private TilePane yourGroupsTilePane;
+    @FXML private Label memberTypeLabel;
+    @FXML private Label volNameLabel;
 
     private VolunteerGroupDAO volunteerGroupDAO;
     private VolunteerDAOImpl volunteerDAO;
@@ -92,6 +95,14 @@ public class HomepageController {
             }
         });
         scrollPane.setBorder(Border.EMPTY);
+    }
+
+    public void setLabels(){
+        volNameLabel.setText(currentUser.getFirstName() + " " + currentUser.getLastName());
+        if(!volunteerDAO.getAllGroupsLedBy(currentUser.getVolunteer_id()).isEmpty()){
+            memberTypeLabel.setText("Leader");
+        }
+
     }
 
     public void onbtnActiveServiceClick() throws IOException {

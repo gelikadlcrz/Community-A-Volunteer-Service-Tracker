@@ -114,6 +114,12 @@ public class LoginPageController {
             System.err.println("Error loading your group tiles: " + e.getMessage());
             e.printStackTrace();
         }
+        try {
+            homepageController.setLabels();
+            System.out.println("Labels loaded successfully for " + loggedInUser);
+        }catch (Exception e){
+            System.err.println("Error loading label");
+        }
         Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
         Scene scene = new Scene(root);
         stage.setScene(scene);

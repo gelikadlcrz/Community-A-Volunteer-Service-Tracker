@@ -5,6 +5,7 @@ import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -41,8 +42,6 @@ public class VolunteerGroupTileController {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
                 AnchorPane root = loader.load();
                 VolGrpDetailsPageController controller = loader.getController();
-                //controller setVolunteerGroup(volunteerGroup) or something
-                // There should be a way to pass current to group details
                 Scene secondScene = new Scene(root);
                 Stage secondStage = new Stage();
                 secondStage.setScene(secondScene);
@@ -69,14 +68,12 @@ public class VolunteerGroupTileController {
 
         volunteerGroupService = new VolunteerGroupDAOImpl(conn);
         String groupName = volunteerGroup.getGroupName();
+        ActiveMemTextD.setFill(Color.FORESTGREEN);
+        ActiveMemTextD.setText(volunteerGroupService.getTotalActiveMembers(volunteerGroup.getGroup_id()) + " ⚫ Active Members");
 
-//        int totalMembers = volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id());
 
         groupNameTextD.setText(groupName);
-//        TotalMemTextD.setText(String.valueOf(totalMembers) + " Total Members");
-
-        //TODO Create a stored procedure that counts active members of this group
-
+        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id() + " Total Members") + " Total Members");
 
     }
 

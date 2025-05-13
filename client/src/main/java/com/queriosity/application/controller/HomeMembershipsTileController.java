@@ -2,6 +2,7 @@ package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -16,12 +17,13 @@ public class HomeMembershipsTileController {
 
     @FXML private Label groupNameLabel;
     @FXML private Label serviceTypeLabel;
-    @FXML private Label memberTypeLabel;
+    @FXML private Label memberGroupLabel;
     @FXML private Button viewDetailsButton;
 
     private VolunteerGroup currentGroup;
     private Volunteer currentUser;
     private HomepageController homepageController;
+    private VolunteerDAOImpl volunteerDAO;
 
     @FXML
     public void initialize() {
@@ -71,8 +73,12 @@ public class HomeMembershipsTileController {
             }
 
             try {
-                if (memberTypeLabel != null) {
-                    memberTypeLabel.setText("Member"); // Default
+                if (volunteerDAO.isVolunteerLeader(currentUser.getVolunteer_id(), currentGroup.getGroup_id())){
+                    memberGroupLabel.setText("Leader");
+                }
+
+                if (memberGroupLabel != null) {
+                    memberGroupLabel.setText("Member"); // Default
                     System.out.println("Set member type to: Member");
                 } else {
                     System.err.println("memberTypeLabel is NULL");
