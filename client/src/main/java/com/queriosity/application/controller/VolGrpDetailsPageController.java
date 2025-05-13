@@ -302,7 +302,11 @@ public class VolGrpDetailsPageController {
             } else {
                 System.out.println();
             }
-        }
+    }
+    @FXML
+    public void toViewAllMembersView(){
+        //TODO add code for navigating to all members view
+    }
 
 
 
