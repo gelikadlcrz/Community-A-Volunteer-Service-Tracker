@@ -23,7 +23,7 @@
             </Text>
       
                                                                                <!-- DIRECTS TO VOLUNTER GROUP DETAILED VIEW -->
-            <Button fx:id="VolunteerGroupDetailsButton" alignment="CENTER" layoutX="424.0" layoutY="64.0" mnemonicParsing="false" prefHeight="21.0" prefWidth="90.0" style="-fx-background-color: #87946B;" text="View group details" textFill="WHITE">
+            <Button fx:id="VolunteerGroupDetailsButton" alignment="CENTER" layoutX="424.0" layoutY="64.0" mnemonicParsing="false" onAction="#toDetailsPage" prefHeight="21.0" prefWidth="90.0" style="-fx-background-color: #87946B;" text="View group details" textFill="WHITE">
                 <font>
                     <Font name="Century Gothic Bold" size="8.0" />
                 </font>

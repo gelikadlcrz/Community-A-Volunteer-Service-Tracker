@@ -1,11 +1,14 @@
 package com.queriosity.application.controller.VolunteerGroupTab;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
+import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -31,23 +34,17 @@ public class VolunteerGroupTileController {
     @FXML ImageView groupImageViewD;
     @FXML Button VolunteerGroupDetailsButton;
 
-
-
     VolunteerGroupDAOImpl volunteerGroupService = new VolunteerGroupDAOImpl();
+    private HomepageController homepageController;
+    private VolunteerGroup volunteerGroup;
 
     public void initialize(){
         VolunteerGroupDetailsButton.setOnAction(actionEvent -> {
             try {
-                FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
-                AnchorPane root = loader.load();
-                VolGrpDetailsPageController controller = loader.getController();
-                //controller setVolunteerGroup(volunteerGroup) or something
-                // There should be a way to pass current to group details
-                Scene secondScene = new Scene(root);
-                Stage secondStage = new Stage();
-                secondStage.setScene(secondScene);
-                secondStage.show();
-            } catch (IOException e) {
+                // Instead of opening a new window, use the HomepageController to switch the view
+                homepageController.toVolGrpDetailsPage(volunteerGroup);
+            } catch (Exception e) {
+                System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
                 e.printStackTrace();
             }
         });
@@ -57,7 +54,12 @@ public class VolunteerGroupTileController {
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
-
+    public void setHomepageController(HomepageController homepageController){
+        this.homepageController = this.homepageController;
+    }
+    public void setVolunteerGroup(VolunteerGroup volunteerGroup){
+        this.volunteerGroup = volunteerGroup;
+    }
 
     public void setGroup(VolunteerGroup volunteerGroup) throws SQLException {
         System.out.println("Loaded vol group: " + volunteerGroup.getGroupName());
@@ -69,14 +71,22 @@ public class VolunteerGroupTileController {
 
         volunteerGroupService = new VolunteerGroupDAOImpl(conn);
         String groupName = volunteerGroup.getGroupName();
+        ActiveMemTextD.setFill(Color.FORESTGREEN);
+        ActiveMemTextD.setText(volunteerGroupService.getTotalActiveMembers(volunteerGroup.getGroup_id()) + " Active Members");
 
-//        int totalMembers = volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id());
 
         groupNameTextD.setText(groupName);
-//        TotalMemTextD.setText(String.valueOf(totalMembers) + " Total Members");
+        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id() + " Total Members") + " Total Members");
 
-        //TODO Create a stored procedure that counts active members of this group
+    }
 
+    @FXML
+    void toDetailsPage(ActionEvent event) {
+        try {
+            homepageController.toVolGrpDetailsPage(volunteerGroup);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
 
     }
 

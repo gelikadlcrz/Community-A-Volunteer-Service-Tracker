@@ -56,7 +56,6 @@ public class ActiveServicesController {
         servicesDAO = new ServicesDAOImpl(conn);
         statusFilter.getItems().addAll("All", "Ongoing", "Completed", "Pending", "Cancelled");
         dateFilter.getItems().addAll("All", "Recent", "Oldest");
-        loadTiles();
         scrollPane.setBorder(Border.EMPTY);
         searchButton.setOnAction(actionEvent -> searchService());
         goButton.setOnAction(actionEvent -> filterServices());

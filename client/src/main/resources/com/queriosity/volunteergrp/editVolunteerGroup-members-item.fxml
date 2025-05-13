@@ -15,7 +15,7 @@
    <children>
       <VBox alignment="CENTER" layoutX="20.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="662.0" style="-fx-background-color: transparent;">
          <children>
-            <Pane prefHeight="67.0" prefWidth="674.0" style="-fx-background-color: D8D8D8; -fx-background-radius: 8;">
+            <Pane prefHeight="67.0" prefWidth="674.0" style="-fx-background-color: #e9ecf0; -fx-background-radius: 8; -fx-border-color: #b2b4b8; -fx-border-radius: 8;">
                <children>
                   <Pane layoutX="14.0" layoutY="12.0" prefHeight="44.0" prefWidth="53.0" style="-fx-background-radius: 50; -fx-border-radius: 50;">
                      <children>

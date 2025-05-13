@@ -1,6 +1,7 @@
 package com.queriosity.application.controller.VolunteerGroupTab;
 
 import com.queriosity.application.controller.DataBaseConnectionController;
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.controller.ServiceTileController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
@@ -8,6 +9,7 @@ import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
 import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -31,6 +33,7 @@ public class VolunteerGroupLandingPageController {
     private boolean tilesLoaded = false;
 
     private VolunteerGroupDAO volGroupDAO;
+    private HomepageController homepageController;
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
@@ -46,6 +49,9 @@ public class VolunteerGroupLandingPageController {
         searchButton.setOnAction(actionEvent -> {
             onSearchClicked();
         });
+    }
+    public void setHomepageController(HomepageController homepageController){
+        this.homepageController = homepageController;
     }
 
     private void loadTilesDiscover() {
@@ -72,6 +78,7 @@ public class VolunteerGroupLandingPageController {
                     Parent tile = loader.load();
                     VolunteerGroupTileController controller = loader.getController();
                     controller.setGroup(volunteerGroup);
+                    controller.setHomepageController(homepageController);
                     discoverServicesTilePane.getChildren().add(tile);
 
                 } catch (IOException e) {
@@ -121,5 +128,8 @@ public class VolunteerGroupLandingPageController {
             e.printStackTrace();
         }
     }
+
+
+
 
 }

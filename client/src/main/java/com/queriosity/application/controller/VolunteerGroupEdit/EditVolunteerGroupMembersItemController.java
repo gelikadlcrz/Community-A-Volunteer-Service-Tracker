@@ -115,6 +115,8 @@ public class EditVolunteerGroupMembersItemController {
         } catch (SQLException e) {
             throw new RuntimeException(e);
         }
+        toGroupDetails();
+
         System.out.println("Setting volunteer as leader: " + volunteer.getVolunteer_id());
         toGroupDetails();
 
@@ -130,7 +132,7 @@ public class EditVolunteerGroupMembersItemController {
     }
 
     public void toGroupDetails(){
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editService.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
         Parent content = null;
         try {
             content = loader.load();

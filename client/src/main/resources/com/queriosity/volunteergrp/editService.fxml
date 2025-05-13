@@ -126,8 +126,8 @@
                      <Insets bottom="6.0" />
                   </VBox.margin>
                </Text>
-               <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0">
-                  <TilePane fx:id="participantsTilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="254.0" />
+               <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-width: 0;" vbarPolicy="NEVER">
+                  <TilePane fx:id="participantsTilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="254.0" style="-fx-background-color: ffffff;" />
                </ScrollPane>
                <Button fx:id="viewAllParticipantsButton" mnemonicParsing="false" style="-fx-background-color: transparent;" text="View All" textFill="#5f886e">
                   <font>
@@ -141,8 +141,8 @@
                   <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                </padding>
                <Text strokeType="OUTSIDE" strokeWidth="0.0" text="Recipients" />
-               <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0">
-                  <TilePane fx:id="recipientsTilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="254.0" />
+               <ScrollPane fitToWidth="true" prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: transparent; -fx-border-width: 0;">
+                  <TilePane fx:id="recipientsTilePane" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="116.0" prefWidth="254.0" style="-fx-background-color: ffffff;" />
                </ScrollPane>
                <HBox prefHeight="100.0" prefWidth="200.0">
                   <children>

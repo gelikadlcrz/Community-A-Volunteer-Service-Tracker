@@ -1,20 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.control.ScrollPane?>
-<?import javafx.scene.effect.Blend?>
-<?import javafx.scene.image.Image?>
-<?import javafx.scene.image.ImageView?>
-<?import javafx.scene.layout.AnchorPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.Pane?>
-<?import javafx.scene.layout.TilePane?>
-<?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.HomepageController">
+<VBox alignment="CENTER" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.HomepageController">
     <children>
         <AnchorPane fx:id="mainHomePane" minHeight="600.0" minWidth="950.0" prefHeight="600.0" prefWidth="950.0" style="-fx-background-color: #EBF0F3;">
             <children>
@@ -57,12 +50,12 @@
                                                                         </ImageView>
                                                                         <VBox alignment="CENTER_LEFT" prefHeight="50.0" prefWidth="139.0">
                                                                             <children>
-                                                                                <Label prefHeight="17.0" prefWidth="130.0" text="Juan Dela Cruz" textFill="#8c8c8c">
+                                                                                <Label fx:id="volNameLabel" prefHeight="17.0" prefWidth="130.0" text="Juan Dela Cruz" textFill="#8c8c8c">
                                                                                     <font>
                                                                                         <Font name="Century Gothic Bold" size="13.0" />
                                                                                     </font>
                                                                                 </Label>
-                                                                                <Label prefHeight="17.0" prefWidth="130.0" text="Volunteer" textFill="#a1a1a1">
+                                                                                <Label fx:id="memberTypeLabel" prefHeight="17.0" prefWidth="130.0" text="Volunteer" textFill="#a1a1a1">
                                                                                     <font>
                                                                                         <Font size="11.0" />
                                                                                     </font>
@@ -193,7 +186,7 @@
                                                         </ImageView>
                                           <ScrollPane fx:id="scrollPane" layoutX="20.0" layoutY="45.0" style="-fx-border-width: 0; -fx-background-color: transparent;">
                                              <content>
-                                                              <TilePane fx:id="tilePaneMembershipsHome" prefHeight="415.0" prefWidth="424.0" style="-fx-background-color: #ffffff;" />
+                                                              <TilePane fx:id="tilePaneMembershipsHome" alignment="TOP_CENTER" prefHeight="415.0" prefWidth="424.0" style="-fx-background-color: #ffffff;" />
                                              </content>
                                           </ScrollPane>
                                                     </children>
@@ -220,7 +213,7 @@
                                                         </ImageView>
                                           <ScrollPane layoutX="19.0" layoutY="48.0">
                                              <content>
-                                                <TilePane fx:id="yourGroupsTilePane" prefHeight="124.0" prefWidth="200.0" />
+                                                <TilePane fx:id="yourGroupsTilePane" alignment="TOP_CENTER" prefHeight="124.0" prefWidth="200.0" />
                                              </content>
                                           </ScrollPane>
                                                     </children>
