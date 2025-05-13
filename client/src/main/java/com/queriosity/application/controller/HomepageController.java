@@ -242,7 +242,7 @@ public class HomepageController {
                         continue;
                     }
 
-                    controller.setVolGroup(volunteerGroup);
+                    controller.setVolGroup(volunteerGroup, currentUser);
                     controller.setCurrentUser(currentUser);
                     controller.setHomepageController(this);
                     tilePaneMembershipsHome.getChildren().add(tile);

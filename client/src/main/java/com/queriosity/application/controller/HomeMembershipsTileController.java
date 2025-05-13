@@ -46,7 +46,7 @@ public class HomeMembershipsTileController {
         this.homepageController = homepageController;
     }
 
-    public void setVolGroup(VolunteerGroup volunteerGroup) {
+    public void setVolGroup(VolunteerGroup volunteerGroup, Volunteer currentUser) {
         try {
             if (volunteerGroup == null) {
                 System.err.println("VolunteerGroup is null in setVolGroup()");
@@ -83,16 +83,16 @@ public class HomeMembershipsTileController {
             try {
                 if (volunteerDAO.isVolunteerLeader(currentUser.getVolunteer_id(), currentGroup.getGroup_id())){
                     memberGroupLabel.setText("Leader");
+                    System.out.println("Set as a leader");
                 }
-
-                if (memberGroupLabel != null) {
+                else if (memberGroupLabel != null) {
                     memberGroupLabel.setText("Member"); // Default
                     System.out.println("Set member type to: Member");
                 } else {
-                    System.err.println("memberTypeLabel is NULL");
+                    System.err.println("memberGroupLabel is NULL");
                 }
             } catch (Exception e) {
-                System.err.println("memberTypeLabel: " + e.getMessage());
+                System.err.println("memberGroupLabel: " + e.getMessage());
             }
 
         } catch (Exception e) {
