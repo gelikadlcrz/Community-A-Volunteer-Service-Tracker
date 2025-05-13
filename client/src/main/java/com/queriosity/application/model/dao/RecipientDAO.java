@@ -6,7 +6,7 @@ public interface RecipientDAO {
 
     Recipient getRecipient(String contact);
 
-    Recipient addRecipient(Recipient recipient);
+    void addRecipient(Recipient recipient, String serviceID);
 
 
 }

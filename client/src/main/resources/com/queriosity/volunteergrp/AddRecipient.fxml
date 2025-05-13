@@ -5,7 +5,7 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
 
-<AnchorPane fx:id="rootPane" prefHeight="470.0" prefWidth="483.0" style="-fx-border-radius: 20; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolunteerGroupEdit.AddRecipientController">
+<AnchorPane fx:id="rootPane" prefHeight="470.0" prefWidth="483.0" style="-fx-border-radius: 20; -fx-background-color: transparent;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1">
    <children>
       <VBox alignment="TOP_CENTER" prefHeight="471.0" prefWidth="483.0" style="-fx-background-color: FCF8F8; -fx-background-radius: 30;">
          <children>
@@ -45,7 +45,7 @@
                         <Insets top="10.0" />
                      </VBox.margin>
                   </Text>
-                  <ChoiceBox fx:id="typeChoiceBox" onMouseClicked="#loadTypes" prefHeight="32.0" prefWidth="432.0" />
+                  <ChoiceBox fx:id="typeChoiceBox"  prefHeight="32.0" prefWidth="432.0" />
                   <Text fill="#767373" layoutX="10.0" layoutY="120.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Location:" wrappingWidth="456.24378967285156">
                      <font>
                         <Font name="System Bold" size="15.0" />
@@ -87,9 +87,9 @@
                   </TextField>
                   <HBox prefHeight="54.0" prefWidth="430.0">
                      <children>
-                        <Button fx:id="confirmButton" mnemonicParsing="false" onAction="#confirm" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #4fa873;" text="Confrim" textFill="#efecec" />
+                        <Button fx:id="confirmButton" mnemonicParsing="false" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #4fa873;" text="Confrim" textFill="#efecec" />
                         <Pane prefHeight="97.0" prefWidth="173.0" />
-                        <Button fx:id="cancelButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#cancel" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #a84f5c;" text="Cancel" textFill="#fcfafa" />
+                        <Button fx:id="cancelButton" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" prefHeight="26.0" prefWidth="335.0" style="-fx-background-color: #a84f5c;" text="Cancel" textFill="#fcfafa" />
                      </children>
                      <VBox.margin>
                         <Insets top="30.0" />

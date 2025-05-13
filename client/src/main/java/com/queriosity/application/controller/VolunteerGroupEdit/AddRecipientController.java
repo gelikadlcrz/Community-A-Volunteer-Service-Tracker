@@ -3,20 +3,25 @@ package com.queriosity.application.controller.VolunteerGroupEdit;
 import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.Recipient;
 import com.queriosity.application.model.ServiceType;
+import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.RecipientDAOImpl;
+import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import javafx.application.Platform;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceBox;
-import javafx.scene.control.TextField;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.AnchorPane;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.sql.DriverManager;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 public class AddRecipientController {
 
@@ -28,12 +33,21 @@ public class AddRecipientController {
     @FXML public ChoiceBox<String> typeChoiceBox;
     @FXML public Button cancelButton;
     @FXML public Button confirmButton;
+    @FXML public AnchorPane rootPane;
 
     private RecipientDAOImpl recipDAO;
+    private ServicesDAO servicesDAO;
 
-    private EditServiceController esc;
+    private String serviceID;
 
-    public void confirm(MouseEvent event) {
+    public AddRecipientController() {}
+
+    public AddRecipientController(String serviceID) {
+        System.out.println(serviceID);
+        this.serviceID = serviceID;
+    }
+
+    public void confirm() {
 
         String recName = nameTextField.getText(),
         location = locationField.getText(),
@@ -43,16 +57,17 @@ public class AddRecipientController {
         id = "r" + recipDAO.countRecipients();
         Recipient recipient = new Recipient(id, recName, location, cnum, type, email);
 
-        if (hasEmptyFields()) {
+        if (!hasEmptyFields()) {
 
             /*Add recipient to the database*/
-            recipDAO.addRecipient(recipient);
+            recipDAO.addRecipient(recipient, serviceID);
             System.out.println(recipient.getRecipientName() + " added");
         } else {
 
             Alert alert = new Alert(Alert.AlertType.WARNING);
             alert.setContentText("Please fill up all the text fields");
             alert.show();
+            return;
         }
 
         // Close the window
@@ -61,16 +76,33 @@ public class AddRecipientController {
 
     }
 
-    public void cancel(MouseEvent event) {
+    public void cancel() {
 
-        // Close the window
-        Stage stage = (Stage) cancelButton.getScene().getWindow();
-        stage.close();
+        /* copied from AddNewService */
+        Platform.runLater(() -> {
+            // Show confirmation popup
+            Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
+            alert.setTitle("Save New Recipient");
+            alert.setHeaderText("Do you want to discard?");
+
+            // Add custom buttons
+            ButtonType saveButton = new ButtonType("Confirm");
+            ButtonType cancelButton = new ButtonType("Cancel", ButtonBar.ButtonData.CANCEL_CLOSE);
+            alert.getButtonTypes().setAll(saveButton, cancelButton);
+
+            // Handle user response
+            Optional<ButtonType> result = alert.showAndWait();
+            if (result.isPresent() && result.get() == saveButton) {
+                Stage stage = (Stage) rootPane.getScene().getWindow();
+                stage.close();
+            }
+        });
     }
 
-    public void initialize() {
+    public void initialize() throws SQLException {
 
         recipDAO = new RecipientDAOImpl(DataBaseConnectionController.getConnection());
+        servicesDAO = new ServicesDAOImpl(DataBaseConnectionController.getConnection());
 
         /*-----------CHOICE BOX-----------*/
         List<String> recipientTypes = new ArrayList<>();
@@ -81,10 +113,17 @@ public class AddRecipientController {
         typeChoiceBox.setItems(list);
         /*--------------------------------*/
 
-        //get serviceHeader from EditService
+        /*get serviceHeader from EditService*/
+        serviceTitleLabel.setText(serviceTitleLabel.getText() + " " + servicesDAO.getServiceName(serviceID));
+
+
+        /*On Action Buttons*/
+        confirmButton.setOnAction(event -> confirm());
+        cancelButton.setOnAction(event -> cancel());
     }
 
     private boolean hasEmptyFields() {
+
         return nameTextField.getText() == null ||
                 nameTextField.getText().isEmpty()||
                 locationField.getText() == null ||
