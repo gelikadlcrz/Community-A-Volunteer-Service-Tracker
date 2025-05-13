@@ -74,17 +74,10 @@ public class EditServiceController {
         viewAllParticipantsButton.setOnAction(this::toParticipantsView);
         viewAllRecipientsButton.setOnAction(this::toRecipientsView);
         addRecipientButton.setOnAction(this::toAddRecipient);
-
+        participantsTilePane.setVgap(5);
+        recipientsTilePane.setVgap(5);
         connection = DataBaseConnectionController.getConnection();
         servicesDAO = new ServicesDAOImpl(connection);
-
-//        if (service == null) {
-//            showMessageDialog("Data Error", "Service data is not provided.",
-//                    "Going back to the previous view.");
-//            loadPreviousView();
-//        } else {
-//            loadServiceDataFromList();
-//        }
     }
 
     public void loadServiceDataFromList() {
@@ -144,10 +137,9 @@ public class EditServiceController {
                     }
                     participantsTilePane.getChildren().add(participantTile);
 
-                } catch (IOException e) {
-                    e.printStackTrace();
-                    Label errorLabel = new Label("Error loading participant tile");
-                    participantsTilePane.getChildren().add(errorLabel);
+                } catch (IOException ioe) {
+                    showErrorDialog("Loading Error", "Error loading participant tile.",
+                            "Unable to load tile: " + ioe.getMessage() + ". Please try again later.");
                 }
             }
         }
