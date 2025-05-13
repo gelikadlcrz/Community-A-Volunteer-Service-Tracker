@@ -179,6 +179,8 @@ public class AddServiceController {
                 Stage stage = (Stage) rootPane.getScene().getWindow();
                 stage.close();
 
+                refreshEditPage();
+
             }
 
         });

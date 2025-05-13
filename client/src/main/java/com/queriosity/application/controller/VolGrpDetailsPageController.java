@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.controller.VolunteerGroupEdit.EditVolunteerGroupController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
@@ -22,6 +23,7 @@ import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.stage.Stage;
 
@@ -59,6 +61,8 @@ public class VolGrpDetailsPageController {
     private Volunteer currentUser;
     private VolunteerGroup currentVolunteerGroup;
     private HomepageController homepageController;
+
+
 
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
@@ -278,14 +282,28 @@ public class VolGrpDetailsPageController {
 
     @FXML
     public void toEditPage(ActionEvent event) throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
-        Parent root = loader.load();
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
+            Parent editVolGrpServices = null;
+            try {
+                editVolGrpServices = loader.load();
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+            EditVolunteerGroupController prevController = loader.getController();
+            prevController.setHomepageController(homepageController);
+            prevController.setVolunteerGroup(currentVolunteerGroup);
+            prevController.switchToServices(new ActionEvent());
 
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Edit Volunteer Group");
-        stage.show();
-    }
+            HBox parentHBox = homepageController.gethBoxMainRight();
+
+            if (parentHBox != null) {
+                parentHBox.getChildren().clear();
+                parentHBox.getChildren().setAll(editVolGrpServices);
+            } else {
+                System.out.println();
+            }
+        }
+
 
 
     private boolean isCurrentUserLeader() {

@@ -284,7 +284,7 @@ public class EditVolunteerGroupController {
     }
 
     @FXML
-    void switchToServices(ActionEvent event) {
+    public void switchToServices(ActionEvent event) {
         loadData();
         servicesButton.setStyle("-fx-background-color: #c5c7c9 ; -fx-text-fill:#636060;" +
                 " -fx-background-radius: 10; -fx-font-weight: bold;");
@@ -347,7 +347,7 @@ public class EditVolunteerGroupController {
 
         detailsPageController.setCurrentVolunteerGroup(volunteerGroup);
         detailsPageController.setCurrentUser(homepageController.getCurrentUser());
-        detailsPageController.setHomePageController(homepageController);
+        detailsPageController.setHomepageController(homepageController);
         detailsPageController.loadGroupDetails();
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
