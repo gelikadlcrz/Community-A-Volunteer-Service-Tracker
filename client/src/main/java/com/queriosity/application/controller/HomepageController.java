@@ -144,7 +144,7 @@ public class HomepageController {
                 return;
             }
 
-            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id());
+            List<VolunteerGroup> groups = volunteerDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id());
             System.out.println("Found " + groups.size() + " groups");
 
             if (groups.isEmpty()) {

@@ -253,6 +253,42 @@ public class VolunteerDAOImpl implements VolunteerDAO {
 
         return volunteers;
     }
+    public List<VolunteerGroup> getVolunteerGroupJoined(String volId) {
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader FROM volunteer_groups NATURAL JOIN membership WHERE volunteer_id = ?";
+
+        try {
+            PreparedStatement stmt = con.prepareStatement(query);
+            stmt.setString(1, volId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String groupId = rs.getString("volunteergrp_id");
+
+                // Get group leader details using your existing method
+                String leaderId = getGroupLeaderId(groupId);
+                Volunteer groupLeader = new Volunteer();
+                groupLeader.setVolunteer_id(leaderId);
+
+                // Create the VolunteerGroup with all fields
+                VolunteerGroup group = new VolunteerGroup(
+                        groupId,
+                        rs.getString("volunteergrp_name"),
+                        groupLeader,
+                        rs.getString("servicetype_id"),
+                        rs.getBytes("grpprofileimg"),
+                        rs.getBytes("grpheader")
+                );
+
+                groups.add(group);
+                System.out.println("Fetched group: " + group.getGroupName() +
+                        " with leader: " + leaderId);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
+    }
     public String getGroupLeaderId(String groupId) throws SQLException {
         String sql = "SELECT group_lead FROM volunteer_groups WHERE volunteergrp_id = ?";
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
