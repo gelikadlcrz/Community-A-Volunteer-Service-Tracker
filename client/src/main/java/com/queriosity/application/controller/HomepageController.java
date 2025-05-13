@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.controller.VolunteerGroupTab.VolunteerGroupLandingPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
@@ -13,6 +14,7 @@ import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.ScrollBar;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.layout.Border;
@@ -36,6 +38,8 @@ public class HomepageController {
     @FXML private TilePane tilePaneMembershipsHome;
     @FXML private ScrollPane scrollPane;
     @FXML private TilePane yourGroupsTilePane;
+    @FXML private Label memberTypeLabel;
+    @FXML private Label volNameLabel;
 
     private VolunteerGroupDAO volunteerGroupDAO;
     private VolunteerDAOImpl volunteerDAO;
@@ -94,6 +98,14 @@ public class HomepageController {
         scrollPane.setBorder(Border.EMPTY);
     }
 
+    public void setLabels(){
+        volNameLabel.setText(currentUser.getFirstName() + " " + currentUser.getLastName());
+        if(!volunteerDAO.getAllGroupsLedBy(currentUser.getVolunteer_id()).isEmpty()){
+            memberTypeLabel.setText("Leader");
+        }
+
+    }
+
     public void onbtnActiveServiceClick() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/activeservices-page.fxml"));
         Parent content = null;
@@ -116,6 +128,8 @@ public class HomepageController {
     public void onbtnVolGroupClick() throws IOException {
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/landingpage/VolunteerGroupLandingPage.fxml"));
         Parent content = loader.load();
+        VolunteerGroupLandingPageController controller = loader.getController();
+        controller.setHomepageController(this);
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
@@ -150,6 +164,7 @@ public class HomepageController {
         controller.setCurrentUser(currentUser);
         controller.setCurrentVolunteerGroup(volunteerGroup);
         controller.setHomepageController(this);
+
 
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);

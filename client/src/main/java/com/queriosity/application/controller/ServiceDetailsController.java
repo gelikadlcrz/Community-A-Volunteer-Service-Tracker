@@ -2,8 +2,11 @@ package com.queriosity.application.controller;
 
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.Volunteer;
+import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
+import com.queriosity.application.model.dao.VolunteerGroupDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -27,11 +30,13 @@ public class ServiceDetailsController {
     @FXML private TilePane participantTilePane;
 
     private ServicesDAO servicesDAO;
+    private VolunteerGroupDAO volunteerGroupDAO;
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
     public void initialize(){
         servicesDAO = new ServicesDAOImpl(connect());
+        volunteerGroupDAO = new VolunteerGroupDAOImpl(connect());
     }
     public void setServiceDetails(Service service) {
         servicenameLabel.setText(service.getServiceName());
@@ -40,7 +45,8 @@ public class ServiceDetailsController {
         statusLabel.setText(service.getService_status());
         dateStartLabel.setText(service.getStartDate().toString());
         dateEndedLabel.setText(service.getEndDate().toString());
-
+        VolunteerGroup volGroup = volunteerGroupDAO.getVolunteerGroup(service.getGroup_id());
+        groupNameLabel.setText(volGroup.getGroupName());
         loadParticipantTiles(service.getService_id());
     }
 

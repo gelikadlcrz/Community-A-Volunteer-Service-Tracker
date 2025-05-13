@@ -107,6 +107,7 @@ public class EditVolunteerGroupMembersController {
                     EditVolunteerGroupMembersItemController itemController = fxmlLoader.getController();
                     itemController.setVolunteer(volunteer);
                     itemController.setVolunteerGroup(volunteerGroup);
+                    itemController.setHomepageController(homepageController);
                     itemController.initialize();
                     // Call update UI method if needed
                     grid.add(anchorPane, column, row++);

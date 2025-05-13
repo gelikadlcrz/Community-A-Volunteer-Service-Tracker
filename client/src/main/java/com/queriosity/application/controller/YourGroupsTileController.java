@@ -43,13 +43,8 @@ public class YourGroupsTileController {
 
     public void onbtnViewDetailsClick() {
         try {
-            try {
-                // Instead of opening a new window, use the HomepageController to switch the view
-                homepageController.toVolGrpDetailsPage(currentGroup);
-            } catch (Exception e) {
-                System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
-                e.printStackTrace();
-            }
+            // Instead of opening a new window, use the HomepageController to switch the view
+            homepageController.toVolGrpDetailsPage(currentGroup);
         } catch (Exception e) {
             System.err.println("Error in onbtnViewDetailsClick: " + e.getMessage());
             e.printStackTrace();

@@ -274,8 +274,8 @@ public class EditVolunteerGroupController {
         try {
             childRoot = loader.load();
             EditVolunteerGroupMembersController membersController = loader.getController();
-            membersController.setVolunteerGroup(volunteerGroup);
             membersController.setHomepageController(homepageController);
+            membersController.setVolunteerGroup(volunteerGroup);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -284,7 +284,7 @@ public class EditVolunteerGroupController {
     }
 
     @FXML
-    void switchToServices(ActionEvent event) {
+    public void switchToServices(ActionEvent event) {
         loadData();
         servicesButton.setStyle("-fx-background-color: #c5c7c9 ; -fx-text-fill:#636060;" +
                 " -fx-background-radius: 10; -fx-font-weight: bold;");

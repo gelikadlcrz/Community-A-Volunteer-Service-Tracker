@@ -29,8 +29,31 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
 
     @Override
     public VolunteerGroup getVolunteerGroup(String volunteerGrpID) {
-        return null;
+        VolunteerGroup group = null;
+        String query = "SELECT * FROM volunteer_groups WHERE volunteergrp_id = ?";
+
+        try {
+             PreparedStatement stmt = connection.prepareStatement(query);
+
+            stmt.setString(1, volunteerGrpID);
+            ResultSet rs = stmt.executeQuery();
+
+            if (rs.next()) {
+                String groupId = rs.getString("volunteergrp_id");
+                String groupName = rs.getString("volunteergrp_name");
+                String groupService = rs.getString("servicetype_id");
+                byte[] grpProfileImg = rs.getBytes("grpprofileimg");
+                byte[] grpHeader = rs.getBytes("grpheader");
+                Volunteer groupLeader = volunteerDAO.getVolunteerById(rs.getString("group_lead"));
+                group = new VolunteerGroup(groupId, groupName, groupLeader, groupService, grpProfileImg, grpHeader);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+
+        return group;
     }
+
 
     @Override
     public List<VolunteerGroup> getAllVolunteerGroups() {
