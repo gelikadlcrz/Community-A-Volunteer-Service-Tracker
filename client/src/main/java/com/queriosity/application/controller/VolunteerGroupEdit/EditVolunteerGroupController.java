@@ -1,6 +1,7 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
 import com.queriosity.application.controller.HomepageController;
+import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
@@ -12,6 +13,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.paint.ImagePattern;
 import javafx.scene.text.Text;
 import javafx.stage.FileChooser;
@@ -203,6 +205,7 @@ public class EditVolunteerGroupController {
                //save changes and load to prev page
                 updateVolunteerGroupFromUI();
                 volunteerGroupDAO.updateVolunteerGroup(volunteerGroup);
+                toGroupDetails();
             }
         });
 
@@ -251,7 +254,7 @@ public class EditVolunteerGroupController {
             // Handle button click
             Optional<ButtonType> result = alert.showAndWait();
             if (result.isPresent() && result.get() == acceptButton) {
-                //save changes and load to prev page
+                toGroupDetails();
             }
         });
 
@@ -272,6 +275,7 @@ public class EditVolunteerGroupController {
             childRoot = loader.load();
             EditVolunteerGroupMembersController membersController = loader.getController();
             membersController.setVolunteerGroup(volunteerGroup);
+            membersController.setHomepageController(homepageController);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -326,6 +330,27 @@ public class EditVolunteerGroupController {
             throw new RuntimeException(e);
         }
 
+    }
+
+    public void toGroupDetails(){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent content = null;
+        try {
+            content = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        VolGrpDetailsPageController detailsPageController = loader.getController();
+        HBox hBoxMainRight = homepageController.gethBoxMainRight();
+
+        detailsPageController.setCurrentVolunteerGroup(volunteerGroup);
+        detailsPageController.setCurrentUser(homepageController.getCurrentUser());
+//        detailsPageController.setHomePageController(homepageController);
+        detailsPageController.loadGroupDetails();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
     }
 
 

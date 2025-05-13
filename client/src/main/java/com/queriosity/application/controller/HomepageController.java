@@ -49,6 +49,9 @@ public class HomepageController {
         this.currentUser = currentUser;
     }
 
+    public Volunteer getCurrentUser() {
+        return currentUser;
+    }
 
     private List<Node> homeContent;
     @FXML public void initialize() throws IOException {
