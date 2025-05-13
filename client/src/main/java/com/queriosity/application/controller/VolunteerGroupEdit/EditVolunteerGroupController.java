@@ -274,8 +274,8 @@ public class EditVolunteerGroupController {
         try {
             childRoot = loader.load();
             EditVolunteerGroupMembersController membersController = loader.getController();
-            membersController.setVolunteerGroup(volunteerGroup);
             membersController.setHomepageController(homepageController);
+            membersController.setVolunteerGroup(volunteerGroup);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

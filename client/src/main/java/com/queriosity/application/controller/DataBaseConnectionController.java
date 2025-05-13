@@ -108,12 +108,12 @@ public class DataBaseConnectionController {
             showErrorDialog("Error", "Cannot display Volunteer Sign Up Screen. Please try again later. Error: " + ioe.getMessage());
         }
 //        for testing
-        try {
-//            toCreateVolGroup();
-            toVolGrpDetailsPage();
-        } catch (IOException e) {
-            throw new RuntimeException(e);
-        }
+//        try {
+////            toCreateVolGroup();
+//            toVolGrpDetailsPage();
+//        } catch (IOException e) {
+//            throw new RuntimeException(e);
+//        }
     }
 
     protected static void showErrorDialog(String title, String message) {

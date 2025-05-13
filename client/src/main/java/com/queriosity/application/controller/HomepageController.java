@@ -151,6 +151,7 @@ public class HomepageController {
         controller.setCurrentVolunteerGroup(volunteerGroup);
         controller.setHomepageController(this);
 
+
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);
     }
