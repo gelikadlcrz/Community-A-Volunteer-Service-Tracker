@@ -102,6 +102,15 @@ public class HomepageController {
             }
         });
         scrollPane.setBorder(Border.EMPTY);
+        if(currentUser != null){
+            loadTiles();
+            loadYourGroupTiles();
+            try {
+                setLabels();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
     }
 
     public void setLabels() throws SQLException {
@@ -122,6 +131,15 @@ public class HomepageController {
     }
 
     public void onbtnActiveServiceClick() throws IOException {
+        if(currentUser != null){
+            loadTiles();
+            loadYourGroupTiles();
+            try {
+                setLabels();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/activeservices-page.fxml"));
         Parent content = null;
         try {
@@ -137,6 +155,15 @@ public class HomepageController {
     }
 
     public void onbtnHomePageClick() throws IOException {
+        if(currentUser != null){
+            loadTiles();
+            loadYourGroupTiles();
+            try {
+                setLabels();
+            } catch (SQLException e) {
+                throw new RuntimeException(e);
+            }
+        }
         hBoxMainRight.getChildren().setAll(homeContent);
     }
 
@@ -155,6 +182,7 @@ public class HomepageController {
 
         UserProfilePageController controller = loader.getController();
         controller.setVolunteerId(volunteerId);
+        controller.setHomepageController(this);
 
         hBoxMainRight.getChildren().clear();
         hBoxMainRight.getChildren().add(content);

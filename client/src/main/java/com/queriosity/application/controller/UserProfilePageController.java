@@ -46,6 +46,10 @@ public class UserProfilePageController implements Initializable {
     private Connection con = DataBaseConnectionController.getConnection();
     private VolunteerDAOImpl volunteerDAO = new VolunteerDAOImpl(DataBaseConnectionController.getConnection());
 
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
+
     public void setVolunteerId(String volunteerId) {
         this.volunteerId = volunteerId;
         if (volunteerDAO != null) {
