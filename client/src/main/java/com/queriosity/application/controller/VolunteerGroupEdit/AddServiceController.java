@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Service;
 import com.queriosity.application.model.ServiceType;
 import com.queriosity.application.model.VolunteerGroup;
@@ -9,17 +10,23 @@ import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.text.Text;
 import javafx.stage.Stage;
 
+import java.io.IOException;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+
+import static javax.swing.JOptionPane.showMessageDialog;
 
 public class AddServiceController {
 
@@ -47,10 +54,22 @@ public class AddServiceController {
     @FXML
     private AnchorPane rootPane;
 
+    private EditVolunteerGroupController editGroupController;
+
     ServicesDAOImpl servicesDAO = new ServicesDAOImpl();
 
-
     VolunteerGroup volunteerGroup;
+
+    HomepageController homepageController;
+
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
+
+    public void setEditGroupController(EditVolunteerGroupController editGroupController) {
+        this.editGroupController = editGroupController;
+    }
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
@@ -162,9 +181,30 @@ public class AddServiceController {
 
             }
 
-
-
         });
+    }
+
+    public void refreshEditPage(){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editVolunteerGroup.fxml"));
+        Parent editVolGrpServices = null;
+        try {
+            editVolGrpServices = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+        EditVolunteerGroupController prevController = loader.getController();
+        prevController.setHomepageController(homepageController);
+        prevController.setVolunteerGroup(volunteerGroup);
+        prevController.switchToServices(new ActionEvent());
+
+        HBox parentHBox = homepageController.gethBoxMainRight();
+
+        if (parentHBox != null) {
+            parentHBox.getChildren().clear();
+            parentHBox.getChildren().setAll(editVolGrpServices);
+        } else {
+            System.out.println();
+        }
     }
 }
 

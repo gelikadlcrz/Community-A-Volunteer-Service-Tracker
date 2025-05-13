@@ -1,18 +1,25 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
+import com.queriosity.application.controller.VolGrpDetailsPageController;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.MembershipDAOImpl;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.Label;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.AnchorPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.shape.Circle;
 
 import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.sql.SQLException;
 
 public class EditVolunteerGroupMembersItemController {
 
@@ -34,6 +41,8 @@ public class EditVolunteerGroupMembersItemController {
     @FXML
     private AnchorPane tileRoot;
 
+    private HomepageController homepageController;
+
     MembershipDAOImpl membershipDAO = new MembershipDAOImpl();
 
     private Volunteer volunteer;
@@ -45,6 +54,10 @@ public class EditVolunteerGroupMembersItemController {
     }
 
     public EditVolunteerGroupMembersItemController() {
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
     }
 
     public void initialize() {
@@ -97,7 +110,15 @@ public class EditVolunteerGroupMembersItemController {
     }
 
     private void handleSetLeader() {
+        try {
+            membershipDAO.setNewLeader(volunteerGroup.getGroup_id(), volunteer.getVolunteer_id());
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
         System.out.println("Setting volunteer as leader: " + volunteer.getVolunteer_id());
+        toGroupDetails();
+
+
     }
 
     public void setVolunteer(Volunteer volunteer) {
@@ -106,5 +127,25 @@ public class EditVolunteerGroupMembersItemController {
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
+    }
+
+    public void toGroupDetails(){
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/editService.fxml"));
+        Parent content = null;
+        try {
+            content = loader.load();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+
+        VolGrpDetailsPageController detailsPageController = loader.getController();
+        HBox hBoxMainRight = homepageController.gethBoxMainRight();
+
+        detailsPageController.setCurrentVolunteerGroup(volunteerGroup);
+        detailsPageController.setCurrentUser(homepageController.getCurrentUser());
+        detailsPageController.setHomePageController(homepageController);
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
     }
 }

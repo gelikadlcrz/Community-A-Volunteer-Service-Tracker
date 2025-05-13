@@ -1,5 +1,6 @@
 package com.queriosity.application.controller.VolunteerGroupEdit;
 
+import com.queriosity.application.controller.HomepageController;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
@@ -31,6 +32,8 @@ public class EditVolunteerGroupMembersController {
 
     ArrayList<Volunteer> volunteers;
 
+    private HomepageController homepageController;
+
     VolunteerDAOImpl volunteerDAO = new VolunteerDAOImpl();
 
     public EditVolunteerGroupMembersController() {
@@ -39,6 +42,10 @@ public class EditVolunteerGroupMembersController {
     public EditVolunteerGroupMembersController(VolunteerGroup volunteerGroup) {
         this.volunteerGroup = volunteerGroup;
         loadMembers();
+    }
+
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
     }
 
     public void setVolunteerGroup(VolunteerGroup volunteerGroup) {
@@ -63,6 +70,7 @@ public class EditVolunteerGroupMembersController {
                 EditVolunteerGroupMembersItemController itemController = fxmlLoader.getController();
                 itemController.setVolunteer(volunteer);
                 itemController.setVolunteerGroup(volunteerGroup);
+                itemController.setHomepageController(homepageController);
                 itemController.initialize(); // if you're manually setting the controller, call this
 
                 grid.add(anchorPane, column, row++);
