@@ -39,6 +39,10 @@ public class VolunteerGroupTileController {
     private VolunteerGroup volunteerGroup;
 
     public void initialize(){
+
+    }
+
+    public void loadDetailsButton(){
         VolunteerGroupDetailsButton.setOnAction(actionEvent -> {
             try {
                 // Instead of opening a new window, use the HomepageController to switch the view
@@ -48,14 +52,13 @@ public class VolunteerGroupTileController {
                 e.printStackTrace();
             }
         });
-
     }
 
     private Connection connect() {
         return DataBaseConnectionController.getConnection();
     }
     public void setHomepageController(HomepageController homepageController){
-        this.homepageController = this.homepageController;
+        this.homepageController = homepageController;
     }
     public void setVolunteerGroup(VolunteerGroup volunteerGroup){
         this.volunteerGroup = volunteerGroup;
@@ -76,7 +79,9 @@ public class VolunteerGroupTileController {
 
 
         groupNameTextD.setText(groupName);
-        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id() + " Total Members") + " Total Members");
+        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id()) + " Total Members");
+        System.out.println(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id()));
+        System.out.println(volunteerGroupService.getTotalActiveMembers(volunteerGroup.getGroup_id()));
 
     }
 
@@ -84,6 +89,7 @@ public class VolunteerGroupTileController {
     void toDetailsPage(ActionEvent event) {
         try {
             homepageController.toVolGrpDetailsPage(volunteerGroup);
+            System.out.println(volunteerGroup.getGroupName());
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

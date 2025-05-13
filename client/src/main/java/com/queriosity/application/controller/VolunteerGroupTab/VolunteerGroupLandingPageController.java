@@ -45,13 +45,14 @@ public class VolunteerGroupLandingPageController {
             return;
         }
         volGroupDAO = new VolunteerGroupDAOImpl(conn);
-        loadTilesDiscover();
+//        loadTilesDiscover();
         searchButton.setOnAction(actionEvent -> {
             onSearchClicked();
         });
     }
     public void setHomepageController(HomepageController homepageController){
         this.homepageController = homepageController;
+        loadTilesDiscover();
     }
 
     private void loadTilesDiscover() {
@@ -78,7 +79,9 @@ public class VolunteerGroupLandingPageController {
                     Parent tile = loader.load();
                     VolunteerGroupTileController controller = loader.getController();
                     controller.setGroup(volunteerGroup);
+                    controller.setVolunteerGroup(volunteerGroup);
                     controller.setHomepageController(homepageController);
+                    controller.loadDetailsButton();
                     discoverServicesTilePane.getChildren().add(tile);
 
                 } catch (IOException e) {
@@ -118,6 +121,9 @@ public class VolunteerGroupLandingPageController {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrp/landingpage/VolunteerGroupTile.fxml"));
                     Parent tile = loader.load();
                     VolunteerGroupTileController controller = loader.getController();
+                    controller.setVolunteerGroup(group);
+                    controller.setHomepageController(homepageController);
+                    controller.loadDetailsButton();
                     controller.setGroup(group);
                     discoverServicesTilePane.getChildren().add(tile);
                 }

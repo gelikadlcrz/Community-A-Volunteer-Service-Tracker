@@ -3,6 +3,7 @@ package com.queriosity.application.controller;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.impl.VolunteerDAOImpl;
+import com.queriosity.application.model.dao.impl.VolunteerGroupDAOImpl;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -12,6 +13,7 @@ import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.sql.Connection;
 
 public class HomeMembershipsTileController {
 
@@ -21,9 +23,13 @@ public class HomeMembershipsTileController {
     @FXML private Button viewDetailsButton;
 
     private VolunteerGroup currentGroup;
+    private Connection connect() {
+        return DataBaseConnectionController.getConnection();
+    }
     private Volunteer currentUser;
     private HomepageController homepageController;
-    private VolunteerDAOImpl volunteerDAO;
+    private VolunteerDAOImpl volunteerDAO = new VolunteerDAOImpl(connect());
+    private VolunteerGroupDAOImpl volunteerGroupDAO = new VolunteerGroupDAOImpl(connect());
 
     @FXML
     public void initialize() {
@@ -62,12 +68,14 @@ public class HomeMembershipsTileController {
             }
 
             try {
+                String type = volunteerGroupDAO.getServiceType(volunteerGroup.getGroupService());
                 if (serviceTypeLabel != null) {
-                    serviceTypeLabel.setText(volunteerGroup.getGroupService());
+                    serviceTypeLabel.setText(type);
                     System.out.println("Set service type to: " + volunteerGroup.getGroupService());
                 } else {
                     System.err.println("serviceTypeLabel is NULL");
                 }
+
             } catch (Exception e) {
                 System.err.println("Error setting serviceTypeLabel: " + e.getMessage());
             }
