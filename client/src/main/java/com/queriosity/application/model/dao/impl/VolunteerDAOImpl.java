@@ -315,6 +315,28 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             }
         }
     }
+    @Override
+    public byte[] getProfileImage(String volunteerId) throws SQLException {
+        String sql = "SELECT profileimg FROM volunteers WHERE volunteer_id = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, volunteerId);
+            ResultSet rs = stmt.executeQuery();
+            if (rs.next()) {
+                return rs.getBytes("profileimg");
+            }
+        }
+        return null;
+    }
+    @Override
+    public boolean updateProfileImage(String volunteerId, byte[] imageBytes) throws SQLException {
+        String sql = "UPDATE volunteers SET profileimg = ? WHERE volunteer_id = ?";
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setBytes(1, imageBytes);
+            stmt.setString(2, volunteerId);
+            return stmt.executeUpdate() > 0;
+        }
+    }
+
 
     public List<Volunteer> getVolunteersByGroupId(String groupId) {
         List<Volunteer> volunteers = new ArrayList<>();

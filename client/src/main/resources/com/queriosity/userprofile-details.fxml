@@ -26,9 +26,9 @@
                             </VBox>
                             <Pane prefHeight="96.0" prefWidth="681.0" style="-fx-background-color: 87946B;">
                                 <children>
-                                    <StackPane layoutX="34.0" layoutY="-60.0" prefHeight="114.0" prefWidth="111.0" style="-fx-background-radius: 80; -fx-border-radius: 80; -fx-border-color: fbfbfb; -fx-border-width: 1; -fx-background-color: fbfbfb;">
+                                    <StackPane layoutX="23.0" layoutY="-57.0" prefHeight="101.0" prefWidth="89.0" style="-fx-background-radius: 80; -fx-border-radius: 80; -fx-border-color: fbfbfb; -fx-border-width: 1; -fx-background-color: fbfbfb;">
                                         <children>
-                                            <ImageView fitHeight="141.0" fitWidth="153.0" pickOnBounds="true" preserveRatio="true">
+                                            <ImageView fx:id="profileImageView" fitHeight="117.0" fitWidth="118.0" pickOnBounds="true" preserveRatio="true">
                                                 <image>
                                                     <Image url="@images/profileSample.png" />
                                                 </image>
@@ -51,7 +51,7 @@
                                         </font>
                                     </Label>
                                     <Line endX="557.0" layoutX="124.0" layoutY="145.0" startX="-124.0" stroke="#0000004e" />
-                                    <Button layoutX="145.0" layoutY="42.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="25.0" style="-fx-background-radius: 50; -fx-border-radius: 50; -fx-background-color: #5F886E;" text="+" textFill="WHITE" />
+                                    <Button fx:id="editImageButton" onAction="#handleEditImage" layoutX="130.0" layoutY="28.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="25.0" style="-fx-background-radius: 50; -fx-border-radius: 50; -fx-background-color: #5F886E;" text="+" textFill="WHITE" />
                                 </children>
                             </Pane>
                             <Pane prefHeight="249.0" prefWidth="679.0">
