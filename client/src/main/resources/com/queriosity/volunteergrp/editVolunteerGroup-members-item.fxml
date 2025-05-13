@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.effect.ColorAdjust?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane fx:id="tileRoot" prefHeight="75.0" prefWidth="694.0" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.VolunteerGroupEdit.EditVolunteerGroupMembersItemController">
+   <children>
+      <VBox alignment="CENTER" layoutX="20.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="75.0" prefWidth="662.0" style="-fx-background-color: transparent;">
+         <children>
+            <Pane prefHeight="67.0" prefWidth="674.0" style="-fx-background-color: D8D8D8; -fx-background-radius: 8;">
+               <children>
+                  <Pane layoutX="14.0" layoutY="12.0" prefHeight="44.0" prefWidth="53.0" style="-fx-background-radius: 50; -fx-border-radius: 50;">
+                     <children>
+                        <ImageView fx:id="profileImageView" fitHeight="44.0" fitWidth="60.0" layoutX="-4.0" layoutY="-3.0" pickOnBounds="true" preserveRatio="true" />
+                     </children>
+                  </Pane>
+                  <Label fx:id="nameLabel" layoutX="76.0" layoutY="15.0" style="-fx-text-fill: #57633C;" text="Name">
+                     <font>
+                        <Font name="Century Gothic Bold" size="20.0" />
+                     </font>
+                  </Label>
+                  <ImageView fitHeight="44.0" fitWidth="74.0" layoutX="614.0" layoutY="14.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../images/dots.png" />
+                     </image>
+                     <effect>
+                        <ColorAdjust brightness="-0.66" contrast="-0.51" />
+                     </effect>
+                  </ImageView>
+                  <ChoiceBox fx:id="choiceBox" layoutX="595.0" layoutY="6.0" prefHeight="61.0" prefWidth="53.0" style="-fx-background-color: transparent;">
+                     <effect>
+                        <ColorAdjust brightness="-1.0" />
+                     </effect></ChoiceBox>
+               </children>
+               <VBox.margin>
+                  <Insets />
+               </VBox.margin>
+            </Pane>
+         </children>
+         <opaqueInsets>
+            <Insets top="10.0" />
+         </opaqueInsets>
+      </VBox>
+   </children>
+</AnchorPane>

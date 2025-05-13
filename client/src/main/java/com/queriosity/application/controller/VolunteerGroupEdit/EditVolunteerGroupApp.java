@@ -50,6 +50,7 @@ public class EditVolunteerGroupApp extends Application {
             EditVolunteerGroupController editVolGrp = loader.getController();
             editVolGrp.setVolunteerGroup(volgrp);
             editVolGrp.setHomepageController(homepageController);
+            editVolGrp.switchToServices(null);
             hBoxMainRight.getChildren().clear();
             hBoxMainRight.getChildren().add(content);
 

@@ -1,5 +1,6 @@
 package com.queriosity.application.controller;
 
+import com.queriosity.application.controller.VolunteerGroupEdit.EditVolunteerGroupApp;
 import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import javafx.fxml.FXML;
@@ -27,7 +28,7 @@ public class DataBaseConnectionController {
 
     //for testing
     private Volunteer currentUser = new Volunteer("v1"); //for testing only, will update once login is implemented
-    private VolunteerGroup createdGroup = new VolunteerGroup("g1");
+    private VolunteerGroup createdGroup = new VolunteerGroup("g4");
     @FXML
     public void initialize() {
         loadDatabaseProperties();
@@ -138,6 +139,15 @@ public class DataBaseConnectionController {
 //
 //    }
     public void toVolGrpDetailsPage() throws IOException{
+
+        EditVolunteerGroupApp prog = new EditVolunteerGroupApp();
+        try {
+            prog.start(new Stage());
+        } catch (Exception e) {
+            throw new RuntimeException(e);
+        }
+
+
         FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
         Parent root = loader.load();
 

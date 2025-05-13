@@ -1,5 +1,6 @@
 package com.queriosity.application.model.dao.impl;
 
+import com.queriosity.application.controller.DataBaseConnectionController;
 import com.queriosity.application.model.dao.MembershipDAO;
 
 import java.sql.Connection;
@@ -11,14 +12,15 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-import static com.queriosity.application.controller.DataBaseConnectionController.getConnection;
-
 public class MembershipDAOImpl implements MembershipDAO {
 
-    private final Connection connection;
+    private Connection connection = DataBaseConnectionController.getConnection();
 
     public MembershipDAOImpl(Connection connection) {
         this.connection = connection;
+    }
+
+    public MembershipDAOImpl() {
     }
 
     /**
@@ -195,6 +197,26 @@ public class MembershipDAOImpl implements MembershipDAO {
 
             System.out.println("[DEBUG] Found " + volunteerIds.size() + " volunteer IDs for group: " + groupId);
             return volunteerIds;
+        }
+    }
+
+
+    public void removeMembership(String volunteerId, String volunteerGroupId) {
+        String sql = "DELETE FROM membership WHERE volunteer_id = ? AND volunteergrp_id = ?";
+        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
+
+            stmt.setString(1, volunteerId);
+            stmt.setString(2, volunteerGroupId);
+
+            int affectedRows = stmt.executeUpdate();
+            if (affectedRows > 0) {
+                System.out.println("Membership removed successfully.");
+            } else {
+                System.out.println("No membership found with the given IDs.");
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
         }
     }
 }

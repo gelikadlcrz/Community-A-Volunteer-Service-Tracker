@@ -49,6 +49,9 @@ public class HomepageController {
         this.currentUser = currentUser;
     }
 
+    public Volunteer getCurrentUser() {
+        return currentUser;
+    }
 
     private List<Node> homeContent;
     @FXML public void initialize() throws IOException {
@@ -130,13 +133,26 @@ public class HomepageController {
 
 
     public void toCreateGroupView() throws IOException {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateServiceType.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/volunteergrplead/CreateVolGrp.fxml"));
         Parent root = loader.load();
+        CreateVolGrpController controller = loader.getController();
+        controller.setHomepageController(this);
 
-        Stage stage = new Stage();
-        stage.setScene(new Scene(root));
-        stage.setTitle("Create Group");
-        stage.show();
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(root);
+    }
+
+    public void toVolGrpDetailsPage(VolunteerGroup volunteerGroup) throws IOException {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/VolGrpDetailsPage.fxml"));
+        Parent content = loader.load();
+
+        VolGrpDetailsPageController controller = loader.getController();
+        controller.setCurrentUser(currentUser);
+        controller.setCurrentVolunteerGroup(volunteerGroup);
+        controller.setHomepageController(this);
+
+        hBoxMainRight.getChildren().clear();
+        hBoxMainRight.getChildren().add(content);
     }
 
     // MEMBERSHIPS
@@ -149,7 +165,7 @@ public class HomepageController {
                 return;
             }
 
-            List<VolunteerGroup> groups = volunteerGroupDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id());
+            List<VolunteerGroup> groups = volunteerDAO.getVolunteerGroupJoined(currentUser.getVolunteer_id());
             System.out.println("Found " + groups.size() + " groups");
 
             if (groups.isEmpty()) {
@@ -198,6 +214,7 @@ public class HomepageController {
 
                     controller.setVolGroup(volunteerGroup);
                     controller.setCurrentUser(currentUser);
+                    controller.setHomepageController(this);
                     tilePaneMembershipsHome.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 
@@ -279,6 +296,7 @@ public class HomepageController {
 
                     controller.setVolGroup(volunteerGroup);
                     controller.setCurrentUser(currentUser);
+                    controller.setHomepageController(this);
                     yourGroupsTilePane.getChildren().add(tile);
                     System.out.println("Successfully loaded tile for: " + volunteerGroup.getGroupName());
 

@@ -58,6 +58,7 @@ public class VolGrpDetailsPageController {
 
     private Volunteer currentUser;
     private VolunteerGroup currentVolunteerGroup;
+    private HomepageController homepageController;
 
     public void initialize(){
         connection = DataBaseConnectionController.getConnection();
@@ -100,7 +101,9 @@ public class VolGrpDetailsPageController {
             loadMembersOfGroup();
         }
     }
-
+    public void setHomepageController(HomepageController homepageController) {
+        this.homepageController = homepageController;
+    }
 
     public void loadGroupDetails() {
         if (currentVolunteerGroup != null) {
@@ -129,7 +132,7 @@ public class VolGrpDetailsPageController {
             if (currentVolunteerGroup.getGrpHeader() != null) {
                 groupCoverRectangle.setVisible(true);
                 groupCoverImg.setVisible(false);
-                groupCoverRectangle.setFill(new ImagePattern(convertByteArrayToImage(currentVolunteerGroup.getGrpHeader())));
+                groupCoverRectangle.setFill(new ImagePattern(convertbyteArrayToCoverImage(currentVolunteerGroup.getGrpHeader())));
             } else {
                 // Set a default image if no cover image exists
                 groupCoverImg.setImage(new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png")));
@@ -203,11 +206,32 @@ public class VolGrpDetailsPageController {
     }
     private Image convertByteArrayToImage(byte[] imageData) {
         try {
-            return new Image(new ByteArrayInputStream(imageData));
+            if (imageData == null || imageData.length == 0) {
+                return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png"));
+            }
+            Image img = new Image(new ByteArrayInputStream(imageData));
+            if (img.isError()) {
+                throw new Exception("Image loading error");
+            }
+            return img;
         } catch (Exception e) {
             System.err.println("Error loading image: " + e.getMessage());
-            // Return default image if there's an error
             return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupprofile.png"));
+        }
+    }
+    private Image convertbyteArrayToCoverImage(byte[] imageData) {
+        try {
+            if (imageData == null || imageData.length == 0) {
+                return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png"));
+            }
+            Image img = new Image(new ByteArrayInputStream(imageData));
+            if (img.isError()) {
+                throw new Exception("Image loading error");
+            }
+            return img;
+        } catch (Exception e) {
+            System.err.println("Error loading image: " + e.getMessage());
+            return new Image(getClass().getResourceAsStream("/com/queriosity/images/default_groupcover.png"));
         }
     }
 

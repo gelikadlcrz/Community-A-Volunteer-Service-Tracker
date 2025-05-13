@@ -253,6 +253,42 @@ public class VolunteerDAOImpl implements VolunteerDAO {
 
         return volunteers;
     }
+    public List<VolunteerGroup> getVolunteerGroupJoined(String volId) {
+        List<VolunteerGroup> groups = new ArrayList<>();
+        String query = "SELECT volunteergrp_id, volunteergrp_name, servicetype_id, group_lead, grpprofileimg, grpheader FROM volunteer_groups NATURAL JOIN membership WHERE volunteer_id = ?";
+
+        try {
+            PreparedStatement stmt = con.prepareStatement(query);
+            stmt.setString(1, volId);
+            ResultSet rs = stmt.executeQuery();
+
+            while (rs.next()) {
+                String groupId = rs.getString("volunteergrp_id");
+
+                // Get group leader details using your existing method
+                String leaderId = getGroupLeaderId(groupId);
+                Volunteer groupLeader = new Volunteer();
+                groupLeader.setVolunteer_id(leaderId);
+
+                // Create the VolunteerGroup with all fields
+                VolunteerGroup group = new VolunteerGroup(
+                        groupId,
+                        rs.getString("volunteergrp_name"),
+                        groupLeader,
+                        rs.getString("servicetype_id"),
+                        rs.getBytes("grpprofileimg"),
+                        rs.getBytes("grpheader")
+                );
+
+                groups.add(group);
+                System.out.println("Fetched group: " + group.getGroupName() +
+                        " with leader: " + leaderId);
+            }
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return groups;
+    }
     public String getGroupLeaderId(String groupId) throws SQLException {
         String sql = "SELECT group_lead FROM volunteer_groups WHERE volunteergrp_id = ?";
         try (PreparedStatement stmt = con.prepareStatement(sql)) {
@@ -299,6 +335,48 @@ public class VolunteerDAOImpl implements VolunteerDAO {
             stmt.setString(2, volunteerId);
             return stmt.executeUpdate() > 0;
         }
+    }
+
+
+    public List<Volunteer> getVolunteersByGroupId(String groupId) {
+        List<Volunteer> volunteers = new ArrayList<>();
+
+        String sql = "SELECT * FROM volunteers v " +
+                "JOIN membership m ON v.volunteer_id = m.volunteer_id " +
+                "WHERE m.volunteergrp_id = ?";
+
+        try (PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setString(1, groupId);
+
+            try (ResultSet rs = stmt.executeQuery()) {
+                while (rs.next()) {
+                    Volunteer volunteer = new Volunteer();
+                    volunteer.setVolunteer_id(rs.getString("volunteer_id"));
+                    volunteer.setFirstName(rs.getString("firstname"));
+                    volunteer.setLastName(rs.getString("lastname"));
+                    volunteer.setContactNum(rs.getString("contact_num"));
+                    volunteer.setHomeAddress(rs.getString("home_address"));
+
+                    Date birthdate = rs.getDate("birthdate");
+                    if (birthdate != null) {
+                        volunteer.setBirthDate(birthdate.toLocalDate());
+                    }
+
+                    Blob imgBlob = rs.getBlob("profileimg");
+                    if (imgBlob != null) {
+                        volunteer.setVolProfileimg(imgBlob.getBytes(1, (int) imgBlob.length()));
+                    }
+
+                    volunteer.setPassword(rs.getString("password"));
+
+                    volunteers.add(volunteer);
+                }
+            }
+        } catch (SQLException e) {
+            e.printStackTrace(); // You can log this properly in production
+        }
+
+        return volunteers;
     }
 
 }
