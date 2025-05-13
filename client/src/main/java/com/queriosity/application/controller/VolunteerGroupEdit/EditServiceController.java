@@ -8,16 +8,19 @@ import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.*;
 import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.TilePane;
 import javafx.scene.text.Text;
+import javafx.stage.Stage;
 
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -228,8 +231,25 @@ public class EditServiceController {
         //TODO: Implement recipients view; pass serviceID here
     }
 
-    private void toAddRecipient(ActionEvent event) {
-        //TODO: Implement add recipient view; pass  serviceID here
+    @FXML
+    public void toAddRecipient(ActionEvent event) {
+
+        AddRecipientController addRecController = new AddRecipientController(service.getService_id());
+        try {
+
+            FXMLLoader loader = new FXMLLoader();
+            loader.setLocation(getClass().getResource("/com/queriosity/volunteergrp/AddRecipient.fxml"));
+            loader.setController(addRecController);
+
+            Scene scene = new Scene(loader.load());
+            Stage stage = new Stage();
+            stage.setTitle("Add new recipient");
+            stage.setScene(scene);
+
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 
     private boolean isServiceEdited() {

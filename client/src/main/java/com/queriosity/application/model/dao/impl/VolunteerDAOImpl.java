@@ -161,8 +161,10 @@ public class VolunteerDAOImpl implements VolunteerDAO {
 
             ps.execute();
         } catch (SQLException e) {
+
             Alert alert = new Alert(Alert.AlertType.ERROR);
             alert.setContentText(e.getMessage());
+            alert.show();
         }
     }
 

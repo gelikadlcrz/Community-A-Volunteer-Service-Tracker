@@ -28,6 +28,27 @@ public class ServicesDAOImpl implements ServicesDAO {
     }
 
     @Override
+    public String getServiceName(String serviceID) {
+
+        String name = null;
+
+        String query = "SELECT service_name FROM services WHERE service_id = ?";
+        try {
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, serviceID);
+            ResultSet rs = ps.executeQuery();
+            rs.next();
+            name = rs.getString(1);
+            System.out.println(name);
+            rs.close();
+        } catch (SQLException e) {
+
+            // service not found
+        }
+        return name;
+    }
+
+    @Override
     public List<Service> getAllServices() {
         List<Service> services = new ArrayList<>();
 
