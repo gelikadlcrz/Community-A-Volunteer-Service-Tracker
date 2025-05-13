@@ -19,7 +19,7 @@
                         <Insets left="20.0" top="20.0" />
                      </VBox.margin>
                   </Label>
-                  <VBox prefHeight="242.0" prefWidth="313.0" style="-fx-background-color: #ffffff; -fx-border-color: #e1e1e1; -fx-background-radius: 8; -fx-border-radius: 8;">
+                  <VBox prefHeight="209.0" prefWidth="307.0" style="-fx-background-color: #ffffff; -fx-border-color: #e1e1e1; -fx-background-radius: 8; -fx-border-radius: 8;">
                      <children>
                         <Label fx:id="servicenameLabel" prefHeight="23.0" prefWidth="266.0" text="Service Name" textFill="#8c8c8c">
                            <font>
@@ -83,26 +83,6 @@
                                  </font>
                               </Label>
                               <Label fx:id="loactionLabel" prefHeight="18.0" prefWidth="178.0" text="location" textFill="#c3c3c3">
-                                 <font>
-                                    <Font name="Century Gothic" size="14.0" />
-                                 </font>
-                                 <HBox.margin>
-                                    <Insets left="3.0" />
-                                 </HBox.margin>
-                              </Label>
-                           </children>
-                        </HBox>
-                        <HBox>
-                           <VBox.margin>
-                              <Insets bottom="5.0" left="30.0" top="5.0" />
-                           </VBox.margin>
-                           <children>
-                              <Label text="Recepient:" textFill="#a7a7a7">
-                                 <font>
-                                    <Font name="Century Gothic Bold" size="14.0" />
-                                 </font>
-                              </Label>
-                              <Label fx:id="recipientLabel" prefHeight="18.0" prefWidth="170.0" text="recepient" textFill="#c3c3c3">
                                  <font>
                                     <Font name="Century Gothic" size="14.0" />
                                  </font>
