@@ -54,6 +54,24 @@ public class VolunteerGroupDAOImpl implements VolunteerGroupDAO {
         return group;
     }
 
+    public String getServiceType(String serviceID) {
+
+        String name = null;
+        String query = "SELECT servicetype_name FROM service_types WHERE servicetype_id = ?";
+        try {
+            PreparedStatement ps = connection.prepareStatement(query);
+            ps.setString(1, serviceID);
+            ResultSet rs = ps.executeQuery();
+            if (rs.next()) {
+                name = rs.getString("servicetype_name");
+                System.out.println(name);
+            }
+            rs.close();
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return name;
+    }
 
     @Override
     public List<VolunteerGroup> getAllVolunteerGroups() {

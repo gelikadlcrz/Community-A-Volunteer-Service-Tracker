@@ -76,7 +76,9 @@ public class VolunteerGroupTileController {
 
 
         groupNameTextD.setText(groupName);
-        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id() + " Total Members") + " Total Members");
+        TotalMemTextD.setText(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id()) + " Total Members");
+        System.out.println(volunteerGroupService.getTotalMembers(volunteerGroup.getGroup_id()));
+        System.out.println(volunteerGroupService.getTotalActiveMembers(volunteerGroup.getGroup_id()));
 
     }
 
