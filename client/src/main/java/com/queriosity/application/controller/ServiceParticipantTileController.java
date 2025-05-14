@@ -6,7 +6,7 @@ import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.shape.Circle;
 
-public class ParticipantTileController {
+public class ServiceParticipantTileController {
 
     @FXML private ImageView participantImage;
     @FXML private Label participantName;

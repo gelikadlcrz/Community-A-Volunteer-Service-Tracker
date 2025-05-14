@@ -6,7 +6,6 @@ import com.queriosity.application.model.Volunteer;
 import com.queriosity.application.model.VolunteerGroup;
 import com.queriosity.application.model.dao.ServicesDAO;
 import com.queriosity.application.model.dao.impl.ServicesDAOImpl;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -121,7 +120,7 @@ public class EditServiceController {
                 try {
                     FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/participant-tile.fxml"));
                     AnchorPane participantTile = loader.load();
-                    ParticipantTileController controller = loader.getController();
+                    ServiceParticipantTileController controller = loader.getController();
 
                     controller.setParticipantName(participant.getFirstName() + " " + participant.getLastName());
 
@@ -146,15 +145,26 @@ public class EditServiceController {
         }
     }
 
-    private void populateRecipientsTilePane() {
+    public void populateRecipientsTilePane() {
         if (connection != null && service.getService_id() != null && !service.getService_id().isEmpty()) {
             recipientsTilePane.getChildren().clear();
 
             List<String> recipientNames = servicesDAO.getAllServiceRecipients(service.getService_id());
 
             for (String recipientName : recipientNames) {
-                Label recipientLabel = new Label(recipientName);
-                recipientsTilePane.getChildren().add(recipientLabel);
+                try {
+                    FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/recipient-tile.fxml"));
+                    AnchorPane recipientTile = loader.load();
+                    ServiceRecipientTileController controller = loader.getController();
+
+                    controller.setRecipientName(recipientName);
+
+                    recipientsTilePane.getChildren().add(recipientTile);
+
+                } catch (IOException ioe) {
+                    showErrorDialog("Loading Error", "Error loading recipient tile.",
+                            "Unable to load tile: " + ioe.getMessage() + ". Please try again later.");
+                }
             }
         }
     }
@@ -244,8 +254,8 @@ public class EditServiceController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/RecipientsPage.fxml"));
             Parent recipientsPage = loader.load();
-            RecipientsViewController recipientsViewController = loader.getController();
-            recipientsViewController.setCurrentServiceId(service.getService_id());
+            ParticipantsPageController participantsPageController = loader.getController();
+            participantsPageController.setCurrentServiceId(service.getService_id());
 
             if (parentHBox != null) {
                 parentHBox.getChildren().clear();
@@ -267,6 +277,7 @@ public class EditServiceController {
             FXMLLoader loader = new FXMLLoader();
             loader.setLocation(getClass().getResource("/com/queriosity/volunteergrp/AddRecipient.fxml"));
             loader.setController(addRecController);
+            addRecController.setEditServiceController(this);
 
             Scene scene = new Scene(loader.load());
             Stage stage = new Stage();

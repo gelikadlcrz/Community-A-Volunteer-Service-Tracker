@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="50.0" prefWidth="250.0" style="-fx-background-color: #ffffff; -fx-background-radius: 8; -fx-border-radius: 8; -fx-border-color: #e1e1e1;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.queriosity.application.controller.ServiceRecipientTileController">
+   <HBox alignment="CENTER_LEFT" maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" prefHeight="50.0" prefWidth="250.0">
+      <opaqueInsets>
+         <Insets />
+      </opaqueInsets>
+      <VBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="276.0">
+         <Label fx:id="recipientName" prefHeight="23.0" prefWidth="327.0" text="Participant Name" textFill="#5c5c5c">
+            <font>
+               <Font size="14.0" />
+            </font>
+            <VBox.margin>
+               <Insets />
+            </VBox.margin>
+         </Label>
+         <padding>
+            <Insets left="8.0" />
+         </padding>
+      </VBox>
+   </HBox>
+</AnchorPane>
