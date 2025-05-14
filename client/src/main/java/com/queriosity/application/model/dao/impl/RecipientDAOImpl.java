@@ -32,7 +32,7 @@ public class RecipientDAOImpl implements RecipientDAO {
 
             rs.next();
             recipient = new Recipient(rs.getString(1), rs.getString(3),
-                    rs.getString(4),rs.getString(5),rs.getString(2),
+                    rs.getString(4), rs.getString(5), rs.getString(2),
                     rs.getString(6));
 
             rs.close();
@@ -108,9 +108,13 @@ public class RecipientDAOImpl implements RecipientDAO {
         }
     }
 
+    @Override
     public List<String> getRecipientNames(String serviceId) throws SQLException {
         List<String> recipientNames = new ArrayList<>();
-        String query = "SELECT recipient_name FROM recipients NATURAL JOIN service_details WHERE service_id = ?";
+        String query = "SELECT r.recipient_name " +
+                "FROM recipients r " +
+                "JOIN service_details s ON r.recipient_id = s.recipient_id " +
+                "WHERE s.service_id = ?";
 
         try (PreparedStatement stmt = con.prepareStatement(query)) {
             stmt.setString(1, serviceId);
