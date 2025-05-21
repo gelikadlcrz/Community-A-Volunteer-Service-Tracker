@@ -254,8 +254,8 @@ public class EditServiceController {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/queriosity/RecipientsPage.fxml"));
             Parent recipientsPage = loader.load();
-            ParticipantsPageController participantsPageController = loader.getController();
-            participantsPageController.setCurrentServiceId(service.getService_id());
+            RecipientsViewController recipientsViewController = loader.getController();
+            recipientsViewController.setCurrentServiceId(service.getService_id());
 
             if (parentHBox != null) {
                 parentHBox.getChildren().clear();

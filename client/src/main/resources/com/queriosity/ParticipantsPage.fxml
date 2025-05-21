@@ -23,20 +23,12 @@
                             <children>
                                 <Pane prefHeight="121.0" prefWidth="691.0">
                                     <children>
-                                        <Text layoutX="14.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Members">
+                                        <Text layoutX="14.0" layoutY="101.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Participants">
                                             <font>
                                                 <Font name="Century Gothic Bold" size="26.0" />
                                             </font>
                                         </Text>
-                                        <Button layoutX="604.0" layoutY="67.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="61.0" style="-fx-background-color: 57633C;">
-                                            <graphic>
-                                                <ImageView fitHeight="39.0" fitWidth="43.0" pickOnBounds="true" preserveRatio="true">
-                                                    <image>
-                                                        <Image url="@images/backButton.png" />
-                                                    </image>
-                                                </ImageView>
-                                            </graphic>
-                                        </Button>
+                                        <Button layoutX="604.0" layoutY="67.0" mnemonicParsing="false" prefHeight="47.0" prefWidth="61.0" style="-fx-background-color: 57633C;" />
                                     </children>
                                 </Pane>
                                 <VBox fx:id="" prefHeight="363.0" prefWidth="681.0" style="-fx-background-color: fbfbfb; -fx-background-radius: 8;">
